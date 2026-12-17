@@ -1,4 +1,10 @@
 ------------------------------------------------------
+SNR.FLY-STABLE-1.5.1 (Fabric / Minecraft 26.3)
+------------------------------------------------------
+- Fix left-click selection of headstocks and other variants in the cycle menu.
+- Align the bands around all faces of connected locometal boiler modules.
+
+------------------------------------------------------
 SNR.FLY-STABLE-1.5 (Fabric / Minecraft 26.3)
 ------------------------------------------------------
 - Port to Minecraft 26.3 and Create Fly 6.0.9-2 on Fabric.

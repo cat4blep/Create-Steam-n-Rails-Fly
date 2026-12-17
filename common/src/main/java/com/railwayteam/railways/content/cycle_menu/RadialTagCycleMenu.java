@@ -135,10 +135,14 @@ public class RadialTagCycleMenu extends AbstractSimiScreen {
         super.tick();
     }
 
+    static boolean isSelectionClick(MouseButtonEvent event, int selected, int size) {
+        return event.button() == InputConstants.MOUSE_BUTTON_LEFT && selected >= 0 && selected < size;
+    }
+
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         int selected = scrollMode ? scrollSlot : hoveredSlot;
-        if (event.button() == 0 && selected >= 0 && selected < cycle.size()) {
+        if (isSelectionClick(event, selected, cycle.size())) {
             TagCycleHandlerClient.select(cycle.get(selected));
             onClose();
             BogeyMenuEventsHandler.COOLDOWN = 2;
