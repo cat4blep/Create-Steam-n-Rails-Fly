@@ -26,10 +26,12 @@ import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.createmod.catnip.net.base.ClientboundPacketPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ServerGamePacketListener;
 import net.minecraft.resources.Identifier;
@@ -101,6 +103,14 @@ public abstract class PacketSet {
 	 */
 	public void sendTo(ServerPlayer player, S2CPacket packet) {
 		sendTo(PlayerSelection.of(player), packet);
+	}
+
+	public void sendTo(ServerPlayer player, ClientboundPacketPayload payload) {
+		sendTo(player, new ClientboundCustomPayloadPacket(payload));
+	}
+
+	public void sendTo(PlayerSelection selection, ClientboundPacketPayload payload) {
+		sendTo(selection, new ClientboundCustomPayloadPacket(payload));
 	}
 
 	public abstract void sendTo(ServerPlayer player, Packet<? super ClientGamePacketListener> packet);

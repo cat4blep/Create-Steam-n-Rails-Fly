@@ -18,12 +18,12 @@ import com.railwayteam.railways.registry.fabric.CRBlockEntitiesImpl;
 import com.railwayteam.railways.registry.fabric.CRBlocksImpl;
 import com.railwayteam.railways.registry.fabric.CRMountedStorageTypesImpl;
 import com.railwayteam.railways.util.Utils;
-import com.zurrtum.create.api.behaviour.movement.MovementBehaviour;
-import com.zurrtum.create.api.contraption.storage.fluid.MountedFluidStorage;
-import com.zurrtum.create.api.contraption.storage.fluid.MountedFluidStorageType;
-import com.zurrtum.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;
-import com.zurrtum.create.api.registry.CreateRegistries;
-import com.zurrtum.create.infrastructure.fluids.FluidStack;
+import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
+import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorage;
+import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageType;
+import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;
+import com.simibubi.create.api.registry.CreateBuiltInRegistries;
+import com.simibubi.create.infrastructure.fluids.FluidStack;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -93,7 +93,7 @@ public final class FuelRuntimeChecks {
             "portable fuel interface block entity type is not registered"
         );
         require(
-            CreateRegistries.MOUNTED_FLUID_STORAGE_TYPE.getValue(Railways.asResource("fuel_tank"))
+            CreateBuiltInRegistries.MOUNTED_FLUID_STORAGE_TYPE.getValue(Railways.asResource("fuel_tank"))
                 == CRMountedStorageTypesImpl.FUEL_TANK,
             "fuel tank mounted storage type is not registered"
         );

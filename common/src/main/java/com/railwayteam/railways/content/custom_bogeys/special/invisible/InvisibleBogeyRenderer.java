@@ -18,8 +18,8 @@
 
 package com.railwayteam.railways.content.custom_bogeys.special.invisible;
 
-import com.zurrtum.create.client.content.trains.bogey.BogeyBlockEntityRenderer.BogeyRenderState;
-import com.zurrtum.create.client.content.trains.bogey.BogeyRenderer;
+import com.simibubi.create.content.trains.bogey.BogeyBlockEntityRenderer.BogeyRenderState;
+import com.simibubi.create.content.trains.bogey.BogeyRenderer;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.CardinalLighting;
 import org.jetbrains.annotations.Nullable;

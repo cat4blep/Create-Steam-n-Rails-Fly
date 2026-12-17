@@ -2,11 +2,11 @@ package com.railwayteam.railways.content.coupling;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.zurrtum.create.catnip.math.AngleHelper;
-import com.zurrtum.create.client.AllPartialModels;
-import com.zurrtum.create.client.catnip.render.CachedBuffers;
-import com.zurrtum.create.client.catnip.render.SuperByteBufferRenderState;
-import com.zurrtum.create.content.trains.bogey.AbstractBogeyBlock;
+import net.createmod.catnip.math.AngleHelper;
+import com.simibubi.create.AllPartialModels;
+import net.createmod.catnip.render.CachedBuffers;
+import net.createmod.catnip.render.SuperByteBufferRenderState;
+import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;

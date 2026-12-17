@@ -23,10 +23,10 @@ import com.railwayteam.railways.content.coupling.TrainUtils;
 import com.railwayteam.railways.mixin_interfaces.ICrashAdvancement;
 import com.railwayteam.railways.mixin_interfaces.IHandcarTrain;
 import com.railwayteam.railways.registry.CRBlocks;
-import com.zurrtum.create.AllAdvancements;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.content.trains.entity.Carriage;
-import com.zurrtum.create.content.trains.entity.Train;
+import com.simibubi.create.foundation.advancement.AllAdvancements;
+import net.createmod.catnip.data.Pair;
+import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.Train;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.entity.player.Player;
@@ -55,7 +55,7 @@ public abstract class MixinTrainHandcarCollision implements ICrashAdvancement {
         method = "collideWithOtherTrains",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/content/trains/entity/Train;crash()V",
+            target = "Lcom/simibubi/create/content/trains/entity/Train;crash()V",
             ordinal = 0
         ),
         cancellable = true

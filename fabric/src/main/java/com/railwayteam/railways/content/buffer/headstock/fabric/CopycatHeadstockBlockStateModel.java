@@ -22,16 +22,17 @@ import com.google.common.base.Suppliers;
 import com.mojang.math.Transformation;
 import com.mojang.serialization.MapCodec;
 import com.railwayteam.railways.content.buffer.IDyedBuffer;
+import com.railwayteam.railways.content.buffer.fabric.BufferModel;
 import com.railwayteam.railways.content.buffer.headstock.CopycatHeadstockBarsBlock;
 import com.railwayteam.railways.content.buffer.headstock.CopycatHeadstockBlock;
 import com.railwayteam.railways.registry.CRBlocks;
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.catnip.data.Iterate;
-import com.zurrtum.create.client.flywheel.lib.model.baked.ItemModelRenderHelper;
-import com.zurrtum.create.client.foundation.model.BakedModelHelper;
-import com.zurrtum.create.client.infrastructure.model.CopycatModel;
-import com.zurrtum.create.content.decoration.copycat.CopycatBlock;
-import com.zurrtum.create.content.decoration.copycat.CopycatSpecialCases;
+import com.simibubi.create.AllBlocks;
+import net.createmod.catnip.data.Iterate;
+import dev.engine_room.flywheel.lib.model.baked.ItemModelRenderHelper;
+import com.simibubi.create.foundation.model.BakedModelHelper;
+import com.simibubi.create.content.decoration.copycat.CopycatModel;
+import com.simibubi.create.content.decoration.copycat.CopycatBlock;
+import com.simibubi.create.content.decoration.copycat.CopycatSpecialCases;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
@@ -61,9 +62,7 @@ import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ItemOwner;
@@ -386,19 +385,14 @@ public class CopycatHeadstockBlockStateModel extends CopycatModel {
 
 	private record ItemData(BlockState material, @Nullable DyeColor color) {
 		private static ItemData from(ItemStack stack) {
-			BlockState material = AllBlocks.COPYCAT_BASE.defaultBlockState();
+			BlockState material = AllBlocks.COPYCAT_BASE.get().defaultBlockState();
 			DyeColor color = null;
 			TypedEntityData<BlockEntityType<?>> data = stack.get(DataComponents.BLOCK_ENTITY_DATA);
 			if (data == null)
 				return new ItemData(material, null);
 
 			CompoundTag tag = data.copyTagWithoutId();
-			if (tag.contains("Material")) {
-				material = NbtUtils.readBlockState(
-					BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK),
-					tag.getCompound("Material").orElse(new CompoundTag())
-				);
-			}
+			material = BufferModel.readItemMaterial(tag).orElse(material);
 			if (tag.getInt("Color").isPresent())
 				color = DyeColor.byId(tag.getInt("Color").orElse(0));
 			return new ItemData(material, color);

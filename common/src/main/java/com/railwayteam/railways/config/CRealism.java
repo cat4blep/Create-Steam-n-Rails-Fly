@@ -18,7 +18,7 @@
 
 package com.railwayteam.railways.config;
 
-import com.zurrtum.create.catnip.config.ConfigBase;
+import net.createmod.catnip.config.ConfigBase;
 
 @SuppressWarnings("unused")
 public class CRealism extends ConfigBase {

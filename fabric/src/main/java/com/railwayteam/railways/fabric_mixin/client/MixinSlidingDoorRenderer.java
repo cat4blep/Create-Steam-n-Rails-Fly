@@ -6,10 +6,10 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.railwayteam.railways.content.palettes.doors.PalettesSlidingDoorBlock;
 import com.railwayteam.railways.content.palettes.doors.PalettesSlidingDoorRenderState;
 import com.railwayteam.railways.registry.CRBlockPartials;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.client.content.decoration.slidingDoor.SlidingDoorRenderer;
-import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorBlock;
-import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorBlockEntity;
+import net.createmod.catnip.data.Couple;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorRenderer;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlockEntity;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,7 +22,7 @@ import java.util.Map;
 @Mixin(SlidingDoorRenderer.class)
 public class MixinSlidingDoorRenderer {
     @WrapOperation(
-        method = "extractRenderState(Lcom/zurrtum/create/content/decoration/slidingDoor/SlidingDoorBlockEntity;Lcom/zurrtum/create/client/content/decoration/slidingDoor/SlidingDoorRenderer$DoorRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
+        method = "extractRenderState(Lcom/simibubi/create/content/decoration/slidingDoor/SlidingDoorBlockEntity;Lcom/simibubi/create/content/decoration/slidingDoor/SlidingDoorRenderer$DoorRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
         at = @At(value = "INVOKE", target = "Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;")
     )
     private Object getPalettesPartials(@SuppressWarnings("rawtypes") Map instance, Object key, Operation<Object> original,
@@ -43,7 +43,7 @@ public class MixinSlidingDoorRenderer {
     }
 
     @Inject(
-        method = "extractRenderState(Lcom/zurrtum/create/content/decoration/slidingDoor/SlidingDoorBlockEntity;Lcom/zurrtum/create/client/content/decoration/slidingDoor/SlidingDoorRenderer$DoorRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
+        method = "extractRenderState(Lcom/simibubi/create/content/decoration/slidingDoor/SlidingDoorBlockEntity;Lcom/simibubi/create/content/decoration/slidingDoor/SlidingDoorRenderer$DoorRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
         at = @At("TAIL")
     )
     private void railways$installSlidingRenderState(

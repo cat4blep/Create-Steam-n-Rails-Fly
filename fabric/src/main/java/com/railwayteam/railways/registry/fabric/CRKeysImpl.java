@@ -18,6 +18,7 @@
 
 package com.railwayteam.railways.registry.fabric;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 
@@ -28,5 +29,14 @@ public class CRKeysImpl {
 
     public static int getBoundCode(KeyMapping keyMapping) {
         return KeyMappingHelper.getBoundKeyOf(keyMapping).getValue();
+    }
+
+    public static boolean matchesKey(KeyMapping keyMapping, int keyCode) {
+        // SDL mouse buttons 4 and 5 share their numeric codes with the A and B keys.
+        return keyMapping.matches(InputConstants.Type.KEYBOARD.getOrCreate(keyCode));
+    }
+
+    public static boolean isMouseBound(KeyMapping keyMapping) {
+        return KeyMappingHelper.getBoundKeyOf(keyMapping).getType() == InputConstants.Type.MOUSE;
     }
 }

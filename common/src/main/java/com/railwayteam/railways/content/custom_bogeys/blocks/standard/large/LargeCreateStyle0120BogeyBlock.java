@@ -20,7 +20,7 @@ package com.railwayteam.railways.content.custom_bogeys.blocks.standard.large;
 
 import com.railwayteam.railways.content.custom_bogeys.blocks.base.size.LargeBogeyBlock;
 import com.railwayteam.railways.registry.CRBogeyStyles;
-import com.zurrtum.create.content.trains.bogey.AllBogeySizes;
+import com.simibubi.create.content.trains.bogey.AllBogeySizes;
 import net.minecraft.world.phys.Vec3;
 
 public class LargeCreateStyle0120BogeyBlock extends LargeBogeyBlock {

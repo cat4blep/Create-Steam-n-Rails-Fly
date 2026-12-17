@@ -18,7 +18,7 @@
 
 package com.railwayteam.railways.content.palettes;
 
-import com.zurrtum.create.content.decoration.MetalLadderBlock;
+import com.simibubi.create.content.decoration.MetalLadderBlock;
 import com.railwayteam.railways.internal.annotation.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;

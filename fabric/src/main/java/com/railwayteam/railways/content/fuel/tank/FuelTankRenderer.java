@@ -13,7 +13,7 @@ package com.railwayteam.railways.content.fuel.tank;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 
 /** Railway's tank uses Create Fly's 26.2 render-state extraction and submit pipeline. */
-public class FuelTankRenderer extends com.zurrtum.create.client.content.fluids.tank.FluidTankRenderer {
+public class FuelTankRenderer extends com.simibubi.create.content.fluids.tank.FluidTankRenderer {
     public FuelTankRenderer(BlockEntityRendererProvider.Context context) {
         super(context);
     }

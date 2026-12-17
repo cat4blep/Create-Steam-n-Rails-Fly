@@ -24,53 +24,53 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class MixinCarriageBufferDistanceTest {
     @Test
     void persistenceHandlersMatchTheCurrentCarriageSerializationApi() throws IOException {
-        String carriage = "com/zurrtum/create/content/trains/entity/Carriage.class";
+        String carriage = "com/simibubi/create/content/trains/entity/Carriage.class";
         String mixin = "com/railwayteam/railways/fabric_mixin/MixinCarriageBufferDistance.class";
 
         assertHasMethod(
             carriage,
             "write",
             "(Lnet/minecraft/world/level/storage/ValueOutput;"
-                + "Lcom/zurrtum/create/content/trains/graph/DimensionPalette;)V"
+                + "Lcom/simibubi/create/content/trains/graph/DimensionPalette;)V"
         );
         assertHasMethod(
             carriage,
             "read",
             "(Lnet/minecraft/world/level/storage/ValueInput;"
-                + "Lcom/zurrtum/create/content/trains/graph/TrackGraph;"
-                + "Lcom/zurrtum/create/content/trains/graph/DimensionPalette;)"
-                + "Lcom/zurrtum/create/content/trains/entity/Carriage;"
+                + "Lcom/simibubi/create/content/trains/graph/TrackGraph;"
+                + "Lcom/simibubi/create/content/trains/graph/DimensionPalette;)"
+                + "Lcom/simibubi/create/content/trains/entity/Carriage;"
         );
         assertHasMethod(
             carriage,
             "encode",
-            "(Lcom/zurrtum/create/content/trains/entity/Carriage;"
+            "(Lcom/simibubi/create/content/trains/entity/Carriage;"
                 + "Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;"
-                + "Lcom/zurrtum/create/content/trains/graph/DimensionPalette;)"
+                + "Lcom/simibubi/create/content/trains/graph/DimensionPalette;)"
                 + "Lcom/mojang/serialization/DataResult;"
         );
         assertHasMethod(
             carriage,
             "decode",
             "(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;"
-                + "Lcom/zurrtum/create/content/trains/graph/TrackGraph;"
-                + "Lcom/zurrtum/create/content/trains/graph/DimensionPalette;)"
-                + "Lcom/zurrtum/create/content/trains/entity/Carriage;"
+                + "Lcom/simibubi/create/content/trains/graph/TrackGraph;"
+                + "Lcom/simibubi/create/content/trains/graph/DimensionPalette;)"
+                + "Lcom/simibubi/create/content/trains/entity/Carriage;"
         );
 
         assertHasMethod(
             mixin,
             "railways$writeBufferDistances",
             "(Lnet/minecraft/world/level/storage/ValueOutput;"
-                + "Lcom/zurrtum/create/content/trains/graph/DimensionPalette;"
+                + "Lcom/simibubi/create/content/trains/graph/DimensionPalette;"
                 + "Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfo;)V"
         );
         assertHasMethod(
             mixin,
             "railways$readBufferDistances",
             "(Lnet/minecraft/world/level/storage/ValueInput;"
-                + "Lcom/zurrtum/create/content/trains/graph/TrackGraph;"
-                + "Lcom/zurrtum/create/content/trains/graph/DimensionPalette;"
+                + "Lcom/simibubi/create/content/trains/graph/TrackGraph;"
+                + "Lcom/simibubi/create/content/trains/graph/DimensionPalette;"
                 + "Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V"
         );
         assertHasMethod(
@@ -78,15 +78,15 @@ class MixinCarriageBufferDistanceTest {
             "railways$encodeBufferDistances",
             "(Lcom/mojang/serialization/DynamicOps;"
                 + "Lcom/llamalad7/mixinextras/injector/wrapoperation/Operation;"
-                + "Lcom/zurrtum/create/content/trains/entity/Carriage;)"
+                + "Lcom/simibubi/create/content/trains/entity/Carriage;)"
                 + "Lcom/mojang/serialization/RecordBuilder;"
         );
         assertHasMethod(
             mixin,
             "railways$decodeBufferDistances",
             "(Lcom/mojang/serialization/DynamicOps;Ljava/lang/Object;"
-                + "Lcom/zurrtum/create/content/trains/graph/TrackGraph;"
-                + "Lcom/zurrtum/create/content/trains/graph/DimensionPalette;"
+                + "Lcom/simibubi/create/content/trains/graph/TrackGraph;"
+                + "Lcom/simibubi/create/content/trains/graph/DimensionPalette;"
                 + "Lorg/spongepowered/asm/mixin/injection/callback/CallbackInfoReturnable;)V"
         );
     }

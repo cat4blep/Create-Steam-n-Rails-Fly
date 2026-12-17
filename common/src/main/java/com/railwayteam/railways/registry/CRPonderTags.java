@@ -18,9 +18,9 @@
 
 package com.railwayteam.railways.registry;
 
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.client.infrastructure.ponder.AllCreatePonderTags;
-import com.zurrtum.create.client.ponder.api.registration.PonderTagRegistrationHelper;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.infrastructure.ponder.AllCreatePonderTags;
+import net.createmod.ponder.api.registration.PonderTagRegistrationHelper;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;

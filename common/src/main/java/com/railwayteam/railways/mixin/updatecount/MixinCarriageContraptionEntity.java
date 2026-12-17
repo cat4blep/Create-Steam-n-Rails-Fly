@@ -19,7 +19,7 @@
 package com.railwayteam.railways.mixin.updatecount;
 
 import com.railwayteam.railways.mixin_interfaces.IUpdateCount;
-import com.zurrtum.create.content.trains.entity.CarriageContraptionEntity;
+import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(CarriageContraptionEntity.class)

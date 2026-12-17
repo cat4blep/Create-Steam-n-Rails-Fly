@@ -24,8 +24,8 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.mixin_interfaces.IHandcarTrain;
 import com.railwayteam.railways.mixin_interfaces.ITrueMaxSpeedTrain;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.infrastructure.config.AllConfigs;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.infrastructure.config.AllConfigs;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -80,7 +80,7 @@ public abstract class MixinTrainRealism implements ITrueMaxSpeedTrain {
 
     @WrapOperation(
         method = "approachTargetSpeed",
-        at = @At(value = "INVOKE", target = "Lcom/zurrtum/create/content/trains/entity/Train;acceleration()F")
+        at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/Train;acceleration()F")
     )
     private float railways$limitAcceleration(
         Train instance,

@@ -12,9 +12,9 @@ package com.railwayteam.railways.fabric_mixin;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.schedule.WaypointDestinationInstruction;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.content.trains.schedule.Schedule;
-import com.zurrtum.create.content.trains.schedule.ScheduleRuntime;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.schedule.Schedule;
+import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
 import net.minecraft.world.level.Level;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -61,7 +61,7 @@ public abstract class MixinScheduleRuntime {
         method = "checkEndOfScheduleReached",
         at = @At(
             value = "FIELD",
-            target = "Lcom/zurrtum/create/content/trains/schedule/ScheduleRuntime;completed:Z",
+            target = "Lcom/simibubi/create/content/trains/schedule/ScheduleRuntime;completed:Z",
             opcode = Opcodes.PUTFIELD,
             shift = At.Shift.AFTER
         )

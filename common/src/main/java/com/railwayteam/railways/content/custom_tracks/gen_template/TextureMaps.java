@@ -18,7 +18,7 @@
 
 package com.railwayteam.railways.content.custom_tracks.gen_template;
 
-import com.zurrtum.create.content.trains.track.TrackShape;
+import com.simibubi.create.content.trains.track.TrackShape;
 import org.jetbrains.annotations.Unmodifiable;
 
 import java.util.HashMap;

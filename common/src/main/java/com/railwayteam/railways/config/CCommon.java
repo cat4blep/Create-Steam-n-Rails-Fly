@@ -18,8 +18,8 @@
 
 package com.railwayteam.railways.config;
 
-import com.zurrtum.create.catnip.config.ConfigBase;
-import com.zurrtum.create.catnip.config.ui.ConfigAnnotations;
+import net.createmod.catnip.config.ConfigBase;
+import net.createmod.catnip.config.ui.ConfigAnnotations;
 
 @SuppressWarnings("unused")
 public class CCommon extends ConfigBase {

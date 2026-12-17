@@ -26,7 +26,7 @@ import com.railwayteam.railways.mixin_interfaces.IHandcarTrain;
 import com.railwayteam.railways.mixin_interfaces.IBufferBlockCheckableNavigation;
 import com.railwayteam.railways.mixin_interfaces.IBufferBlockedTrain;
 import com.railwayteam.railways.mixin_interfaces.ICarriageBufferDistanceTracker;
-import com.zurrtum.create.AllItems;
+import com.simibubi.create.AllItems;
 import net.minecraft.world.InteractionHand;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.switches.TrackSwitch;
@@ -37,15 +37,15 @@ import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.BlockPosUtils;
 import com.railwayteam.railways.util.MixinVariables;
 import com.railwayteam.railways.util.packet.SwitchDataUpdatePacket;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.content.contraptions.OrientedContraptionEntity;
-import com.zurrtum.create.content.contraptions.actors.trainControls.ControlsBlock;
-import com.zurrtum.create.content.trains.bogey.AbstractBogeyBlock;
-import com.zurrtum.create.content.trains.entity.Carriage;
-import com.zurrtum.create.content.trains.entity.CarriageBogey;
-import com.zurrtum.create.content.trains.entity.CarriageContraption;
-import com.zurrtum.create.content.trains.entity.CarriageContraptionEntity;
-import com.zurrtum.create.content.trains.entity.Navigation;
+import net.createmod.catnip.data.Pair;
+import com.simibubi.create.content.contraptions.OrientedContraptionEntity;
+import com.simibubi.create.content.contraptions.actors.trainControls.ControlsBlock;
+import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
+import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.CarriageBogey;
+import com.simibubi.create.content.trains.entity.CarriageContraption;
+import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
+import com.simibubi.create.content.trains.entity.Navigation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -82,7 +82,7 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
         method = "tickContraption",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/content/trains/entity/CarriageBogey;updateAngles(Lcom/zurrtum/create/content/trains/entity/CarriageContraptionEntity;D)V",
+            target = "Lcom/simibubi/create/content/trains/entity/CarriageBogey;updateAngles(Lcom/simibubi/create/content/trains/entity/CarriageContraptionEntity;D)V",
             ordinal = 0
         )
     )
@@ -103,7 +103,7 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
 
     @Inject(
         method = "tickContraption",
-        at = @At(value = "INVOKE", target = "Lcom/zurrtum/create/content/trains/entity/CarriageContraptionEntity;tickActors()V")
+        at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/CarriageContraptionEntity;tickActors()V")
     )
     private void railways$setupBufferDistanceData(CallbackInfo ci) {
         if (level().isClientSide())
@@ -156,7 +156,7 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
         method = "updateTrackGraph",
         at = @At(
             value = "FIELD",
-            target = "Lcom/zurrtum/create/content/trains/entity/Train;graph:Lcom/zurrtum/create/content/trains/graph/TrackGraph;",
+            target = "Lcom/simibubi/create/content/trains/entity/Train;graph:Lcom/simibubi/create/content/trains/graph/TrackGraph;",
             opcode = Opcodes.PUTFIELD,
             ordinal = 0
         ),
@@ -171,7 +171,7 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
         method = "control",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/content/trains/entity/Train;getCurrentStation()Lcom/zurrtum/create/content/trains/station/GlobalStation;"
+            target = "Lcom/simibubi/create/content/trains/entity/Train;getCurrentStation()Lcom/simibubi/create/content/trains/station/GlobalStation;"
         )
     )
     private void railways$noBufferOverrun(BlockPos controlsLocalPos, Collection<Integer> heldControls, Player player,
@@ -196,7 +196,7 @@ public abstract class MixinCarriageContraptionEntity extends OrientedContraption
     private void railways$handcarHungerDepletion(BlockPos controlsLocalPos, Collection<Integer> heldControls, Player player,
                                                  CallbackInfoReturnable<Boolean> cir) {
         if (((IHandcarTrain) this.carriage.train).railways$isHandcar()
-            && !player.getItemInHand(InteractionHand.MAIN_HAND).is(AllItems.EXTENDO_GRIP))
+            && !player.getItemInHand(InteractionHand.MAIN_HAND).is(AllItems.EXTENDO_GRIP.get()))
             player.causeFoodExhaustion((float) Math.abs(carriage.train.speed) * CRConfigs.server().handcarHungerMultiplier.getF());
     }
 

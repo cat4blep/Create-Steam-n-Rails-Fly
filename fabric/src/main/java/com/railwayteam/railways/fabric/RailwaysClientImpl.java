@@ -30,6 +30,7 @@ import com.railwayteam.railways.registry.CRParticleTypes;
 import com.railwayteam.railways.registry.fabric.CRBlockEntitiesClientImpl;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLevelEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -42,8 +43,9 @@ import net.fabricmc.loader.api.ModContainer;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
@@ -107,12 +109,8 @@ public class RailwaysClientImpl implements ClientModInitializer {
 		});
 	}
 
-	@SuppressWarnings({"unchecked", "rawtypes"}) // jank!
-	public static void registerClientCommands(Consumer<CommandDispatcher<SharedSuggestionProvider>> consumer) {
-		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
-			CommandDispatcher<SharedSuggestionProvider> casted = (CommandDispatcher) dispatcher;
-			consumer.accept(casted);
-		});
+	public static void registerClientCommands(Consumer<CommandDispatcher<FabricClientCommandSource>> consumer) {
+		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> consumer.accept(dispatcher));
 	}
 
 	public static void registerModelLayer(ModelLayerLocation layer, Supplier<LayerDefinition> definition) {
@@ -120,7 +118,9 @@ public class RailwaysClientImpl implements ClientModInitializer {
 	}
 
 	public static <T extends Entity> void registerEntityRenderer(EntityType<? extends T> type, EntityRendererProvider<T> provider) {
-		EntityRenderers.register(type, provider);
+		// The two minecarts share a stateless factory. Registry entries need distinct identities.
+		EntityRendererProvider<T> entry = provider::create;
+		Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type), entry);
 	}
 
 	public static void registerBuiltinPack(String id, String name) {

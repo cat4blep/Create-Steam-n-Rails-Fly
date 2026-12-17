@@ -21,26 +21,17 @@ package com.railwayteam.railways.content.conductor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.railwayteam.railways.registry.CRBlockPartials;
-import com.zurrtum.create.client.AllPartialModels;
-import com.zurrtum.create.client.catnip.render.CachedBuffers;
-import com.zurrtum.create.client.catnip.render.SuperByteBuffer;
-import com.zurrtum.create.catnip.data.Iterate;
-import net.minecraft.client.renderer.RenderPipelines;
+import com.simibubi.create.AllPartialModels;
+import net.createmod.catnip.render.CachedBuffers;
+import net.createmod.catnip.render.SuperByteBuffer;
+import net.createmod.catnip.data.Iterate;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
-import net.minecraft.client.renderer.rendertype.RenderType;
-import net.minecraft.resources.Identifier;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.world.item.BlockItem;
 
 public class ConductorToolboxLayer extends RenderLayer<ConductorRenderState, ConductorRenderModel> {
-
-    private static final RenderType CUTOUT_BLOCKS = RenderType.create("railways_conductor_toolbox",
-            RenderSetup.builder(RenderPipelines.CUTOUT_BLOCK)
-                    .withTexture("Sampler0", Identifier.withDefaultNamespace("textures/atlas/blocks.png"))
-                    .useLightmap()
-                    .createRenderSetup());
 
     public ConductorToolboxLayer(RenderLayerParent<ConductorRenderState, ConductorRenderModel> pRenderer) {
         super(pRenderer);
@@ -83,6 +74,6 @@ public class ConductorToolboxLayer extends RenderLayer<ConductorRenderState, Con
 
     @SuppressWarnings("unchecked")
     private static void renderBuf(SubmitNodeCollector submitter, PoseStack poseStack, SuperByteBuffer buf) {
-        buf.submit(CUTOUT_BLOCKS, poseStack, submitter);
+        buf.submit(RenderTypes.cutoutMovingBlock(), poseStack, submitter);
     }
 }

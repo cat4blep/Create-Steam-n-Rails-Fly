@@ -21,7 +21,7 @@ package com.railwayteam.railways.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.registry.CRTrackMaterials;
-import com.zurrtum.create.content.trains.track.TrackMaterial;
+import com.simibubi.create.content.trains.track.TrackMaterial;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

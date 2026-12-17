@@ -19,7 +19,7 @@
 package com.railwayteam.railways.compat.tracks;
 
 import com.google.common.collect.ImmutableSet;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.compat.Mods;
 import com.railwayteam.railways.config.CRConfigs;
@@ -27,9 +27,9 @@ import com.railwayteam.railways.mixin.AccessorTrackMaterialFactory;
 import com.railwayteam.railways.multiloader.CommonTags;
 import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.railwayteam.railways.internal.compat.create.AllTags;
-import com.zurrtum.create.content.trains.track.TrackBlock;
-import com.zurrtum.create.content.trains.track.TrackBlockItem;
-import com.zurrtum.create.content.trains.track.TrackMaterial;
+import com.simibubi.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackBlockItem;
+import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.railwayteam.railways.internal.compat.create.content.trains.track.TrackMaterialFactory;
 import com.railwayteam.railways.internal.compat.create.foundation.data.CreateRegistrate;
 import com.railwayteam.railways.internal.compat.create.foundation.data.SharedProperties;
@@ -42,7 +42,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import org.jetbrains.annotations.ApiStatus;
@@ -130,7 +130,7 @@ public abstract class TrackCompatUtils {
             .properties(p -> collectProperties.apply(p)
                 .mapColor(MapColor.METAL)
                 .strength(0.8F)
-                .sound(SoundType.METAL)
+                .sound(BlockSoundSets.METAL)
                 .noOcclusion())
             .lang(CRTrackMaterials.langName(material) + " Train Track")
             .onRegister(onRegister)

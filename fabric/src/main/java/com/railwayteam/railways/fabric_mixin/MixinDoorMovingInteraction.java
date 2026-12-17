@@ -19,9 +19,9 @@
 package com.railwayteam.railways.fabric_mixin;
 
 import com.railwayteam.railways.content.extended_sliding_doors.SlidingDoorMode;
-import com.zurrtum.create.content.contraptions.Contraption;
-import com.zurrtum.create.content.contraptions.behaviour.DoorMovingInteraction;
-import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorBlock;
+import com.simibubi.create.content.contraptions.Contraption;
+import com.simibubi.create.content.contraptions.behaviour.DoorMovingInteraction;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
@@ -35,7 +35,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value = DoorMovingInteraction.class, remap = false)
 public abstract class MixinDoorMovingInteraction {
     @Inject(
-        method = "handle(Lnet/minecraft/world/entity/player/Player;Lcom/zurrtum/create/content/contraptions/Contraption;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/state/BlockState;",
+        method = "handle(Lnet/minecraft/world/entity/player/Player;Lcom/simibubi/create/content/contraptions/Contraption;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Lnet/minecraft/world/level/block/state/BlockState;",
         at = @At("HEAD"),
         cancellable = true
     )

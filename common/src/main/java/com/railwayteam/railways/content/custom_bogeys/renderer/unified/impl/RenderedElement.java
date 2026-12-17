@@ -20,9 +20,9 @@ package com.railwayteam.railways.content.custom_bogeys.renderer.unified.impl;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ScrollHandle;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
-import com.zurrtum.create.client.flywheel.lib.transform.Affine;
-import com.zurrtum.create.client.catnip.render.SpriteShiftEntry;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import dev.engine_room.flywheel.lib.transform.Affine;
+import net.createmod.catnip.render.SpriteShiftEntry;
 import org.joml.AxisAngle4f;
 import org.joml.Matrix4f;
 import org.joml.Quaternionfc;

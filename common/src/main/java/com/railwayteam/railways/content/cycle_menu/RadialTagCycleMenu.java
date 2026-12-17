@@ -1,15 +1,14 @@
 package com.railwayteam.railways.content.cycle_menu;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.Window;
 import com.railwayteam.railways.content.bogey_menu.handler.BogeyMenuEventsHandler;
 import com.railwayteam.railways.registry.CRKeys;
-import com.railwayteam.railways.util.client.ClientUtils;
-import com.zurrtum.create.client.catnip.animation.AnimationTickHolder;
-import com.zurrtum.create.client.catnip.gui.AbstractSimiScreen;
-import com.zurrtum.create.client.catnip.gui.element.GuiGameElement;
-import com.zurrtum.create.client.foundation.gui.AllGuiTextures;
+import net.createmod.catnip.animation.AnimationTickHolder;
+import net.createmod.catnip.gui.AbstractSimiScreen;
+import net.createmod.catnip.gui.element.GuiGameElement;
+import com.simibubi.create.foundation.gui.AllGuiTextures;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
@@ -51,7 +50,7 @@ public class RadialTagCycleMenu extends AbstractSimiScreen {
 
     @Override
     protected void renderWindow(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        float fade = Mth.clamp((ticksOpen + AnimationTickHolder.getPartialTicks()) / 10f, 1 / 512f, 1);
+        float fade = Math.clamp((ticksOpen + AnimationTickHolder.getPartialTicks()) / 10f, 1 / 512f, 1);
         Matrix3x2fStack pose = graphics.pose();
 
         hoveredSlot = -1;
@@ -135,10 +134,14 @@ public class RadialTagCycleMenu extends AbstractSimiScreen {
         super.tick();
     }
 
+    static boolean isSelectionClick(MouseButtonEvent event, int selected, int size) {
+        return event.isLeftMouse() && selected >= 0 && selected < size;
+    }
+
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
         int selected = scrollMode ? scrollSlot : hoveredSlot;
-        if (event.button() == 0 && selected >= 0 && selected < cycle.size()) {
+        if (isSelectionClick(event, selected, cycle.size())) {
             TagCycleHandlerClient.select(cycle.get(selected));
             onClose();
             BogeyMenuEventsHandler.COOLDOWN = 2;
@@ -170,11 +173,21 @@ public class RadialTagCycleMenu extends AbstractSimiScreen {
 
     @Override
     public boolean keyReleased(KeyEvent event) {
-        InputConstants.Key mouseKey = InputConstants.getKey(event);
-        if (ClientUtils.isActiveAndMatches(CRKeys.CYCLE_MENU.getKeybind(), mouseKey)) {
+        KeyMapping keybind = CRKeys.CYCLE_MENU.getKeybind();
+        if (keybind != null && keybind.matches(event)) {
             onClose();
             return true;
         }
         return super.keyReleased(event);
+    }
+
+    @Override
+    public boolean mouseReleased(MouseButtonEvent event) {
+        KeyMapping keybind = CRKeys.CYCLE_MENU.getKeybind();
+        if (keybind != null && keybind.matchesMouse(event)) {
+            onClose();
+            return true;
+        }
+        return super.mouseReleased(event);
     }
 }

@@ -20,7 +20,7 @@ package com.railwayteam.railways.fabric_mixin.client;
 
 import com.railwayteam.railways.content.custom_tracks.casing.CasingRenderUtils.CasingModel;
 import com.railwayteam.railways.mixin_interfaces.ITrackCasingRenderState;
-import com.zurrtum.create.client.content.trains.track.TrackRenderer.TrackRenderState;
+import com.simibubi.create.content.trains.track.TrackRenderer.TrackRenderState;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;

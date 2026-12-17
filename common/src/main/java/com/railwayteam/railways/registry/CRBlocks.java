@@ -88,14 +88,14 @@ import com.railwayteam.railways.multiloader.CommonTags;
 import com.railwayteam.railways.util.FusedSupplier;
 import com.railwayteam.railways.util.ShapeWrapper;
 import com.railwayteam.railways.internal.compat.create.AllTags;
-import com.zurrtum.create.api.contraption.BlockMovementChecks;
-import com.zurrtum.create.content.trains.track.TrackBlock;
-import com.zurrtum.create.content.trains.track.TrackBlockItem;
-import com.zurrtum.create.content.trains.track.TrackMaterial;
+import com.simibubi.create.api.contraption.BlockMovementChecks;
+import com.simibubi.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackBlockItem;
+import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.railwayteam.railways.internal.compat.create.foundation.block.ItemUseOverrides;
 import com.railwayteam.railways.internal.compat.create.foundation.data.CreateRegistrate;
 import com.railwayteam.railways.internal.compat.create.foundation.data.SharedProperties;
-import com.zurrtum.create.client.foundation.item.ItemDescription;
+import com.simibubi.create.foundation.item.ItemDescription;
 import com.railwayteam.railways.internal.compat.registrate.providers.DataGenContext;
 import com.railwayteam.railways.internal.compat.registrate.providers.RegistrateBlockstateProvider;
 import com.railwayteam.railways.internal.compat.registrate.util.entry.BlockEntry;
@@ -103,16 +103,16 @@ import com.railwayteam.railways.internal.compat.registrate.util.entry.ItemEntry;
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullBiConsumer;
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullConsumer;
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullSupplier;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.catnip.math.VoxelShaper;
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.data.Pair;
+import net.createmod.catnip.math.VoxelShaper;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.phys.Vec3;
@@ -181,7 +181,7 @@ public class CRBlocks {
             .properties(p -> collectProperties.apply(p)
                 .mapColor(MapColor.METAL)
                 .strength(0.8F)
-                .sound(SoundType.METAL)
+                .sound(BlockSoundSets.METAL)
                 .noOcclusion())
             .transform(pickaxeOnly())
             .blockstate(blockstateGen)
@@ -328,7 +328,7 @@ public class CRBlocks {
         .initialProperties(SharedProperties::softMetal)
         .transform(BuilderTransformers.semaphore())
             .properties(p -> p.mapColor(MapColor.COLOR_GRAY))
-        .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+        .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
         .transform(pickaxeOnly())
         .item(SemaphoreItem::new)
         .transform(customItemModel())
@@ -340,7 +340,7 @@ public class CRBlocks {
                     .initialProperties(SharedProperties::softMetal)
                     .properties(p -> p.mapColor(MapColor.PODZOL))
                     .properties(BlockBehaviour.Properties::noOcclusion)
-                    .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+                    .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
                     .transform(BuilderTransformers.trackCoupler())
                     .transform(pickaxeOnly())
                     .lang("Train Coupler")
@@ -355,7 +355,7 @@ public class CRBlocks {
             .transform(BuilderTransformers.trackSwitch(true))
                     .properties(p -> p.mapColor(MapColor.PODZOL))
             .properties(BlockBehaviour.Properties::noOcclusion)
-            .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+            .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
             .transform(pickaxeOnly())
             .onRegister(ItemUseOverrides::addBlock)
             .lang("Andesite Track Switch")
@@ -370,7 +370,7 @@ public class CRBlocks {
             .transform(BuilderTransformers.trackSwitch(false))
             .properties(p -> p.mapColor(MapColor.TERRACOTTA_BROWN))
             .properties(BlockBehaviour.Properties::noOcclusion)
-            .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+            .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
             .transform(pickaxeOnly())
             .onRegister(ItemUseOverrides::addBlock)
             .lang("Brass Track Switch")
@@ -629,7 +629,7 @@ public class CRBlocks {
             .properties(p -> p
                     .mapColor(MapColor.COLOR_BROWN)
                     .noOcclusion()
-                    .sound(SoundType.WOOD)
+                    .sound(BlockSoundSets.WOOD)
                     .instabreak()
                     .noLootTable()
                     .noCollision()
@@ -745,7 +745,7 @@ public class CRBlocks {
         .initialProperties(SharedProperties::softMetal)
         .transform(BuilderTransformers.dieselSmokeStack())
         .properties(p -> p.mapColor(MapColor.COLOR_GRAY))
-        .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+        .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
         .properties(BlockBehaviour.Properties::noOcclusion)
         .transform(pickaxeOnly())
         .onRegister(movementBehaviour(new SmokeStackMovementBehaviour(true, false, false)))
@@ -771,7 +771,7 @@ public class CRBlocks {
         .properties(p -> p.mapColor(MapColor.PODZOL))
         .properties(BlockBehaviour.Properties::noOcclusion)
         .properties(BlockBehaviour.Properties::noCollision)
-        .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+        .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
         .transform(BuilderTransformers.bufferBlockState(state -> state.getValue(StandardTrackBufferBlock.STYLE).getModel(), state -> state.getValue(StandardTrackBufferBlock.FACING)))
         .tag(AllTags.AllBlockTags.MOVABLE_EMPTY_COLLIDER.tag)
         .transform(axeOrPickaxe())
@@ -789,7 +789,7 @@ public class CRBlocks {
         .properties(p -> p.mapColor(MapColor.PODZOL))
         .properties(BlockBehaviour.Properties::noOcclusion)
         .properties(BlockBehaviour.Properties::noCollision)
-        .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+        .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
         .transform(BuilderTransformers.bufferBlockState(state -> state.getValue(NarrowTrackBufferBlock.STYLE).getModel(), state -> state.getValue(NarrowTrackBufferBlock.FACING)))
         .tag(AllTags.AllBlockTags.MOVABLE_EMPTY_COLLIDER.tag)
         .transform(axeOrPickaxe())
@@ -803,7 +803,7 @@ public class CRBlocks {
         .properties(p -> p.mapColor(MapColor.PODZOL))
         .properties(BlockBehaviour.Properties::noOcclusion)
         .properties(BlockBehaviour.Properties::noCollision)
-        .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+        .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
         .transform(BuilderTransformers.monoBuffer())
         .tag(AllTags.AllBlockTags.MOVABLE_EMPTY_COLLIDER.tag)
         .transform(axeOrPickaxe())
@@ -817,7 +817,7 @@ public class CRBlocks {
         .properties(p -> p.mapColor(MapColor.PODZOL))
         .properties(BlockBehaviour.Properties::noOcclusion)
         .properties(BlockBehaviour.Properties::noCollision)
-        .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+        .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
         .transform(BuilderTransformers.bufferBlockState(state -> Railways.asResource("block/buffer/wide_buffer_stop"), state -> state.getValue(WideTrackBufferBlock.FACING)))
         .tag(AllTags.AllBlockTags.MOVABLE_EMPTY_COLLIDER.tag)
         .transform(axeOrPickaxe())
@@ -828,7 +828,7 @@ public class CRBlocks {
 
     public static final BlockEntry<LinkPinBlock> LINK_AND_PIN = REGISTRATE.block("link_and_pin", LinkPinBlock::new)
         .initialProperties(SharedProperties::softMetal)
-        .properties(p -> p.sound(SoundType.COPPER))
+        .properties(p -> p.sound(BlockSoundSets.COPPER))
         .transform(BuilderTransformers.linkAndPin())
         .transform(pickaxeOnly())
         .transform(BuilderTransformers.variantBuffer())
@@ -846,7 +846,7 @@ public class CRBlocks {
 
     public static final BlockEntry<GenericDyeableSingleBufferBlock> BIG_BUFFER = REGISTRATE.block("big_buffer", GenericDyeableSingleBufferBlock.createFactory(CRShapes.BIG_BUFFER))
         .initialProperties(SharedProperties::softMetal)
-        .properties(p -> p.sound(SoundType.COPPER))
+        .properties(p -> p.sound(BlockSoundSets.COPPER))
         .transform(BuilderTransformers.bigBuffer())
         .transform(axeOrPickaxe())
         .transform(BuilderTransformers.variantBuffer())
@@ -859,7 +859,7 @@ public class CRBlocks {
 
     public static final BlockEntry<GenericDyeableSingleBufferBlock> SMALL_BUFFER = REGISTRATE.block("small_buffer", GenericDyeableSingleBufferBlock.createFactory(CRShapes.SMALL_BUFFER))
         .initialProperties(SharedProperties::softMetal)
-        .properties(p -> p.sound(SoundType.COPPER))
+        .properties(p -> p.sound(BlockSoundSets.COPPER))
         .transform(BuilderTransformers.smallBuffer())
         .transform(axeOrPickaxe())
         .transform(BuilderTransformers.variantBuffer())
@@ -872,7 +872,7 @@ public class CRBlocks {
 
     public static final BlockEntry<HeadstockBlock> HEADSTOCK = REGISTRATE.block("headstock", HeadstockBlock::new)
         .initialProperties(SharedProperties::softMetal)
-        .properties(p -> p.sound(SoundType.COPPER))
+        .properties(p -> p.sound(BlockSoundSets.COPPER))
         .transform(BuilderTransformers.headstock())
         .transform(axeOrPickaxe())
         .transform(BuilderTransformers.variantBuffer())
@@ -893,7 +893,7 @@ public class CRBlocks {
 
     public static final BlockEntry<CopycatHeadstockBlock> COPYCAT_HEADSTOCK = REGISTRATE.block("copycat_headstock", CopycatHeadstockBlock::new)
         .initialProperties(SharedProperties::softMetal)
-        .properties(p -> p.sound(SoundType.COPPER))
+        .properties(p -> p.sound(BlockSoundSets.COPPER))
         .transform(axeOrPickaxe())
         .transform(BuilderTransformers.copycatHeadstock())
         .lang("Copycat Headstock")
@@ -914,7 +914,7 @@ public class CRBlocks {
             .properties(p -> p
                 .mapColor(MapColor.METAL)
                 .strength(0.8F)
-                .sound(SoundType.METAL)
+                .sound(BlockSoundSets.METAL)
                 .noOcclusion().noLootTable())
             .tag(AllTags.AllBlockTags.TRACKS.tag)
             .tag(AllTags.AllBlockTags.GIRDABLE_TRACKS.tag)

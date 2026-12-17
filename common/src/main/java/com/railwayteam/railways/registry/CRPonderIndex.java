@@ -18,7 +18,7 @@
 
 package com.railwayteam.railways.registry;
 
-import com.zurrtum.create.client.ponder.api.registration.PonderSceneRegistrationHelper;
+import net.createmod.ponder.api.registration.PonderSceneRegistrationHelper;
 import net.minecraft.resources.Identifier;
 
 public class CRPonderIndex {

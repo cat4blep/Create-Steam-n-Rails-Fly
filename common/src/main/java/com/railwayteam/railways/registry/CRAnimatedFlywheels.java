@@ -14,8 +14,8 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.compat.Mods;
 import com.railwayteam.railways.content.animated_flywheel.FlywheelMovementBehaviour;
 import com.railwayteam.railways.content.palettes.PalettesColor;
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.api.behaviour.movement.MovementBehaviour;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
 import net.minecraft.world.level.block.Block;
 
 /** Registers the animated carriage flywheel actor after Create's own actor registry is ready. */
@@ -26,7 +26,7 @@ public final class CRAnimatedFlywheels {
     public static void register() {
         FlywheelMovementBehaviour.verifyMath();
 
-        int registered = registerIfAvailable(AllBlocks.FLYWHEEL);
+        int registered = registerIfAvailable(AllBlocks.FLYWHEEL.get());
         for (PalettesColor color : PalettesColor.values())
             registered += registerIfAvailable(CRPalettes.Styles.FLYWHEEL.get(color).get());
 

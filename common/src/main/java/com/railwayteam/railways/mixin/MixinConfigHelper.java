@@ -20,7 +20,7 @@ package com.railwayteam.railways.mixin;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.config.CRConfigs;
-import com.zurrtum.create.catnip.config.ui.ConfigHelper;
+import com.simibubi.create.catnip.config.ui.ConfigHelper;
 import com.railwayteam.railways.internal.compat.minecraftforge.fml.config.IConfigSpec;
 import com.railwayteam.railways.internal.compat.minecraftforge.fml.config.ModConfig;
 import org.spongepowered.asm.mixin.Mixin;

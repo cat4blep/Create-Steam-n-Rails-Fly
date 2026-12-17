@@ -12,38 +12,27 @@ package com.railwayteam.railways.fabric_mixin;
 
 import com.railwayteam.railways.content.shadow_realm.ShadowRealm;
 import com.railwayteam.railways.content.shadow_realm.ShadowRealm.RestorationTarget;
-import com.zurrtum.create.AllHandle;
-import com.zurrtum.create.infrastructure.packet.c2s.TrainRelocationPacket;
-import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import com.simibubi.create.content.trains.entity.TrainRelocationPacket;
+import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Restores stored shadow trains on the server thread before Create looks for a live entity. */
-@Mixin(value = AllHandle.class, priority = 500, remap = false)
+@Mixin(value = TrainRelocationPacket.class, priority = 500, remap = false)
 public abstract class MixinAllHandleTrainRelocationShadow {
-    @Inject(
-        method = "onTrainRelocation",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread("
-                + "Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;"
-                + "Lnet/minecraft/network/PacketProcessor;)V",
-            shift = At.Shift.AFTER
-        ),
-        cancellable = true
-    )
-    private static void railways$restoreShadowTrain(
-        ServerGamePacketListenerImpl listener, TrainRelocationPacket packet, CallbackInfo ci
-    ) {
+    // Catnip invokes handle from Fabric's server-thread payload receiver.
+    @Inject(method = "handle", at = @At("HEAD"), cancellable = true)
+    private void railways$restoreShadowTrain(ServerPlayer player, CallbackInfo ci) {
+        TrainRelocationPacket packet = (TrainRelocationPacket) (Object) this;
         RestorationTarget target = new RestorationTarget(
-            listener.player.level(),
+            player.level(),
             packet.pos(),
             packet.hoveredBezier(),
             packet.direction(),
             packet.lookAngle()
         );
-        ShadowRealm.handleTrainRelocationPacket(listener.player, packet.trainId(), target, ci);
+        ShadowRealm.handleTrainRelocationPacket(player, packet.trainId(), target, ci);
     }
 }

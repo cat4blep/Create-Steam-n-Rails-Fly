@@ -22,9 +22,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingRenderUtils;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingRenderUtils.CasingModel;
 import com.railwayteam.railways.mixin_interfaces.ITrackCasingRenderState;
-import com.zurrtum.create.client.content.trains.track.TrackRenderer;
-import com.zurrtum.create.client.content.trains.track.TrackRenderer.TrackRenderState;
-import com.zurrtum.create.content.trains.track.TrackBlockEntity;
+import com.simibubi.create.content.trains.track.TrackRenderer;
+import com.simibubi.create.content.trains.track.TrackRenderer.TrackRenderState;
+import com.simibubi.create.content.trains.track.TrackBlockEntity;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -39,7 +39,7 @@ import java.util.List;
 @Mixin(value = TrackRenderer.class, remap = false)
 public class MixinTrackRenderer {
     @Inject(
-        method = "extractRenderState(Lcom/zurrtum/create/content/trains/track/TrackBlockEntity;Lcom/zurrtum/create/client/content/trains/track/TrackRenderer$TrackRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
+        method = "extractRenderState(Lcom/simibubi/create/content/trains/track/TrackBlockEntity;Lcom/simibubi/create/content/trains/track/TrackRenderer$TrackRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
         at = @At("HEAD")
     )
     private void railways$extractCasings(TrackBlockEntity blockEntity, TrackRenderState state, float partialTick,
@@ -58,7 +58,7 @@ public class MixinTrackRenderer {
     }
 
     @Inject(
-        method = "submit(Lcom/zurrtum/create/client/content/trains/track/TrackRenderer$TrackRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
+        method = "submit(Lcom/simibubi/create/content/trains/track/TrackRenderer$TrackRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
         at = @At("TAIL")
     )
     private void railways$submitCasings(TrackRenderState state, PoseStack ms, SubmitNodeCollector queue,

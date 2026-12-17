@@ -42,8 +42,8 @@ import com.railwayteam.railways.internal.compat.registrate.providers.RegistrateB
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullBiConsumer;
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullUnaryOperator;
 import com.railwayteam.railways.internal.compat.create.AllTags;
-import com.zurrtum.create.content.decoration.MetalLadderBlock;
-import com.zurrtum.create.content.kinetics.flywheel.FlywheelBlock;
+import com.simibubi.create.content.decoration.MetalLadderBlock;
+import com.simibubi.create.content.kinetics.flywheel.FlywheelBlock;
 import com.railwayteam.railways.internal.compat.create.foundation.data.SharedProperties;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
@@ -56,7 +56,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -70,19 +70,19 @@ import static com.railwayteam.railways.internal.compat.create.foundation.data.Ta
 public class BuilderTransformersImpl {
     public static <B extends MonoBogeyBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> monobogey() {
         return b -> b.initialProperties(SharedProperties::softMetal)
-            .properties(p -> p.sound(SoundType.NETHERITE_BLOCK).noOcclusion())
+            .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK).noOcclusion())
             .transform(pickaxeOnly());
     }
 
     public static <B extends InvisibleBogeyBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> invisibleBogey() {
         return b -> b.initialProperties(SharedProperties::softMetal)
-            .properties(p -> p.sound(SoundType.NETHERITE_BLOCK).noOcclusion())
+            .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK).noOcclusion())
             .transform(pickaxeOnly());
     }
 
     public static <B extends InvisibleMonoBogeyBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> invisibleMonoBogey() {
         return b -> b.initialProperties(SharedProperties::softMetal)
-            .properties(p -> p.sound(SoundType.NETHERITE_BLOCK).noOcclusion())
+            .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK).noOcclusion())
             .transform(pickaxeOnly());
     }
 
@@ -112,7 +112,7 @@ public class BuilderTransformersImpl {
 
     public static <B extends HandcarBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> handcar() {
         return b -> b.initialProperties(SharedProperties::softMetal)
-            .properties(p -> p.sound(SoundType.NETHERITE_BLOCK).noOcclusion())
+            .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK).noOcclusion())
             .transform(pickaxeOnly());
     }
 
@@ -122,7 +122,7 @@ public class BuilderTransformersImpl {
         return b -> b.initialProperties(SharedProperties::softMetal)
             .properties(p -> p
                 .mapColor(color.getMapColor())
-                .sound(SoundType.NETHERITE_BLOCK)
+                .sound(BlockSoundSets.NETHERITE_BLOCK)
             )
             .transform(pickaxeOnly())
             .tag(AllTags.AllBlockTags.WRENCH_PICKUP.tag)
@@ -139,7 +139,7 @@ public class BuilderTransformersImpl {
             .initialProperties(() -> Blocks.LADDER)
             // This port's lightweight BlockBuilder resets earlier property transforms when
             // initialProperties() is called, so restore the palette color after copying LADDER.
-            .properties(p -> p.mapColor(color.getMapColor()).sound(SoundType.COPPER))
+            .properties(p -> p.mapColor(color.getMapColor()).sound(BlockSoundSets.COPPER))
             .tag(BlockTags.CLIMBABLE)
             .item()
             .tag(tags)

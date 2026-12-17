@@ -23,7 +23,7 @@ import com.railwayteam.railways.base.data.recipe.RailwaysRecipeProvider;
 import com.railwayteam.railways.internal.compat.create.content.processing.recipe.ProcessingRecipe;
 import com.railwayteam.railways.internal.compat.create.content.processing.recipe.ProcessingRecipeBuilder;
 import com.railwayteam.railways.internal.compat.create.content.processing.recipe.ProcessingRecipeSerializer;
-import com.zurrtum.create.foundation.recipe.IRecipeTypeInfo;
+import com.simibubi.create.foundation.recipe.IRecipeTypeInfo;
 import com.railwayteam.railways.internal.compat.create.catnip.platform.CatnipServices;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;

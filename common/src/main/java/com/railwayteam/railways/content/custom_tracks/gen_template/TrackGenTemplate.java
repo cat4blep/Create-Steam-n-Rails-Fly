@@ -20,7 +20,7 @@ package com.railwayteam.railways.content.custom_tracks.gen_template;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.registry.CRTrackMaterials;
-import com.zurrtum.create.content.trains.track.TrackMaterial;
+import com.simibubi.create.content.trains.track.TrackMaterial;
 import net.minecraft.resources.Identifier;
 
 public interface TrackGenTemplate {

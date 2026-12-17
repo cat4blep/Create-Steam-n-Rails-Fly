@@ -4,8 +4,8 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.coupling.TrackCouplerDisplaySource;
 import com.railwayteam.railways.content.distant_signals.SignalDisplaySource;
 import com.railwayteam.railways.content.switches.SwitchDisplaySource;
-import com.zurrtum.create.api.behaviour.display.DisplaySource;
-import com.zurrtum.create.api.registry.CreateRegistries;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
+import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 import com.railwayteam.railways.internal.compat.registrate.util.entry.RegistryEntry;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
@@ -31,7 +31,7 @@ public class CRDisplaySources {
 
     private static <T extends DisplaySource> RegistryEntry<T> register(String name, Supplier<T> factory) {
         Identifier id = Railways.asResource(name);
-        T value = Registry.register(CreateRegistries.DISPLAY_SOURCE, id, factory.get());
+        T value = Registry.register(CreateBuiltInRegistries.DISPLAY_SOURCE, id, factory.get());
         return new RegistryEntry<>(id, value);
     }
 }

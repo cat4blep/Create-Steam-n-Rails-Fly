@@ -12,16 +12,16 @@ package com.railwayteam.railways.registry.fabric;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.fuel.tank.FuelTankMountedStorageType;
-import com.zurrtum.create.AllMountedStorageTypes;
-import com.zurrtum.create.api.registry.CreateRegistries;
-import com.zurrtum.create.api.registry.CreateRegistryKeys;
+import com.simibubi.create.AllMountedStorageTypes;
+import com.simibubi.create.api.registry.CreateBuiltInRegistries;
+import com.simibubi.create.api.registry.CreateRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 
 public final class CRMountedStorageTypesImpl {
     public static final FuelTankMountedStorageType FUEL_TANK = Registry.register(
-        CreateRegistries.MOUNTED_FLUID_STORAGE_TYPE,
-        ResourceKey.create(CreateRegistryKeys.MOUNTED_FLUID_STORAGE_TYPE, Railways.asResource("fuel_tank")),
+        CreateBuiltInRegistries.MOUNTED_FLUID_STORAGE_TYPE,
+        ResourceKey.create(CreateRegistries.MOUNTED_FLUID_STORAGE_TYPE, Railways.asResource("fuel_tank")),
         new FuelTankMountedStorageType()
     );
 

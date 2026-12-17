@@ -20,7 +20,7 @@ package com.railwayteam.railways.content.custom_tracks.casing;
 
 import com.railwayteam.railways.registry.CRBlockEntities;
 import com.railwayteam.railways.registry.CRShapes;
-import com.zurrtum.create.foundation.block.ProperWaterloggedBlock;
+import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 import com.railwayteam.railways.internal.annotation.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

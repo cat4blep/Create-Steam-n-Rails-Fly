@@ -19,10 +19,10 @@
 package com.railwayteam.railways.content.switches;
 
 import com.railwayteam.railways.registry.CRGuiTextures;
-import com.zurrtum.create.catnip.animation.LerpedFloat;
+import net.createmod.catnip.animation.LerpedFloat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.world.level.GameType;
 import org.jetbrains.annotations.Nullable;
 
@@ -60,7 +60,7 @@ public class TrainHUDSwitchExtension {
                 CRGuiTextures.TRAIN_HUD_SWITCH_ANDESITE;
         int renderedHeight = (int) (bg.height * progress + 0.5);
         int yPos = baseY + (int) (-16 * progress - 0.5);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, bg.location, baseX + 131, yPos,
+        graphics.blit(GuiPipeline.TEXTURED, bg.location, baseX + 131, yPos,
                 bg.startX, bg.startY, bg.width, renderedHeight, 256, 256);
 
         if (progress > 0.99 && switchState != null) {

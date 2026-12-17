@@ -18,13 +18,14 @@ package com.railwayteam.railways.content.buffer.fabric;
 import com.google.common.base.Suppliers;
 import com.mojang.math.Axis;
 import com.mojang.math.Transformation;
+import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.MapCodec;
 import com.railwayteam.railways.content.buffer.IDyedBuffer;
 import com.railwayteam.railways.content.buffer.IMaterialAdaptingBuffer;
 import com.railwayteam.railways.content.buffer.TrackBufferBlock;
-import com.zurrtum.create.client.flywheel.lib.model.baked.ItemModelRenderHelper;
-import com.zurrtum.create.client.foundation.model.BakedModelHelper;
-import com.zurrtum.create.client.infrastructure.model.WrapperBlockStateModel;
+import dev.engine_room.flywheel.lib.model.baked.ItemModelRenderHelper;
+import com.simibubi.create.foundation.model.BakedModelHelper;
+import com.simibubi.create.infrastructure.model.WrapperBlockStateModel;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -54,9 +55,9 @@ import net.minecraft.client.resources.model.sprite.TextureSlots;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtUtils;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.nbt.Tag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.DyeColor;
@@ -73,6 +74,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
@@ -166,6 +168,20 @@ public class BufferModel extends WrapperBlockStateModel {
             .add(0.5f, 0.5f, 0.5f);
     }
 
+    /** Item components can store a bare block id, a full state, or an older Name/Properties compound. */
+    public static Optional<BlockState> readItemMaterial(CompoundTag tag) {
+        Tag material = tag.get("Material");
+        if (material == null)
+            return Optional.empty();
+        if (material instanceof CompoundTag legacy && legacy.contains("Name") && !legacy.contains("id")) {
+            material = new Dynamic<>(NbtOps.INSTANCE, material)
+                .renameField("Name", "id")
+                .renameField("Properties", "properties")
+                .getValue();
+        }
+        return BlockState.CODEC.parse(NbtOps.INSTANCE, material).result().filter(state -> !state.isAir());
+    }
+
     private record SwapData(@Nullable BlockState material, @Nullable DyeColor color) {
         static SwapData from(@Nullable BlockEntity blockEntity) {
             BlockState material = blockEntity instanceof IMaterialAdaptingBuffer adapting
@@ -181,12 +197,7 @@ public class BufferModel extends WrapperBlockStateModel {
                 return new SwapData(null, null);
 
             CompoundTag tag = data.copyTagWithoutId();
-            BlockState material = tag.contains("Material")
-                ? NbtUtils.readBlockState(
-                    BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK),
-                    tag.getCompound("Material").orElse(new CompoundTag())
-                )
-                : null;
+            BlockState material = readItemMaterial(tag).orElse(null);
             DyeColor color = tag.getInt("Color").isPresent()
                 ? DyeColor.byId(tag.getInt("Color").orElse(0))
                 : null;

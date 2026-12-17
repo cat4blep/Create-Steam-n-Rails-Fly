@@ -11,11 +11,11 @@
 package com.railwayteam.railways.content.fuel.tank;
 
 import com.railwayteam.railways.registry.fabric.CRBlockEntitiesImpl;
-import com.zurrtum.create.api.connectivity.ConnectivityHandler;
-import com.zurrtum.create.content.equipment.symmetryWand.SymmetryWandItem;
-import com.zurrtum.create.foundation.block.IBE;
-import com.zurrtum.create.foundation.item.ItemPlacementSoundContext;
-import com.zurrtum.create.infrastructure.fluids.FluidStack;
+import com.simibubi.create.api.connectivity.ConnectivityHandler;
+import com.simibubi.create.content.equipment.symmetryWand.SymmetryWandItem;
+import com.simibubi.create.foundation.block.IBE;
+import com.simibubi.create.foundation.item.ItemPlacementSoundContext;
+import com.simibubi.create.infrastructure.fluids.FluidStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -30,7 +30,6 @@ import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -151,7 +150,7 @@ public class FuelTankItem extends BlockItem {
             context,
             0.1f,
             1.5f,
-            SILENCED_METAL.getPlaceSound()
+            SoundEvents.METAL.placeSound().orElseThrow().value()
         );
         for (int x = 0; x < width; x++) {
             for (int z = 0; z < width; z++) {
@@ -162,14 +161,4 @@ public class FuelTankItem extends BlockItem {
             }
         }
     }
-
-    public static final SoundType SILENCED_METAL = new SoundType(
-        0.1F,
-        1.5F,
-        SoundEvents.METAL_BREAK,
-        SoundEvents.METAL_STEP,
-        SoundEvents.METAL_PLACE,
-        SoundEvents.METAL_HIT,
-        SoundEvents.METAL_FALL
-    );
 }

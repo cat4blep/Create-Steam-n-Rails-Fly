@@ -20,9 +20,9 @@ package com.railwayteam.railways.content.custom_bogeys.renderer.narrow;
 
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
-import com.zurrtum.create.client.AllPartialModels;
-import com.zurrtum.create.client.flywheel.lib.transform.Affine;
-import com.zurrtum.create.catnip.data.Iterate;
+import com.simibubi.create.AllPartialModels;
+import dev.engine_room.flywheel.lib.transform.Affine;
+import net.createmod.catnip.data.Iterate;
 import net.minecraft.nbt.CompoundTag;
 
 import static com.railwayteam.railways.registry.CRBlockPartials.NARROW_FRAME;

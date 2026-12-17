@@ -22,29 +22,27 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.railwayteam.railways.config.CRConfigs;
-import com.zurrtum.create.AllHandle;
+import com.simibubi.create.content.trains.entity.TrainRelocationPacket;
 import net.minecraft.core.Position;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(value = AllHandle.class, remap = false)
+@Mixin(value = TrainRelocationPacket.class, remap = false)
 public class MixinAllHandleRelocationRange {
     @WrapOperation(
-        method = "onTrainRelocation",
+        method = "handle",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/phys/Vec3;closerThan(Lnet/minecraft/core/Position;D)Z")
     )
-    private static boolean railways$unrestrictRelocationRange(
+    private boolean railways$unrestrictRelocationRange(
         Vec3 instance,
         Position origin,
         double distance,
         Operation<Boolean> original,
-        @Local(argsOnly = true) ServerGamePacketListenerImpl listener
+        @Local(argsOnly = true) ServerPlayer sender
     ) {
-        ServerPlayer sender = listener.player;
-        if (sender != null && sender.isCreative() && CRConfigs.server().unlimitedCreativeRelocation.get())
+        if (sender.isCreative() && CRConfigs.server().unlimitedCreativeRelocation.get())
             return true;
 
         return original.call(instance, origin, distance);

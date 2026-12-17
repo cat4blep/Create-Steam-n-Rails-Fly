@@ -19,8 +19,8 @@
 package com.railwayteam.railways.fabric_mixin;
 
 import com.railwayteam.railways.mixin_interfaces.IBufferBlockedTrain;
-import com.zurrtum.create.content.trains.entity.Carriage;
-import com.zurrtum.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.Train;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;

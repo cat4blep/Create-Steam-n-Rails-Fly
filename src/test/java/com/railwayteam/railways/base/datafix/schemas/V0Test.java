@@ -19,8 +19,12 @@ import com.mojang.serialization.JsonOps;
 import com.google.gson.JsonParser;
 import com.google.gson.JsonObject;
 import com.railwayteam.railways.base.datafix.CRReferences;
+import com.railwayteam.railways.base.datafix.fixes.CompatCherryTrackFix;
+import com.railwayteam.railways.base.datafix.fixes.SmokestackPartFix;
 import com.railwayteam.railways.base.datafix.fixes.UpsideDownMonoBogeyFix;
 import com.railwayteam.railways.base.datafix.fixes.StreamlinedSmokeStackFacingFix;
+import com.railwayteam.railways.content.smokestack.block.variable.VariableStackPart;
+import net.minecraft.util.datafix.fixes.BlockStateFieldNamesFix;
 import net.minecraft.util.datafix.fixes.References;
 import net.minecraft.util.datafix.schemas.NamespacedSchema;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -35,14 +39,73 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 class V0Test {
     private static com.mojang.datafixers.DataFixer fixer(boolean trinkets) {
-        DataFixerBuilder builder = new DataFixerBuilder(2);
+        DataFixerBuilder builder = new DataFixerBuilder(12);
         Schema parent = trinkets ? new TrinketsSchema(100, null) : new VanillaSchema(100, null);
         builder.addSchema(0, (version, ignored) -> new V0(version, parent));
         Schema v1 = builder.addSchema(1, NamespacedSchema::new);
         builder.addFixer(new UpsideDownMonoBogeyFix(v1, "legacy bogey"));
         Schema v2 = builder.addSchema(2, NamespacedSchema::new);
         builder.addFixer(new StreamlinedSmokeStackFacingFix(v2, "legacy streamlined smokestack"));
+        builder.addFixer(new CompatCherryTrackFix(v2, "legacy cherry track"));
+        Schema v11 = builder.addSchema(11, NamespacedSchema::new);
+        builder.addFixer(new SmokestackPartFix(v11, "legacy smokestack part",
+            "railways:smokestack_streamlined", VariableStackPart.SINGLE));
+        builder.addFixer(new BlockStateFieldNamesFix(builder.addSchema(12, NamespacedSchema::new)));
         return builder.build().fixer();
+    }
+
+    @ParameterizedTest
+    @CsvSource({"Name,Properties", "id,properties"})
+    void migratesBothBlockStateFormats(String id, String properties) {
+        var input = JsonParser.parseString("""
+            {"data":{"Trains":[{"Carriages":[{"Entity":{
+              "id":"create:carriage_contraption",
+              "Contraption":{"Blocks":{"Palette":[
+                {"%1$s":"railways:mono_bogey_upside_down"},
+                {"%1$s":"railways:track_byg_cherry_wide","%2$s":{"waterlogged":"false"}},
+                {"%1$s":"railways:smokestack_streamlined","%2$s":{"axis":"x"}}
+              ]}}
+            }}]}]}}
+            """.formatted(id, properties));
+        var expected = JsonParser.parseString("""
+            {"data":{"Trains":[{"Carriages":[{"Entity":{
+              "id":"create:carriage_contraption",
+              "Contraption":{"Blocks":{"Palette":[
+                {"id":"railways:mono_bogey","properties":{"upside_down":"true"}},
+                {"id":"railways:track_cherry_wide","properties":{"waterlogged":"false"}},
+                {"id":"railways:smokestack_streamlined","properties":{"facing":"east","part":"single"}}
+              ]}}
+            }}]}]}}
+            """);
+        var fixer = fixer(false);
+        var updated = fixer.update(CRReferences.SAVED_DATA_CREATE_TRACKS,
+            new Dynamic<>(JsonOps.INSTANCE, input), 0, 12);
+        assertEquals(expected, updated.getValue());
+        assertEquals(expected, fixer.update(CRReferences.SAVED_DATA_CREATE_TRACKS, updated, 0, 12).getValue());
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void upgradesVersionElevenPalettesWithoutRenamingOtherTags(boolean trinkets) {
+        var input = JsonParser.parseString("""
+            {"data":{"Trains":[{"Name":"Express","Carriages":[{"Entity":{
+              "id":"create:carriage_contraption",
+              "Contraption":{"Blocks":{"Palette":[
+                {"Name":"minecraft:oak_log","Properties":{"axis":"z"}},
+                {"id":"create:track","properties":{"waterlogged":"false"}}
+              ]}},
+              "OtherModData":{"Name":"custom","Properties":{"foo":42}}
+            }}]}]}}
+            """);
+        var expected = input.deepCopy().getAsJsonObject();
+        expected.getAsJsonObject("data").getAsJsonArray("Trains").get(0).getAsJsonObject()
+            .getAsJsonArray("Carriages").get(0).getAsJsonObject().getAsJsonObject("Entity")
+            .getAsJsonObject("Contraption").getAsJsonObject("Blocks").getAsJsonArray("Palette")
+            .set(0, JsonParser.parseString("""
+                {"id":"minecraft:oak_log","properties":{"axis":"z"}}
+                """));
+        assertEquals(expected, fixer(trinkets).update(CRReferences.SAVED_DATA_CREATE_TRACKS,
+            new Dynamic<>(JsonOps.INSTANCE, input), 11, 12).getValue());
     }
 
     @ParameterizedTest

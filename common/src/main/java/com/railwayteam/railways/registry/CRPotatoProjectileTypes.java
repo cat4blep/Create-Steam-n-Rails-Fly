@@ -3,8 +3,8 @@ package com.railwayteam.railways.registry;
 import com.mojang.serialization.MapCodec;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.palettes.painting.PaintPitcherItem;
-import com.zurrtum.create.api.equipment.potatoCannon.PotatoProjectileBlockHitAction;
-import com.zurrtum.create.api.registry.CreateRegistries;
+import com.simibubi.create.api.equipment.potatoCannon.PotatoProjectileBlockHitAction;
+import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelAccessor;
@@ -32,7 +32,7 @@ public class CRPotatoProjectileTypes {
 
     public static void register() {
         Registry.register(
-            CreateRegistries.POTATO_PROJECTILE_BLOCK_HIT_ACTION,
+            CreateBuiltInRegistries.POTATO_PROJECTILE_BLOCK_HIT_ACTION,
             Railways.asResource("paint"),
             PaintAction.CODEC
         );

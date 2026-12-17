@@ -15,6 +15,7 @@
     "client.MixinBogeyBlockEntityRendererVirtualCoupling",
     "client.MixinCarriageContraptionVisual",
     "client.MixinCarriageAudioBehaviour",
+    "client.MixinCarriageBogeyInvisibleCoupler",
     "client.MixinCarriageParticleBehaviour",
     "client.MixinCurvedTrackInteraction",
     "client.MixinKeyboardHandler",

@@ -10,9 +10,9 @@
 
 package com.railwayteam.railways.content.schedule;
 
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.content.trains.schedule.condition.ScheduleWaitCondition;
-import com.zurrtum.create.content.trains.station.GlobalStation;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.schedule.condition.ScheduleWaitCondition;
+import com.simibubi.create.content.trains.station.GlobalStation;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;

@@ -68,7 +68,7 @@ public class ChimneyPushParticle extends CustomAnimatedTextureSheetParticle {
     protected double getAnimationProgress() {
         int age = Math.min(this.age, this.lifetime - 1);
         double lifeFactor = age / (double) this.lifetime;
-        return Mth.clamp(lifeFactor, 0, 1) * getAnimationFactor();
+        return Math.clamp(lifeFactor, 0, 1) * getAnimationFactor();
     }
 
     @Override

@@ -196,7 +196,7 @@ public enum PalettesColor implements StringRepresentable {
                 if (!dyeColor.getSerializedName().equals(color.getSerializedName())) {
                     throw new IllegalStateException("Main-series color " + color + " has a mismatched DyeColor");
                 }
-                if (!color.getMapColor().equals(dyeColor.getMapColor())) {
+                if (!color.getMapColor().equals(MapColor.DYE_TO_DEFAULT_COLOR.pick(dyeColor))) {
                     throw new IllegalStateException("Main-series color " + color + " has a mismatched MapColor");
                 }
             }

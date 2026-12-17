@@ -18,8 +18,8 @@
 
 package com.railwayteam.railways.content.extended_sliding_doors;
 
-import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorBlockEntity;
-import com.zurrtum.create.foundation.blockEntity.behaviour.scrollValue.ServerScrollOptionBehaviour;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlockEntity;
+import com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ServerScrollOptionBehaviour;
 import net.minecraft.world.level.storage.ValueInput;
 
 public final class SlidingDoorModeServerBehaviour extends ServerScrollOptionBehaviour<SlidingDoorMode> {

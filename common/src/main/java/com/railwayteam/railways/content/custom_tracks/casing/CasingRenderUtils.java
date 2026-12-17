@@ -11,32 +11,32 @@
 package com.railwayteam.railways.content.custom_tracks.casing;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.engine_room.flywheel.lib.transform.PoseTransformStack;
 import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
 import com.railwayteam.railways.registry.CRBlockPartials;
 import com.railwayteam.railways.registry.CRTrackMaterials;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.catnip.math.AngleHelper;
-import com.zurrtum.create.client.catnip.math.VecHelper;
-import com.zurrtum.create.client.catnip.render.SuperBufferFactory;
-import com.zurrtum.create.client.catnip.render.SuperByteBufferRenderState;
-import com.zurrtum.create.client.content.trains.track.TrackRenderer.SegmentAngles;
-import com.zurrtum.create.client.flywheel.api.instance.InstancerProvider;
-import com.zurrtum.create.client.flywheel.api.material.CardinalLightingMode;
-import com.zurrtum.create.client.flywheel.api.model.Model;
-import com.zurrtum.create.client.flywheel.lib.instance.InstanceTypes;
-import com.zurrtum.create.client.flywheel.lib.instance.TransformedInstance;
-import com.zurrtum.create.client.flywheel.lib.material.LightShaders;
-import com.zurrtum.create.client.flywheel.lib.material.SimpleMaterial;
-import com.zurrtum.create.client.flywheel.lib.model.ModelUtil;
-import com.zurrtum.create.client.flywheel.lib.model.baked.BakedModelBuilder;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
-import com.zurrtum.create.client.flywheel.lib.transform.TransformStack;
-import com.zurrtum.create.content.trains.track.BezierConnection;
-import com.zurrtum.create.content.trains.track.TrackBlockEntity;
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.data.Pair;
+import net.createmod.catnip.math.AngleHelper;
+import net.createmod.catnip.math.VecHelper;
+import net.createmod.catnip.render.SuperBufferFactory;
+import net.createmod.catnip.render.SuperByteBufferRenderState;
+import com.simibubi.create.content.trains.track.TrackRenderer.SegmentAngles;
+import dev.engine_room.flywheel.api.instance.InstancerProvider;
+import dev.engine_room.flywheel.api.material.CardinalLightingMode;
+import dev.engine_room.flywheel.api.model.Model;
+import dev.engine_room.flywheel.lib.instance.InstanceTypes;
+import dev.engine_room.flywheel.lib.instance.TransformedInstance;
+import dev.engine_room.flywheel.lib.material.LightShaders;
+import dev.engine_room.flywheel.lib.material.SimpleMaterial;
+import dev.engine_room.flywheel.lib.model.ModelUtil;
+import dev.engine_room.flywheel.lib.model.baked.BakedModelBuilder;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import com.simibubi.create.content.trains.track.BezierConnection;
+import com.simibubi.create.content.trains.track.TrackBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.builders.UVPair;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -68,8 +68,8 @@ import java.util.function.Function;
 
 import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.NARROW_GAUGE;
 import static com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType.WIDE_GAUGE;
-import static com.zurrtum.create.client.catnip.render.SpriteShiftEntry.getUnInterpolatedU;
-import static com.zurrtum.create.client.catnip.render.SpriteShiftEntry.getUnInterpolatedV;
+import static net.createmod.catnip.render.SpriteShiftEntry.getUnInterpolatedU;
+import static net.createmod.catnip.render.SpriteShiftEntry.getUnInterpolatedV;
 
 /** Utilities shared by the block-entity and Flywheel track-casing render paths. */
 public abstract class CasingRenderUtils {
@@ -281,7 +281,7 @@ public abstract class CasingRenderUtils {
 
         BlockPos pos = blockEntity.getBlockPos();
         PoseStack matrices = new PoseStack();
-        TransformStack.of(matrices).nudge((int) pos.asLong());
+        new PoseTransformStack(matrices).nudge((int) pos.asLong());
         TrackCasingLayout.straight(blockEntity, pos, matrices, sink);
         for (BezierConnection connection : blockEntity.getConnections().values())
             TrackCasingLayout.curve(connection, pos, matrices, segmentFactory, sink);
@@ -492,7 +492,7 @@ public abstract class CasingRenderUtils {
             if (Math.abs(signum) < 0.5)
                 signum = yawPitchNormal.distanceToSqr(normal) < 0.5 ? -1 : 1;
             double dot = difference.cross(normal).normalize().dot(yawPitchNormal);
-            double roll = Math.acos(Mth.clamp(dot, -1, 1)) * signum;
+            double roll = Math.acos(Math.clamp(dot, -1, 1)) * signum;
             return new Vec3(pitch, yaw, roll);
         }
     }

@@ -19,8 +19,8 @@
 package com.railwayteam.railways.content.coupling.coupler;
 
 
-import com.zurrtum.create.content.trains.graph.EdgePointType;
-import com.zurrtum.create.content.trains.track.TrackTargetingBlockItem;
+import com.simibubi.create.content.trains.graph.EdgePointType;
+import com.simibubi.create.content.trains.track.TrackTargetingBlockItem;
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullBiFunction;
 import net.minecraft.world.level.block.Block;
 

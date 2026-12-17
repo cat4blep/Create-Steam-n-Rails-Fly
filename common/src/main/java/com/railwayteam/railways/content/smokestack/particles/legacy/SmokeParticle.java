@@ -19,7 +19,7 @@
 package com.railwayteam.railways.content.smokestack.particles.legacy;
 
 import com.railwayteam.railways.config.CRConfigs;
-import com.zurrtum.create.catnip.animation.LerpedFloat;
+import net.createmod.catnip.animation.LerpedFloat;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;

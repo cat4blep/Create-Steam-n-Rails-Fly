@@ -28,9 +28,9 @@ import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.railwayteam.railways.registry.CRTrackMaterials.CRTrackType;
 import com.railwayteam.railways.util.TextUtils;
 import com.railwayteam.railways.util.Utils;
-import com.zurrtum.create.content.processing.sequenced.SequencedAssemblyItem;
-import com.zurrtum.create.content.trains.track.TrackBlock;
-import com.zurrtum.create.content.trains.track.TrackMaterial;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
+import com.simibubi.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullSupplier;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -93,7 +93,7 @@ public class GenericTrackCompat {
             Optional<Block> baseBlock = BuiltInRegistries.BLOCK.getOptional(getSlabLocation(name));
             if (baseBlock.isEmpty()) {
                 if (!shouldRegisterMissing()) continue; // skip if we shouldn't register tracks for missing base blocks
-                if (isDataGen() || Utils.isDevEnv())
+                if (modLoaded && (isDataGen() || Utils.isDevEnv()))
                     Railways.LOGGER.error("Failed to locate base block at {} for {}", getSlabLocation(name), asResource(name));
             }
             // standard gauge

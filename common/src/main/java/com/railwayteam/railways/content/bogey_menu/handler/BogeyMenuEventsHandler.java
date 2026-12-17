@@ -4,27 +4,37 @@ import com.railwayteam.railways.annotation.multiloader.MultiLoaderEvent;
 import com.railwayteam.railways.content.bogey_menu.BogeyMenuScreen;
 import com.railwayteam.railways.registry.CRKeys;
 import com.railwayteam.railways.util.EntityUtils;
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.client.catnip.gui.ScreenOpener;
+import com.simibubi.create.AllBlocks;
+import net.createmod.catnip.gui.ScreenOpener;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.level.GameType;
 
 public class BogeyMenuEventsHandler {
 	public static int COOLDOWN = 0;
+	private static boolean wasPressed;
 
 	@MultiLoaderEvent
 	public static void clientTick() {
-		if (COOLDOWN > 0 && !CRKeys.BOGEY_MENU.isPressed())
+		boolean pressed = CRKeys.BOGEY_MENU.isPressed();
+		if (COOLDOWN > 0 && !pressed)
 			COOLDOWN--;
+		if (pressed && !wasPressed && CRKeys.BOGEY_MENU.isMouseBound())
+			tryOpen();
+		wasPressed = pressed;
 	}
 
 	@MultiLoaderEvent
 	public static void onKeyInput(int key, boolean pressed) {
+		if (pressed && CRKeys.BOGEY_MENU.matchesKey(key))
+			tryOpen();
+	}
+
+	private static void tryOpen() {
 		Minecraft mc = Minecraft.getInstance();
-		if (mc.gameMode == null || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
+		if (COOLDOWN > 0 || mc.gui.screen() != null)
 			return;
-		if (key != CRKeys.BOGEY_MENU.getBoundCode() || !pressed || COOLDOWN > 0)
+		if (mc.gameMode == null || mc.gameMode.getPlayerMode() == GameType.SPECTATOR)
 			return;
 
 		LocalPlayer player = mc.player;

@@ -15,10 +15,10 @@ import com.railwayteam.railways.content.coupling.VirtualCouplerRendering;
 import com.railwayteam.railways.content.coupling.VirtualCouplerRendering.CouplerRenderState;
 import com.railwayteam.railways.mixin_interfaces.IBogeyRenderStateVirtualCoupling;
 import com.railwayteam.railways.mixin_interfaces.IStandardBogeyTEVirtualCoupling;
-import com.zurrtum.create.client.content.trains.bogey.BogeyBlockEntityRenderer;
-import com.zurrtum.create.client.content.trains.bogey.BogeyBlockEntityRenderer.BogeyBlockEntityRenderState;
-import com.zurrtum.create.content.trains.bogey.AbstractBogeyBlockEntity;
-import com.zurrtum.create.content.trains.bogey.StandardBogeyBlockEntity;
+import com.simibubi.create.content.trains.bogey.BogeyBlockEntityRenderer;
+import com.simibubi.create.content.trains.bogey.BogeyBlockEntityRenderer.BogeyBlockEntityRenderState;
+import com.simibubi.create.content.trains.bogey.AbstractBogeyBlockEntity;
+import com.simibubi.create.content.trains.bogey.StandardBogeyBlockEntity;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -33,7 +33,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = BogeyBlockEntityRenderer.class, remap = false)
 public class MixinBogeyBlockEntityRendererVirtualCoupling {
     @Inject(
-        method = "extractRenderState(Lcom/zurrtum/create/content/trains/bogey/AbstractBogeyBlockEntity;Lcom/zurrtum/create/client/content/trains/bogey/BogeyBlockEntityRenderer$BogeyBlockEntityRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
+        method = "extractRenderState(Lcom/simibubi/create/content/trains/bogey/AbstractBogeyBlockEntity;Lcom/simibubi/create/content/trains/bogey/BogeyBlockEntityRenderer$BogeyBlockEntityRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
         at = @At("TAIL")
     )
     private void railways$extractVirtualCoupler(
@@ -69,7 +69,7 @@ public class MixinBogeyBlockEntityRendererVirtualCoupling {
     }
 
     @Inject(
-        method = "submit(Lcom/zurrtum/create/client/content/trains/bogey/BogeyBlockEntityRenderer$BogeyBlockEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
+        method = "submit(Lcom/simibubi/create/content/trains/bogey/BogeyBlockEntityRenderer$BogeyBlockEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
         at = @At("RETURN")
     )
     private void railways$submitVirtualCoupler(

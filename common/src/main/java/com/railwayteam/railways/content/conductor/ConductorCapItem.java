@@ -19,7 +19,7 @@
 package com.railwayteam.railways.content.conductor;
 
 import com.railwayteam.railways.Railways;
-import com.zurrtum.create.AllBlocks;
+import com.simibubi.create.AllBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
@@ -51,7 +51,7 @@ public abstract class ConductorCapItem extends Item {
     return com.railwayteam.railways.content.conductor.fabric.ConductorCapItemImpl.create(props, color);
   }
 
-  static boolean isCasing (Block block) { return block == AllBlocks.ANDESITE_CASING; }
+  static boolean isCasing (Block block) { return block == AllBlocks.ANDESITE_CASING.get(); }
   static boolean isCasing (BlockState state) { return isCasing(state.getBlock()); }
   static boolean isCasing (Level level, BlockPos pos) { return isCasing(level.getBlockState(pos)); }
 

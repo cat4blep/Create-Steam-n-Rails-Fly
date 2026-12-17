@@ -18,7 +18,7 @@
 
 package com.railwayteam.railways.mixin;
 
-import com.zurrtum.create.content.equipment.toolbox.ToolboxInventory;
+import com.simibubi.create.content.equipment.toolbox.ToolboxInventory;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;

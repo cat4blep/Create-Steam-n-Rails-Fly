@@ -19,7 +19,7 @@
 package com.railwayteam.railways.content.buffer.single_deco;
 
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullFunction;
-import com.zurrtum.create.catnip.math.VoxelShaper;
+import net.createmod.catnip.math.VoxelShaper;
 import com.railwayteam.railways.internal.annotation.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

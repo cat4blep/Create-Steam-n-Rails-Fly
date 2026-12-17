@@ -19,7 +19,7 @@
 package com.railwayteam.railways.util.packet;
 
 import com.railwayteam.railways.multiloader.S2CPacket;
-import com.zurrtum.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.entity.Train;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 

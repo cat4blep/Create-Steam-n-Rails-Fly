@@ -20,8 +20,8 @@ package com.railwayteam.railways.fabric_mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.railwayteam.railways.content.conductor.ConductorEntity;
-import com.zurrtum.create.content.contraptions.actors.seat.SeatMovementBehaviour;
-import com.zurrtum.create.content.contraptions.behaviour.MovementContext;
+import com.simibubi.create.content.contraptions.actors.seat.SeatMovementBehaviour;
+import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;

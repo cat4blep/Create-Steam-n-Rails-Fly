@@ -13,8 +13,8 @@ package com.railwayteam.railways.registry;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.schedule.client.RedstoneLinkInstructionRender;
 import com.railwayteam.railways.content.schedule.client.StationLoadedConditionRender;
-import com.zurrtum.create.client.AllScheduleRenders;
-import com.zurrtum.create.client.content.trains.schedule.destination.DestinationInstructionRender;
+import com.simibubi.create.AllScheduleRenders;
+import com.simibubi.create.content.trains.schedule.destination.DestinationInstructionRender;
 
 /** Attaches Create Fly's client-only editors to Railways schedule entries. */
 public final class CRScheduleClient {

@@ -3,7 +3,7 @@
   "id": "railways",
   "version": "${version}",
   "name": "Create: Steam 'n' Rails",
-  "description": "Create: Steam 'n' Rails port for Create Fly 26.3",
+  "description": "Create: Steam 'n' Rails port for Create Beta on Minecraft 26.4",
   "authors": [
     "R2bEEaton"
   ],
@@ -36,6 +36,7 @@
     "railways-common.mixins.json"
   ],
   "depends": {
+    "java": ">=25",
     "minecraft": "${minecraft_dependency_version}",
     "fabricloader": ">=${fabric_loader_version}",
     "fabric-api": ">=${fabric_api_version}",

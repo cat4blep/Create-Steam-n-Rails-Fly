@@ -43,13 +43,14 @@ public class SmokestackPartFix extends DataFix {
         return this.fixTypeEverywhereTyped(
             this.name,
             this.getInputSchema().getType(References.BLOCK_STATE),
-            typed -> typed.update(DSL.remainderFinder(),dynamic -> {
-                Optional<String> name = dynamic.get("Name").asString().result();
+            typed -> typed.update(DSL.remainderFinder(), dynamic -> {
+                BlockStateKeys keys = BlockStateKeys.of(dynamic);
+                Optional<String> name = dynamic.get(keys.id).asString().result();
                 if (name.isPresent() && name.get().equals(this.blockId)) {
-                    Dynamic<?> properties = dynamic.get("Properties").orElseEmptyMap();
+                    Dynamic<?> properties = dynamic.get(keys.properties).orElseEmptyMap();
                     if (properties.get("part").result().isEmpty()) {
                         properties = properties.set("part", dynamic.createString(this.defaultPart.getSerializedName()));
-                        dynamic = dynamic.set("Properties", properties);
+                        dynamic = dynamic.set(keys.properties, properties);
                     }
                 }
                 return dynamic;

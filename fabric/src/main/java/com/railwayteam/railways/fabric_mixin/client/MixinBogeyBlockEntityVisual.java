@@ -1,9 +1,9 @@
 package com.railwayteam.railways.fabric_mixin.client;
 
-import com.zurrtum.create.client.content.trains.bogey.BogeyBlockEntityVisual;
-import com.zurrtum.create.client.content.trains.bogey.BogeyVisual;
-import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext;
-import com.zurrtum.create.content.trains.bogey.AbstractBogeyBlockEntity;
+import com.simibubi.create.content.trains.bogey.BogeyBlockEntityVisual;
+import com.simibubi.create.content.trains.bogey.BogeyVisual;
+import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import com.simibubi.create.content.trains.bogey.AbstractBogeyBlockEntity;
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

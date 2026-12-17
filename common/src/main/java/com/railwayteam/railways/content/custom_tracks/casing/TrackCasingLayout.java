@@ -11,17 +11,17 @@
 package com.railwayteam.railways.content.custom_tracks.casing;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.engine_room.flywheel.lib.transform.PoseTransformStack;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
 import com.railwayteam.railways.registry.CRBlockPartials;
 import com.railwayteam.railways.registry.CRTrackMaterials;
-import com.zurrtum.create.catnip.data.Iterate;
-import com.zurrtum.create.client.content.trains.track.TrackRenderer.SegmentAngles;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
-import com.zurrtum.create.client.flywheel.lib.transform.TransformStack;
-import com.zurrtum.create.content.trains.track.BezierConnection;
-import com.zurrtum.create.content.trains.track.TrackBlock;
-import com.zurrtum.create.content.trains.track.TrackBlockEntity;
-import com.zurrtum.create.content.trains.track.TrackShape;
+import net.createmod.catnip.data.Iterate;
+import com.simibubi.create.content.trains.track.TrackRenderer.SegmentAngles;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import com.simibubi.create.content.trains.track.BezierConnection;
+import com.simibubi.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackBlockEntity;
+import com.simibubi.create.content.trains.track.TrackShape;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -57,8 +57,8 @@ public final class TrackCasingLayout {
         if (blockEntity.isTilted()) {
             double angle = blockEntity.tilt.smoothingAngle.get();
             switch (shape) {
-                case ZO -> TransformStack.of(ms).rotateXDegrees((float) -angle);
-                case XO -> TransformStack.of(ms).rotateZDegrees((float) angle);
+                case ZO -> new PoseTransformStack(ms).rotateXDegrees((float) -angle);
+                case XO -> new PoseTransformStack(ms).rotateZDegrees((float) angle);
             }
         }
 
@@ -97,7 +97,7 @@ public final class TrackCasingLayout {
         if (heightDiff / bc.getLength() <= 4 / 30d) {
             for (Vec3 casingPos : CasingRenderUtils.casingPositions(bc)) {
                 ms.pushPose();
-                TransformStack.of(ms)
+                new PoseTransformStack(ms)
                     .translate(0, shiftDown, 0)
                     .translate(casingPos.x, casingPos.y, casingPos.z)
                     .scale(1.001f);
@@ -116,7 +116,7 @@ public final class TrackCasingLayout {
             BlockPos lightPos = segments.lightPosition[i].offset(pos);
             ms.pushPose();
             applySegmentTransform(ms, segments.tieTransform[i]);
-            TransformStack.of(ms)
+            new PoseTransformStack(ms)
                 .translate(0, (i % 4) * 0.001f, 0)
                 .translate(0, shiftDown, 0)
                 .scale(1.001f);
@@ -150,7 +150,7 @@ public final class TrackCasingLayout {
                                   PartialModel model, Block casingBlock, BlockPos lightPos, Sink sink) {
         ms.pushPose();
         applySegmentTransform(ms, railTransform);
-        TransformStack.of(ms)
+        new PoseTransformStack(ms)
             .translate(0, (segment % 4) * 0.001f, 0)
             .translate(x, shiftDown, 0);
         sink.accept(model, casingBlock, ms.last().copy(), lightPos);
@@ -166,7 +166,7 @@ public final class TrackCasingLayout {
     private static void straightPart(PoseStack ms, PartialModel model, Block casingBlock,
                                      CRBlockPartials.ModelTransform transform, BlockPos lightPos, Sink sink) {
         ms.pushPose();
-        TransformStack.of(ms)
+        new PoseTransformStack(ms)
             .rotateX(transform.rx())
             .rotateY(transform.ry())
             .rotateZ(transform.rz())

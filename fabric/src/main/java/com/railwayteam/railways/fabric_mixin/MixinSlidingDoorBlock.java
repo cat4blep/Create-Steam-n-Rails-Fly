@@ -19,7 +19,7 @@
 package com.railwayteam.railways.fabric_mixin;
 
 import com.railwayteam.railways.content.extended_sliding_doors.SlidingDoorMode;
-import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorBlock;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;

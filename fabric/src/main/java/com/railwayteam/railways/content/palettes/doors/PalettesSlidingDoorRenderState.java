@@ -20,14 +20,14 @@ package com.railwayteam.railways.content.palettes.doors;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.railwayteam.railways.registry.CRBlockPartials;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.catnip.math.AngleHelper;
-import com.zurrtum.create.client.catnip.render.CachedBuffers;
-import com.zurrtum.create.client.catnip.render.SuperByteBufferRenderState;
-import com.zurrtum.create.client.content.decoration.slidingDoor.SlidingDoorRenderer;
-import com.zurrtum.create.client.content.decoration.slidingDoor.SlidingDoorRenderer.DoorRenderState;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
-import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorBlockEntity;
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.math.AngleHelper;
+import net.createmod.catnip.render.CachedBuffers;
+import net.createmod.catnip.render.SuperByteBufferRenderState;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorRenderer;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorRenderer.DoorRenderState;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlockEntity;
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -99,7 +99,7 @@ public final class PalettesSlidingDoorRenderState implements SlidingDoorRenderer
         Vector3fc movementVector = left
             ? facing.getCounterClockWise().getUnitVec3f()
             : facing.getClockWise().getUnitVec3f();
-        float facingScale = Mth.clamp(value * 10, 0, 1) * 0.03125f;
+        float facingScale = Math.clamp(value * 10, 0, 1) * 0.03125f;
         float movementScale = value * value * 0.8125f;
         float offsetX = Math.fma(movementVector.x(), movementScale, facingVector.getX() * facingScale);
         float offsetY = Math.fma(

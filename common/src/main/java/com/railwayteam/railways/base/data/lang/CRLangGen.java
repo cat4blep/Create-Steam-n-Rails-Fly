@@ -24,9 +24,9 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.registry.CRAdvancements;
 import com.railwayteam.railways.registry.CRPalettes;
 import com.railwayteam.railways.registry.CRTags;
-import com.zurrtum.create.foundation.utility.FilesHelper;
+import com.simibubi.create.foundation.utility.FilesHelper;
 import com.railwayteam.railways.internal.compat.registrate.providers.RegistrateLangProvider;
-import com.zurrtum.create.client.ponder.foundation.PonderIndex;
+import net.createmod.ponder.foundation.PonderIndex;
 
 import java.util.Map;
 import java.util.function.BiConsumer;

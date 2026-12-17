@@ -2,8 +2,8 @@ package com.railwayteam.railways.registry;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.distant_signals.SemaphoreDisplayTarget;
-import com.zurrtum.create.api.behaviour.display.DisplayTarget;
-import com.zurrtum.create.api.registry.CreateRegistries;
+import com.simibubi.create.api.behaviour.display.DisplayTarget;
+import com.simibubi.create.api.registry.CreateBuiltInRegistries;
 import com.railwayteam.railways.internal.compat.registrate.util.entry.RegistryEntry;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
@@ -25,7 +25,7 @@ public class CRDisplayTargets {
 
     private static <T extends DisplayTarget> RegistryEntry<T> register(String name, Supplier<T> factory) {
         Identifier id = Railways.asResource(name);
-        T value = Registry.register(CreateRegistries.DISPLAY_TARGET, id, factory.get());
+        T value = Registry.register(CreateBuiltInRegistries.DISPLAY_TARGET, id, factory.get());
         return new RegistryEntry<>(id, value);
     }
 }

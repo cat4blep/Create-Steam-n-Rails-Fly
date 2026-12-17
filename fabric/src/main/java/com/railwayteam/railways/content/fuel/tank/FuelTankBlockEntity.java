@@ -11,9 +11,9 @@
 package com.railwayteam.railways.content.fuel.tank;
 
 import com.railwayteam.railways.content.fuel.LiquidFuelTrainHandler;
-import com.zurrtum.create.content.fluids.tank.FluidTankBlockEntity;
-import com.zurrtum.create.foundation.fluid.FluidTank;
-import com.zurrtum.create.infrastructure.fluids.FluidStack;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
+import com.simibubi.create.foundation.fluid.FluidTank;
+import com.simibubi.create.infrastructure.fluids.FluidStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -30,7 +30,7 @@ public class FuelTankBlockEntity extends FluidTankBlockEntity {
     }
 
     public class FuelTankInventory
-        extends com.zurrtum.create.content.fluids.tank.FluidTankBlockEntity.FluidTankInventory {
+        extends com.simibubi.create.content.fluids.tank.FluidTankBlockEntity.FluidTankInventory {
         public FuelTankInventory(int capacity) {
             super(capacity);
         }

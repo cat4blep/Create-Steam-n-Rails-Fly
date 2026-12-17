@@ -10,8 +10,8 @@
 
 package com.railwayteam.railways.fabric_mixin.client;
 
-import com.zurrtum.create.client.content.trains.track.TrackRenderer.SegmentAngles;
-import com.zurrtum.create.content.trains.track.BezierConnection;
+import com.simibubi.create.content.trains.track.TrackRenderer.SegmentAngles;
+import com.simibubi.create.content.trains.track.BezierConnection;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Invoker;
 

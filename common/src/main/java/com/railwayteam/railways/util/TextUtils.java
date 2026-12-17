@@ -20,14 +20,11 @@ package com.railwayteam.railways.util;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.Style;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Locale;
-import java.util.Optional;
 import java.util.stream.Stream;
 
 public class TextUtils {
@@ -61,13 +58,7 @@ public class TextUtils {
     }
 
     public static Component translateWithFormatting(String key, Object... args) {
-        MutableComponent base = Component.translatable(key, args);
-        StringBuilder partsStringBuilder = new StringBuilder();
-        base.visit((style, part) -> {
-            partsStringBuilder.append(part);
-            return Optional.empty();
-        }, Style.EMPTY);
-        return Component.literal(partsStringBuilder.toString());
+        return Component.literal(Component.translatable(key, args).getString());
     }
 
     public static String joinSpace(@Nullable String... strings) {

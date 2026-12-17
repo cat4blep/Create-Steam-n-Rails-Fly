@@ -12,13 +12,14 @@ package com.railwayteam.railways.fabric_mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.railwayteam.railways.content.shadow_realm.ShadowRealm;
 import com.railwayteam.railways.mixin_interfaces.IShadowTrain;
 import com.railwayteam.railways.mixin_interfaces.RailwaySavedDataDuck;
-import com.zurrtum.create.content.trains.GlobalRailwayManager;
-import com.zurrtum.create.content.trains.RailwaySavedData;
-import com.zurrtum.create.content.trains.entity.Carriage;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.content.trains.graph.DimensionPalette;
+import com.simibubi.create.content.trains.GlobalRailwayManager;
+import com.simibubi.create.content.trains.RailwaySavedData;
+import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.graph.DimensionPalette;
 import net.minecraft.nbt.NbtOps;
 import org.objectweb.asm.Opcodes;
 import org.jspecify.annotations.Nullable;
@@ -36,7 +37,7 @@ public abstract class MixinGlobalRailwayManagerShadow {
         method = "tickTrains",
         at = @At(
             value = "FIELD",
-            target = "Lcom/zurrtum/create/content/trains/entity/Train;invalid:Z",
+            target = "Lcom/simibubi/create/content/trains/entity/Train;invalid:Z",
             opcode = Opcodes.GETFIELD
         )
     )
@@ -49,12 +50,14 @@ public abstract class MixinGlobalRailwayManagerShadow {
             throw new IllegalStateException("Cannot persist a shadow train before RailwaySavedData is loaded");
         }
 
-        // Carriage encoding captures the current contraption and passenger data before the
-        // manager drops the train's live entities and broadcasts RemoveTrainPacket.
+        // Capture every carriage before detaching live entities. Create's subsequent manager
+        // removal only updates the train lists and broadcasts RemoveTrainPacket.
         DimensionPalette dimensions = new DimensionPalette();
         for (Carriage carriage : train.carriages) {
+            ShadowRealm.dropRemovedEntities(carriage);
             Carriage.encode(carriage, NbtOps.INSTANCE, NbtOps.INSTANCE.empty(), dimensions).getOrThrow();
         }
+        train.carriages.forEach(ShadowRealm::detachStoredEntities);
 
         RailwaySavedDataDuck shadowData = (RailwaySavedDataDuck) savedData;
         shadowData.railway$getShadowTrains().put(train.id, train);

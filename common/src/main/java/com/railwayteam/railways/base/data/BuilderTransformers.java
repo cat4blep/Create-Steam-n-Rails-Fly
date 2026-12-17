@@ -57,20 +57,20 @@ import com.railwayteam.railways.registry.CRPalettes.WindowType;
 import com.railwayteam.railways.registry.CRPalettes.Wrapping;
 import com.railwayteam.railways.registry.CRTags;
 import com.railwayteam.railways.util.FusedSupplier;
-import com.zurrtum.create.AllBlocks;
+import com.simibubi.create.AllBlocks;
 import com.railwayteam.railways.internal.compat.create.AllTags;
-import com.zurrtum.create.content.contraptions.behaviour.DoorMovingInteraction;
-import com.zurrtum.create.content.decoration.MetalLadderBlock;
-import com.zurrtum.create.content.kinetics.flywheel.FlywheelBlock;
+import com.simibubi.create.content.contraptions.behaviour.DoorMovingInteraction;
+import com.simibubi.create.content.decoration.MetalLadderBlock;
+import com.simibubi.create.content.kinetics.flywheel.FlywheelBlock;
 import com.railwayteam.railways.internal.compat.create.foundation.data.SharedProperties;
-import com.zurrtum.create.client.foundation.item.ItemDescription;
+import com.simibubi.create.foundation.item.ItemDescription;
 import com.railwayteam.railways.internal.compat.registrate.builders.BlockBuilder;
 import com.railwayteam.railways.internal.compat.registrate.builders.ItemBuilder;
 import com.railwayteam.railways.internal.compat.registrate.providers.DataGenContext;
 import com.railwayteam.railways.internal.compat.registrate.providers.RegistrateBlockstateProvider;
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullBiConsumer;
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullUnaryOperator;
-import com.zurrtum.create.catnip.data.Couple;
+import net.createmod.catnip.data.Couple;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
@@ -86,7 +86,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -123,7 +123,7 @@ public class BuilderTransformers {
     @ApiStatus.Internal
     public static <B extends CRBogeyBlock, P> NonNullUnaryOperator<BlockBuilder<B, P>> sharedBogey() {
         return b -> b.initialProperties(SharedProperties::softMetal)
-            .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+            .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
             .properties(BlockBehaviour.Properties::noOcclusion)
             .transform(pickaxeOnly())
             .tag(AllTags.AllBlockTags.SAFE_NBT.tag)
@@ -170,7 +170,7 @@ public class BuilderTransformers {
         return b -> b
             .initialProperties(SharedProperties::softMetal)
             .properties(p -> p.mapColor(MapColor.COLOR_GRAY))
-            .properties(p -> p.sound(SoundType.NETHERITE_BLOCK))
+            .properties(p -> p.sound(BlockSoundSets.NETHERITE_BLOCK))
             .properties(BlockBehaviour.Properties::noOcclusion)
             .transform(pickaxeOnly());
     }
@@ -240,7 +240,7 @@ public class BuilderTransformers {
         return b -> b.initialProperties(SharedProperties::softMetal)
             .properties(p -> p
                 .mapColor(color.getMapColor())
-                .sound(SoundType.NETHERITE_BLOCK)
+                .sound(BlockSoundSets.NETHERITE_BLOCK)
                 .noOcclusion()
             )
             .tag(CRTags.AllBlockTags.LOCOMETAL.tag)

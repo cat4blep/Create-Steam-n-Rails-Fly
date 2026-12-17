@@ -14,10 +14,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.content.animated_flywheel.FlywheelMovementRender;
 import com.railwayteam.railways.content.palettes.PalettesFlywheelBlock;
-import com.zurrtum.create.client.content.kinetics.flywheel.FlywheelVisual;
-import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
-import com.zurrtum.create.content.kinetics.flywheel.FlywheelBlockEntity;
+import com.simibubi.create.content.kinetics.flywheel.FlywheelVisual;
+import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import com.simibubi.create.content.kinetics.flywheel.FlywheelBlockEntity;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -29,7 +29,7 @@ public abstract class MixinFlywheelVisual {
         method = "<init>",
         at = @At(
             value = "FIELD",
-            target = "Lcom/zurrtum/create/client/AllPartialModels;FLYWHEEL:Lcom/zurrtum/create/client/flywheel/lib/model/baked/PartialModel;",
+            target = "Lcom/simibubi/create/AllPartialModels;FLYWHEEL:Ldev/engine_room/flywheel/lib/model/baked/PartialModel;",
             opcode = Opcodes.GETSTATIC
         )
     )

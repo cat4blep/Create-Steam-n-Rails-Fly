@@ -8,7 +8,6 @@
     "AccessorAbstractContraptionEntity",
     "AccessorBlockEntity",
     "AccessorBlockEntityType",
-    "AccessorBlockSetType",
     "AccessorCarriage",
     "AccessorCarriageBogey",
     "AccessorCarriageContraptionEntity",

@@ -18,7 +18,7 @@
 
 package com.railwayteam.railways.content.custom_tracks.casing;
 
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import com.railwayteam.railways.mixin.client.AccessorPartialModel;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.Identifier;

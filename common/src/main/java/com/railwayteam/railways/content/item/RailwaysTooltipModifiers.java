@@ -19,10 +19,10 @@
 package com.railwayteam.railways.content.item;
 
 import com.railwayteam.railways.Railways;
-import com.zurrtum.create.client.catnip.lang.FontHelper;
-import com.zurrtum.create.client.foundation.item.ItemDescription;
-import com.zurrtum.create.client.foundation.item.KineticStats;
-import com.zurrtum.create.client.foundation.item.TooltipModifier;
+import net.createmod.catnip.lang.FontHelper;
+import com.simibubi.create.foundation.item.ItemDescription;
+import com.simibubi.create.foundation.item.KineticStats;
+import com.simibubi.create.foundation.item.TooltipModifier;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 

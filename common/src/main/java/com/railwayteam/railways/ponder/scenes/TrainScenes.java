@@ -26,24 +26,24 @@ import com.railwayteam.railways.content.switches.TrackSwitchBlockEntity;
 import com.railwayteam.railways.content.switches.TrackSwitchBlockEntity.PonderData;
 import com.railwayteam.railways.mixin_interfaces.IStandardBogeyTEVirtualCoupling;
 import com.railwayteam.railways.registry.CRBlocks;
-import com.zurrtum.create.AllBlockEntityTypes;
-import com.zurrtum.create.AllItems;
-import com.zurrtum.create.content.redstone.nixieTube.NixieTubeBlockEntity;
-import com.zurrtum.create.content.trains.signal.SignalBlock;
-import com.zurrtum.create.content.trains.signal.SignalBlockEntity;
-import com.zurrtum.create.client.foundation.ponder.CreateSceneBuilder;
-import com.zurrtum.create.catnip.math.Pointing;
-import com.zurrtum.create.client.ponder.api.PonderPalette;
-import com.zurrtum.create.client.ponder.api.element.ElementLink;
-import com.zurrtum.create.client.ponder.api.element.ParrotElement;
-import com.zurrtum.create.client.ponder.api.element.ParrotPose;
-import com.zurrtum.create.client.ponder.api.element.WorldSectionElement;
-import com.zurrtum.create.client.ponder.api.level.PonderLevel;
-import com.zurrtum.create.client.ponder.api.scene.SceneBuilder;
-import com.zurrtum.create.client.ponder.api.scene.SceneBuildingUtil;
-import com.zurrtum.create.client.ponder.api.scene.Selection;
-import com.zurrtum.create.client.ponder.foundation.PonderScene;
-import com.zurrtum.create.client.ponder.foundation.instruction.PonderInstruction;
+import com.simibubi.create.AllBlockEntityTypes;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.redstone.nixieTube.NixieTubeBlockEntity;
+import com.simibubi.create.content.trains.signal.SignalBlock;
+import com.simibubi.create.content.trains.signal.SignalBlockEntity;
+import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import net.createmod.catnip.math.Pointing;
+import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.ParrotElement;
+import net.createmod.ponder.api.element.ParrotPose;
+import net.createmod.ponder.api.element.WorldSectionElement;
+import net.createmod.ponder.api.level.PonderLevel;
+import net.createmod.ponder.api.scene.SceneBuilder;
+import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.createmod.ponder.api.scene.Selection;
+import net.createmod.ponder.foundation.PonderScene;
+import net.createmod.ponder.foundation.instruction.PonderInstruction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
@@ -1004,7 +1004,7 @@ public class TrainScenes {
     public static void coupleTrain(SceneBuilder scene, BlockPos pos, double distance, Direction direction) {
         scene.addInstruction(PonderInstruction.simple(ponderScene -> {
             PonderLevel world = ponderScene.getLevel();
-            world.getBlockEntity(pos, AllBlockEntityTypes.BOGEY).ifPresent(sbte -> {
+            world.getBlockEntity(pos, AllBlockEntityTypes.BOGEY.get()).ifPresent(sbte -> {
                 if (sbte instanceof IStandardBogeyTEVirtualCoupling virtualCoupling) {
                     virtualCoupling.setCouplingDistance(distance);
                     virtualCoupling.setCouplingDirection(direction);
@@ -1016,7 +1016,7 @@ public class TrainScenes {
     public static void decoupleTrain(SceneBuilder scene, BlockPos pos) {
         scene.addInstruction(PonderInstruction.simple(ponderScene -> {
             PonderLevel world = ponderScene.getLevel();
-            world.getBlockEntity(pos, AllBlockEntityTypes.BOGEY).ifPresent(sbte -> {
+            world.getBlockEntity(pos, AllBlockEntityTypes.BOGEY.get()).ifPresent(sbte -> {
                 if (sbte instanceof IStandardBogeyTEVirtualCoupling virtualCoupling) {
                     virtualCoupling.setCouplingDistance(-1);
                     virtualCoupling.setCouplingDirection(Direction.UP);

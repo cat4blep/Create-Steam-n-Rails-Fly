@@ -13,8 +13,8 @@ package com.railwayteam.railways.fabric_mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.mixin_interfaces.IShadowTrain;
-import com.zurrtum.create.content.trains.entity.Carriage;
-import com.zurrtum.create.content.trains.entity.CarriageContraptionEntity;
+import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
 import net.minecraft.core.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,7 +26,7 @@ public abstract class MixinDimensionalCarriageEntityShadow {
         method = "updatePassengerLoadout",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/content/trains/entity/CarriageContraptionEntity;isLocalCoordWithin(Lnet/minecraft/core/BlockPos;II)Z"
+            target = "Lcom/simibubi/create/content/trains/entity/CarriageContraptionEntity;isLocalCoordWithin(Lnet/minecraft/core/BlockPos;II)Z"
         )
     )
     private boolean railways$discardPassengersForShadow(

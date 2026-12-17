@@ -2,7 +2,7 @@ package com.railwayteam.railways.fabric_mixin;
 
 import com.railwayteam.railways.content.buffer.headstock.CopycatHeadstockBlock;
 import com.railwayteam.railways.registry.CRBlockEntities;
-import com.zurrtum.create.content.decoration.copycat.CopycatBlockEntity;
+import com.simibubi.create.content.decoration.copycat.CopycatBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,7 +15,7 @@ public class MixinCopycatBlockEntity {
         method = "<init>",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/foundation/blockEntity/SmartBlockEntity;<init>(Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V"
+            target = "Lcom/simibubi/create/foundation/blockEntity/SmartBlockEntity;<init>(Lnet/minecraft/world/level/block/entity/BlockEntityType;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)V"
         ),
         require = 0
     )

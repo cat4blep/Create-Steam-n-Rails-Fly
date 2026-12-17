@@ -23,14 +23,14 @@ import com.llamalad7.mixinextras.sugar.ref.LocalDoubleRef;
 import com.railwayteam.railways.content.buffer.TrackBuffer;
 import com.railwayteam.railways.mixin_interfaces.IBufferBlockCheckableNavigation;
 import com.railwayteam.railways.mixin_interfaces.IBufferBlockedTrain;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.content.trains.entity.Navigation;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.content.trains.entity.TravellingPoint;
-import com.zurrtum.create.content.trains.graph.TrackNode;
-import com.zurrtum.create.content.trains.signal.TrackEdgePoint;
-import com.zurrtum.create.content.trains.station.GlobalStation;
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.data.Pair;
+import com.simibubi.create.content.trains.entity.Navigation;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.entity.TravellingPoint;
+import com.simibubi.create.content.trains.graph.TrackNode;
+import com.simibubi.create.content.trains.signal.TrackEdgePoint;
+import com.simibubi.create.content.trains.station.GlobalStation;
 import net.minecraft.util.Mth;
 import net.minecraft.server.level.ServerLevel;
 import org.apache.commons.lang3.mutable.MutableDouble;
@@ -72,7 +72,7 @@ public abstract class MixinNavigationBuffer implements IBufferBlockCheckableNavi
 
     @Inject(
         method = "lambda$tick$0",
-        at = @At(value = "INVOKE", target = "Lcom/zurrtum/create/catnip/data/Pair;getFirst()Ljava/lang/Object;")
+        at = @At(value = "INVOKE", target = "Lnet/createmod/catnip/data/Pair;getFirst()Ljava/lang/Object;")
     )
     private void railways$storeBufferSlowdown(
         MutableObject<Pair<UUID, Boolean>> trackingCrossSignal,
@@ -91,7 +91,7 @@ public abstract class MixinNavigationBuffer implements IBufferBlockCheckableNavi
 
     @Inject(
         method = "tick",
-        at = @At(value = "INVOKE", target = "Lcom/zurrtum/create/content/trains/entity/Train;burnFuel(Lnet/minecraft/server/level/ServerLevel;)V")
+        at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/entity/Train;burnFuel(Lnet/minecraft/server/level/ServerLevel;)V")
     )
     private void railways$applyBufferSlowdown(ServerLevel level, CallbackInfo ci, @Local(name = "targetDistance") LocalDoubleRef targetDistance) {
         if (railways$bufferDistance.get() < targetDistance.get())
@@ -110,7 +110,7 @@ public abstract class MixinNavigationBuffer implements IBufferBlockCheckableNavi
 
     @ModifyVariable(
         method = "tick",
-        at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(DDD)D", remap = true),
+        at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(DDD)D", remap = false),
         name = "brakingDistance"
     )
     private double railways$resetSufficientBufferDistance(double brakingDistance) {
@@ -156,7 +156,7 @@ public abstract class MixinNavigationBuffer implements IBufferBlockCheckableNavi
 
         double paddedBrakingDistance = brakingDistance + TrackBuffer.getBufferRoom(train);
         double brakingDistanceNoFlicker = paddedBrakingDistance + 3 - (paddedBrakingDistance % 3);
-        double scanDistance = Mth.clamp(brakingDistanceNoFlicker, preDepartureLookAhead, 500);
+        double scanDistance = Math.clamp(brakingDistanceNoFlicker, preDepartureLookAhead, 500);
 
         MutableDouble bufferDistance = new MutableDouble(Double.MAX_VALUE);
 

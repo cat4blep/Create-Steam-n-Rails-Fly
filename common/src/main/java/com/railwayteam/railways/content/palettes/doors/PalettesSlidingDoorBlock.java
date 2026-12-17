@@ -21,9 +21,9 @@ package com.railwayteam.railways.content.palettes.doors;
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.registry.CRBlockSetTypes;
 import com.railwayteam.railways.util.EntityUtils;
-import com.zurrtum.create.AllItems;
-import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorBlock;
-import com.zurrtum.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullFunction;
 import com.railwayteam.railways.internal.annotation.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
@@ -85,7 +85,7 @@ public class PalettesSlidingDoorBlock extends SlidingDoorBlock implements IWrenc
     @Override
     protected InteractionResult useItemOn(ItemStack heldItem, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (EntityUtils.isHolding(player, stack -> stack.is(AllItems.WRENCH))) {
+        if (EntityUtils.isHolding(player, stack -> stack.is(AllItems.WRENCH.get()))) {
             return InteractionResult.PASS;
         }
         return super.useItemOn(heldItem, state, level, pos, player, hand, hit);

@@ -21,9 +21,9 @@ package com.railwayteam.railways.fabric_mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.mixin_interfaces.ILimitedGlobalStation;
-import com.zurrtum.create.content.trains.entity.Navigation;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.content.trains.station.GlobalStation;
+import com.simibubi.create.content.trains.entity.Navigation;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.station.GlobalStation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -34,10 +34,10 @@ public abstract class MixinNavigationLimit {
     public Train train;
 
     @WrapOperation(
-        method = "search(DDZLjava/util/ArrayList;Lcom/zurrtum/create/content/trains/entity/Navigation$StationTest;)V",
+        method = "search(DDZLjava/util/ArrayList;Lcom/simibubi/create/content/trains/entity/Navigation$StationTest;)V",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/content/trains/station/GlobalStation;getPresentTrain()Lcom/zurrtum/create/content/trains/entity/Train;"
+            target = "Lcom/simibubi/create/content/trains/station/GlobalStation;getPresentTrain()Lcom/simibubi/create/content/trains/entity/Train;"
         )
     )
     private Train railways$replacePresentTrain(GlobalStation instance, Operation<Train> original) {

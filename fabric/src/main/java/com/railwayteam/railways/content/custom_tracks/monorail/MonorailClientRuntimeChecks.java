@@ -13,14 +13,17 @@ package com.railwayteam.railways.content.custom_tracks.monorail;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.fabric_mixin.client.AccessorSegmentAngles;
 import com.railwayteam.railways.registry.CRBlockPartials;
+import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CRShapes;
 import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.railwayteam.railways.util.Utils;
-import com.zurrtum.create.AllShapes;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.client.AllTrackMaterialModels.TrackModelHolder;
-import com.zurrtum.create.client.content.trains.track.TrackRenderer.SegmentAngles;
-import com.zurrtum.create.content.trains.track.BezierConnection;
+import com.simibubi.create.AllShapes;
+import net.createmod.catnip.data.Couple;
+import com.simibubi.create.AllTrackMaterialModels.TrackModelHolder;
+import com.simibubi.create.content.trains.track.TrackRenderer.SegmentAngles;
+import com.simibubi.create.content.trains.track.BezierConnection;
+import com.simibubi.create.content.trains.entity.CarriageBogey;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.Vec3;
@@ -40,7 +43,20 @@ public final class MonorailClientRuntimeChecks {
         checkModelHolder();
         checkCurveTransforms();
         checkSelectionShapes();
+        checkInvisibleCouplers();
         Railways.LOGGER.info("Monorail curve model, segment transform, and selection runtime checks passed");
+    }
+
+    private static void checkInvisibleCouplers() {
+        for (var block : java.util.List.of(CRBlocks.INVISIBLE_BOGEY.get(), CRBlocks.INVISIBLE_MONO_BOGEY.get())) {
+            CarriageBogey bogey = new CarriageBogey(block, false, new CompoundTag());
+            bogey.couplingAnchors = Couple.create(Vec3.ZERO, Vec3.ZERO);
+            bogey.updateCouplingAnchor(Vec3.ZERO, 0, 0, 1, 0, 0, true);
+            require(bogey.couplingAnchors.getFirst() == null && bogey.couplingAnchors.getSecond() != null,
+                "invisible bogey did not clear only its leading coupling anchor");
+            bogey.updateCouplingAnchor(Vec3.ZERO, 0, 0, 1, 0, 0, false);
+            require(bogey.couplingAnchors.getSecond() == null, "invisible bogey retained a trailing coupling anchor");
+        }
     }
 
     private static void checkModelHolder() {

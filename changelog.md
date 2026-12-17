@@ -1,4 +1,18 @@
 ------------------------------------------------------
+SNR.FLY-STABLE-1.6 (Fabric / Minecraft 26.4)
+------------------------------------------------------
+- Port to Minecraft 26.4 and Create Beta 6.0.10-2 on Fabric.
+- Migrate saved carriage block states, handcar templates and Ponder scenes to the 26.4 palette format.
+- Read buffer and copycat headstock materials from block IDs and both block state formats.
+- Fix left-click selection of wooden and copycat headstocks in the survival cycle menu.
+- Align the bands around all faces of connected locometal boiler modules.
+- Support mouse bindings in the bogey picker and cycle menu without triggering keyboard shortcuts.
+- Restore dye and soul sand interactions on variable smokestacks.
+- Fall back to the normal route when a switch receives an invalid state.
+- Hide couplers on invisible bogeys and refresh phantom track textures with Sodium.
+- Preserve stored carriage data in the Shadow Realm and explain why a train cannot be restored.
+
+------------------------------------------------------
 SNR.FLY-STABLE-1.5 (Fabric / Minecraft 26.3)
 ------------------------------------------------------
 - Port to Minecraft 26.3 and Create Fly 6.0.9-2 on Fabric.

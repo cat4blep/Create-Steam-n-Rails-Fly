@@ -59,7 +59,7 @@ public class Railways {
    10: 1.7.0-rc.1
    11: 1.7.0-rc.2
   */
-  public static final int DATA_FIXER_VERSION = 11;
+  public static final int DATA_FIXER_VERSION = 12;
   private static final boolean FORCE_MIXIN_AUDIT = Boolean.getBoolean("railways.force_mixin_audit");
 
   private static final CreateRegistrate REGISTRATE = CreateRegistrate.create(MOD_ID);

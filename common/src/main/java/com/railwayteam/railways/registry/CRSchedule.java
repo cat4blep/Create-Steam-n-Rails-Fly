@@ -14,10 +14,10 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.schedule.RedstoneLinkInstruction;
 import com.railwayteam.railways.content.schedule.StationLoadedCondition;
 import com.railwayteam.railways.content.schedule.WaypointDestinationInstruction;
-import com.zurrtum.create.AllSchedules;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.content.trains.schedule.condition.ScheduleWaitCondition;
-import com.zurrtum.create.content.trains.schedule.destination.ScheduleInstruction;
+import com.simibubi.create.AllSchedules;
+import net.createmod.catnip.data.Pair;
+import com.simibubi.create.content.trains.schedule.condition.ScheduleWaitCondition;
+import com.simibubi.create.content.trains.schedule.destination.ScheduleInstruction;
 import net.minecraft.resources.Identifier;
 
 import java.util.List;

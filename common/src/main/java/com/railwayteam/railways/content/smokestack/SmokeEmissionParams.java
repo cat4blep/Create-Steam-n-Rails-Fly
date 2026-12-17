@@ -25,6 +25,7 @@ import com.railwayteam.railways.content.smokestack.particles.puffs.PuffSmokePart
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
@@ -72,7 +73,7 @@ public record SmokeEmissionParams(
             case OLD -> {
                 ParticleOptions particleType;
                 if (color != null) {
-                    int rgb = color.getTextureDiffuseColor();
+                    int rgb = CommonColors.TEXTURE_TINT_COLORS.pick(color);
                     float[] c = new float[] {
                         ((rgb >> 16) & 0xFF) / 255.0F,
                         ((rgb >> 8) & 0xFF) / 255.0F,

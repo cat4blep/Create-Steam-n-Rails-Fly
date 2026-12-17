@@ -18,7 +18,7 @@
 
 package com.railwayteam.railways.mixin_interfaces;
 
-import com.zurrtum.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.entity.Train;
 import net.minecraft.resources.Identifier;
 
 import java.util.Map;

@@ -16,8 +16,8 @@ import com.railwayteam.railways.content.custom_bogeys.renderer.wide.WideScotchYo
 import com.railwayteam.railways.content.custom_bogeys.special.invisible.InvisibleBogeyRenderer;
 import com.railwayteam.railways.content.custom_bogeys.special.invisible.InvisibleBogeyVisual;
 import com.railwayteam.railways.content.custom_bogeys.special.monobogey.MonoBogeyDisplay;
-import com.zurrtum.create.client.AllBogeyStyleRenders;
-import com.zurrtum.create.client.content.trains.bogey.SizeRenderer;
+import com.simibubi.create.AllBogeyStyleRenders;
+import com.simibubi.create.content.trains.bogey.SizeRenderer;
 
 import java.util.function.Supplier;
 

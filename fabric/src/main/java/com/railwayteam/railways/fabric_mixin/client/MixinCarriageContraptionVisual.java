@@ -24,14 +24,14 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplayHolder;
 import com.railwayteam.railways.mixin_interfaces.IUpdateCount;
-import com.zurrtum.create.client.content.contraptions.render.ContraptionVisual;
-import com.zurrtum.create.client.content.trains.bogey.BogeyVisual;
-import com.zurrtum.create.client.content.trains.entity.CarriageContraptionEntityRenderer;
-import com.zurrtum.create.content.trains.entity.CarriageContraptionEntity;
-import com.zurrtum.create.content.trains.entity.CarriageBogey;
-import com.zurrtum.create.client.content.trains.entity.CarriageContraptionVisual;
-import com.zurrtum.create.client.flywheel.api.visual.DynamicVisual;
-import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext;
+import com.simibubi.create.content.contraptions.render.ContraptionVisual;
+import com.simibubi.create.content.trains.bogey.BogeyVisual;
+import com.simibubi.create.content.trains.entity.CarriageContraptionEntityRenderer;
+import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
+import com.simibubi.create.content.trains.entity.CarriageBogey;
+import com.simibubi.create.content.trains.entity.CarriageContraptionVisual;
+import dev.engine_room.flywheel.api.visual.DynamicVisual;
+import dev.engine_room.flywheel.api.visualization.VisualizationContext;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Final;
@@ -113,7 +113,7 @@ public abstract class MixinCarriageContraptionVisual extends ContraptionVisual<C
 		}
 	}
 
-    @WrapOperation(method = "animate", at = @At(value = "INVOKE", target = "Lcom/zurrtum/create/client/content/trains/bogey/BogeyVisual;update(Lnet/minecraft/nbt/CompoundTag;FLcom/mojang/blaze3d/vertex/PoseStack;)V"))
+    @WrapOperation(method = "animate", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/bogey/BogeyVisual;update(Lnet/minecraft/nbt/CompoundTag;FLcom/mojang/blaze3d/vertex/PoseStack;)V"))
     private void updateEntity(BogeyVisual instance, CompoundTag compoundTag, float v, PoseStack poseStack, Operation<Void> original) {
         if (instance instanceof BogeyDisplayHolder holder) {
             holder.runWithDisplay(display -> {

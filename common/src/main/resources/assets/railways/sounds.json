@@ -5,6 +5,9 @@
       "railways:conductor_whistle"
     ]
   },
+  "silent_bogey": {
+    "sounds": []
+  },
   "handcar_cogs": {
     "sounds": [
       {

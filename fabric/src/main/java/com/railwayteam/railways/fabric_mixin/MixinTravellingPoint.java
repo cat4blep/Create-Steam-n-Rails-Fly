@@ -2,9 +2,9 @@ package com.railwayteam.railways.fabric_mixin;
 
 import com.railwayteam.railways.mixin_interfaces.ISwitchDisabledEdge;
 import com.railwayteam.railways.util.MixinVariables;
-import com.zurrtum.create.content.trains.entity.TravellingPoint;
-import com.zurrtum.create.content.trains.graph.TrackEdge;
-import com.zurrtum.create.content.trains.graph.TrackGraph;
+import com.simibubi.create.content.trains.entity.TravellingPoint;
+import com.simibubi.create.content.trains.graph.TrackEdge;
+import com.simibubi.create.content.trains.graph.TrackGraph;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,8 +17,8 @@ public class MixinTravellingPoint {
 	public TrackEdge edge;
 
 	@Inject(
-		method = "travel(Lcom/zurrtum/create/content/trains/graph/TrackGraph;DLcom/zurrtum/create/content/trains/entity/TravellingPoint$ITrackSelector;Lcom/zurrtum/create/content/trains/entity/TravellingPoint$IEdgePointListener;Lcom/zurrtum/create/content/trains/entity/TravellingPoint$ITurnListener;Lcom/zurrtum/create/content/trains/entity/TravellingPoint$IPortalListener;)D",
-		at = @At(value = "INVOKE", target = "Lcom/zurrtum/create/content/trains/graph/TrackGraph;getConnectionsFrom(Lcom/zurrtum/create/content/trains/graph/TrackNode;)Ljava/util/Map;", ordinal = 2)
+		method = "travel(Lcom/simibubi/create/content/trains/graph/TrackGraph;DLcom/simibubi/create/content/trains/entity/TravellingPoint$ITrackSelector;Lcom/simibubi/create/content/trains/entity/TravellingPoint$IEdgePointListener;Lcom/simibubi/create/content/trains/entity/TravellingPoint$ITurnListener;Lcom/simibubi/create/content/trains/entity/TravellingPoint$IPortalListener;)D",
+		at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/graph/TrackGraph;getConnectionsFrom(Lcom/simibubi/create/content/trains/graph/TrackNode;)Ljava/util/Map;", ordinal = 2)
 	)
 	private void railways$flipEdgeCheck(TrackGraph graph, double distance, TravellingPoint.ITrackSelector trackSelector,
 										TravellingPoint.IEdgePointListener signalListener,
@@ -29,7 +29,7 @@ public class MixinTravellingPoint {
 	}
 
 	@Inject(
-		method = "travel(Lcom/zurrtum/create/content/trains/graph/TrackGraph;DLcom/zurrtum/create/content/trains/entity/TravellingPoint$ITrackSelector;Lcom/zurrtum/create/content/trains/entity/TravellingPoint$IEdgePointListener;Lcom/zurrtum/create/content/trains/entity/TravellingPoint$ITurnListener;Lcom/zurrtum/create/content/trains/entity/TravellingPoint$IPortalListener;)D",
+		method = "travel(Lcom/simibubi/create/content/trains/graph/TrackGraph;DLcom/simibubi/create/content/trains/entity/TravellingPoint$ITrackSelector;Lcom/simibubi/create/content/trains/entity/TravellingPoint$IEdgePointListener;Lcom/simibubi/create/content/trains/entity/TravellingPoint$ITurnListener;Lcom/simibubi/create/content/trains/entity/TravellingPoint$IPortalListener;)D",
 		at = @At("RETURN")
 	)
 	private void railways$selectEdge(TrackGraph graph, double distance, TravellingPoint.ITrackSelector trackSelector,

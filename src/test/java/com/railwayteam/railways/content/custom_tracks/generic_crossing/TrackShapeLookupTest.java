@@ -1,8 +1,8 @@
 package com.railwayteam.railways.content.custom_tracks.generic_crossing;
 
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.content.trains.track.TrackShape;
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.data.Pair;
+import com.simibubi.create.content.trains.track.TrackShape;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

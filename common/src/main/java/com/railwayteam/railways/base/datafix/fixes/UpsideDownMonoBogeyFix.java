@@ -37,14 +37,15 @@ public class UpsideDownMonoBogeyFix extends DataFix {
     }
     public TypeRewriteRule makeRule() {
         return this.fixTypeEverywhereTyped(this.name + " for block_state", this.getInputSchema().getType(References.BLOCK_STATE), typed -> typed.update(DSL.remainderFinder(), dynamic -> {
-            Optional<String> optional = dynamic.get("Name").asString().result();
+            BlockStateKeys keys = BlockStateKeys.of(dynamic);
+            Optional<String> optional = dynamic.get(keys.id).asString().result();
             if (optional.isPresent() && optional.get().equals("railways:mono_bogey_upside_down")) {
-                dynamic = dynamic.set("Name", dynamic.createString("railways:mono_bogey"));
+                dynamic = dynamic.set(keys.id, dynamic.createString("railways:mono_bogey"));
 
-                Dynamic<?> properties = dynamic.get("Properties").orElseEmptyMap()
+                Dynamic<?> properties = dynamic.get(keys.properties).orElseEmptyMap()
                     .set("upside_down", dynamic.createString("true"));
 
-                dynamic = dynamic.set("Properties", properties);
+                dynamic = dynamic.set(keys.properties, properties);
                 return dynamic;
             }
 

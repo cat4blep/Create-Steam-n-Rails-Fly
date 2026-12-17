@@ -16,8 +16,8 @@
 package com.railwayteam.railways.content.buffer;
 
 import com.railwayteam.railways.Railways;
-import com.zurrtum.create.catnip.registry.RegisteredObjectsHelper;
-import com.zurrtum.create.client.catnip.render.StitchedSprite;
+import net.createmod.catnip.registry.RegisteredObjectsHelper;
+import net.createmod.catnip.render.StitchedSprite;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;

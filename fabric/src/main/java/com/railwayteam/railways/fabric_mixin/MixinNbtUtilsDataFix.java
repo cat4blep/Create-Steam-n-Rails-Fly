@@ -21,6 +21,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import static net.minecraft.world.level.block.state.StateHolder.ID_TAG;
+import static net.minecraft.world.level.block.state.StateHolder.PROPERTIES_TAG;
+
 /** NBT-root version stamping plus an idempotent last-resort path for known blockstate fixes. */
 @Mixin(NbtUtils.class)
 public abstract class MixinNbtUtilsDataFix {
@@ -45,22 +48,27 @@ public abstract class MixinNbtUtilsDataFix {
         CompoundTag tag,
         CallbackInfoReturnable<BlockState> cir
     ) {
-        String name = tag.getStringOr("Name", "");
+        if (!tag.contains(ID_TAG) && tag.contains("Name"))
+            tag.put(ID_TAG, tag.remove("Name"));
+        if (!tag.contains(PROPERTIES_TAG) && tag.contains("Properties"))
+            tag.put(PROPERTIES_TAG, tag.remove("Properties"));
+
+        String name = tag.getStringOr(ID_TAG, "");
         if (name.isEmpty())
             return;
 
         if ("railways:mono_bogey_upside_down".equals(name)) {
-            tag.putString("Name", "railways:mono_bogey");
+            tag.putString(ID_TAG, "railways:mono_bogey");
             railways$properties(tag).putString("upside_down", "true");
             name = "railways:mono_bogey";
         }
 
         if (CompatCherryTrackFix.standardCherryOld.contains(name)) {
-            tag.putString("Name", "railways:track_cherry");
+            tag.putString(ID_TAG, "railways:track_cherry");
         } else if (CompatCherryTrackFix.wideCherryOld.contains(name)) {
-            tag.putString("Name", "railways:track_cherry_wide");
+            tag.putString(ID_TAG, "railways:track_cherry_wide");
         } else if (CompatCherryTrackFix.narrowCherryOld.contains(name)) {
-            tag.putString("Name", "railways:track_cherry_narrow");
+            tag.putString(ID_TAG, "railways:track_cherry_narrow");
         }
 
         boolean axisToFacing = name.startsWith("railways:") && (
@@ -88,8 +96,8 @@ public abstract class MixinNbtUtilsDataFix {
 
     @Unique
     private static CompoundTag railways$properties(CompoundTag tag) {
-        CompoundTag properties = tag.getCompoundOrEmpty("Properties");
-        tag.put("Properties", properties);
+        CompoundTag properties = tag.getCompoundOrEmpty(PROPERTIES_TAG);
+        tag.put(PROPERTIES_TAG, properties);
         return properties;
     }
 

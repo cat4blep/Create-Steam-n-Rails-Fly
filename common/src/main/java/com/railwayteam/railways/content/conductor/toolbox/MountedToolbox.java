@@ -2,9 +2,9 @@ package com.railwayteam.railways.content.conductor.toolbox;
 
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.util.packet.PacketSender;
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.AllDataComponents;
-import com.zurrtum.create.content.equipment.toolbox.ToolboxBlockEntity;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllDataComponents;
+import com.simibubi.create.content.equipment.toolbox.ToolboxBlockEntity;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -15,7 +15,6 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueInput;
 import net.minecraft.world.level.storage.TagValueOutput;
@@ -44,9 +43,7 @@ public class MountedToolbox extends ToolboxBlockEntity {
     }
 
     private static Block toolboxBlock(DyeColor color) {
-        // Create Fly declares TOOLBOX as ColorCollection<ValveHandleBlock>,
-        // although the registered blocks are ToolboxBlock instances.
-        return (Block) ((ColorCollection<?>) AllBlocks.TOOLBOX).pick(color);
+        return AllBlocks.TOOLBOX.pick(color);
     }
 
     public ConductorEntity getParent() {

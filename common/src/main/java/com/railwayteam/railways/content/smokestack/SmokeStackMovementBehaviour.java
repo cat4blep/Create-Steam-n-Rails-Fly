@@ -23,11 +23,11 @@ import com.railwayteam.railways.content.smokestack.block.SmokeStackBlock;
 import com.railwayteam.railways.content.smokestack.block.be.SmokeStackBlockEntity;
 import com.railwayteam.railways.content.smokestack.particles.chimneypush.ChimneyPushParticle;
 import com.railwayteam.railways.content.smokestack.particles.chimneypush.ChimneyPushParticleData;
-import com.zurrtum.create.api.behaviour.movement.MovementBehaviour;
-import com.zurrtum.create.catnip.animation.LerpedFloat;
-import com.zurrtum.create.content.contraptions.TranslatingContraption;
-import com.zurrtum.create.content.contraptions.behaviour.MovementContext;
-import com.zurrtum.create.content.trains.entity.CarriageContraption;
+import com.simibubi.create.api.behaviour.movement.MovementBehaviour;
+import net.createmod.catnip.animation.LerpedFloat;
+import com.simibubi.create.content.contraptions.TranslatingContraption;
+import com.simibubi.create.content.contraptions.behaviour.MovementContext;
+import com.simibubi.create.content.trains.entity.CarriageContraption;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -284,7 +284,7 @@ public class SmokeStackMovementBehaviour extends MovementBehaviour {
         }
 
         if (chanceModifier >= 0.25 && CRConfigs.client().spawnFasterPuffs.get()) {
-            int littleSmokeInterval = (int) Mth.clamp(21.25 / chanceModifier, 15, 85);
+            int littleSmokeInterval = (int) Math.clamp(21.25 / chanceModifier, 15, 85);
             long time = context.world.getGameTime() - data.nextSmallPuffOffset;
             if (time % littleSmokeInterval <= 2) {
                 int maxCount = emissionParams.maxParticles() + maxModifier;
@@ -310,7 +310,7 @@ public class SmokeStackMovementBehaviour extends MovementBehaviour {
 
         boolean emitSteam = CRConfigs.client().spawnSteam.get() || color == DyeColor.WHITE || isSoul;
         if (emitSteam) {
-            int steamInterval = (int) Mth.clamp(6.25 / chanceModifier, 13, 50);
+            int steamInterval = (int) Math.clamp(6.25 / chanceModifier, 13, 50);
             if (context.world.getGameTime() % steamInterval <= 3) {
                 if (data.getPushParticles().isEmpty()) {
                     ChimneyPushParticleData<?> particleType = ChimneyPushParticleData.create(false, false, DyeColor.WHITE);

@@ -19,9 +19,9 @@
 package com.railwayteam.railways.content.conductor.vent;
 
 import com.railwayteam.railways.content.conductor.ClientHandler;
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.client.infrastructure.model.CopycatModel;
-import com.zurrtum.create.content.decoration.copycat.CopycatBlock;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.decoration.copycat.CopycatModel;
+import com.simibubi.create.content.decoration.copycat.CopycatBlock;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
@@ -50,7 +50,7 @@ public class CopycatVentModel extends CopycatModel {
         // is a transparent-center border texture). The false-state blockstate points to
         // railways:block/copycat_vent (cube_all + cutout_mipped) so model.collectParts gives
         // the frame outline, matching the item model and looking "see-through" in the center.
-        if (material.is(AllBlocks.COPYCAT_BASE)) {
+        if (material.is(AllBlocks.COPYCAT_BASE.get())) {
             model.collectParts(random, parts);
             return;
         }

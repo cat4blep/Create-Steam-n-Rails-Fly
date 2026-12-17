@@ -21,8 +21,8 @@ package com.railwayteam.railways.fabric_mixin.client;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.content.custom_tracks.generic_crossing.GenericCrossingBlock;
-import com.zurrtum.create.client.content.trains.track.TrackPlacementClient;
-import com.zurrtum.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackPlacementClient;
+import com.simibubi.create.content.trains.track.TrackBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.Constant;
 

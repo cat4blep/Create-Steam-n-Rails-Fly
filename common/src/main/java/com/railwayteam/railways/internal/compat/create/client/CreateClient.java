@@ -1,7 +1,7 @@
 package com.railwayteam.railways.internal.compat.create.client;
 
-import com.zurrtum.create.AllClientHandle;
-import com.zurrtum.create.content.trains.GlobalRailwayManager;
+import com.simibubi.create.AllClientHandle;
+import com.simibubi.create.content.trains.GlobalRailwayManager;
 
 public final class CreateClient {
     public static GlobalRailwayManager RAILWAYS() {

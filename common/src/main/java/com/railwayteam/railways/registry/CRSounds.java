@@ -39,6 +39,13 @@ public class CRSounds {
             () -> SoundEvent.createVariableRangeEvent(Railways.asResource("handcar_cogs"))
         );
 
+    public static final RegistryEntry<SoundEvent> SILENT_BOGEY = Railways.registrate()
+        .simple(
+            "silent_bogey",
+            Registries.SOUND_EVENT,
+            () -> SoundEvent.createVariableRangeEvent(Railways.asResource("silent_bogey"))
+        );
+
     public static void register() {
     }
 }

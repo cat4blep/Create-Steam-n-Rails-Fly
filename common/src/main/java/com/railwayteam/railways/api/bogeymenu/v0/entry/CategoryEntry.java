@@ -21,7 +21,7 @@ package com.railwayteam.railways.api.bogeymenu.v0.entry;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.bogey_menu.handler.BogeyMenuHandlerClient;
 import com.railwayteam.railways.impl.bogeymenu.v0.BogeyMenuManagerImpl;
-import com.zurrtum.create.content.trains.bogey.BogeyStyle;
+import com.simibubi.create.content.trains.bogey.BogeyStyle;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.ApiStatus;

@@ -32,8 +32,8 @@ import com.railwayteam.railways.content.palettes.painting.PaintPitcherItem;
 import com.railwayteam.railways.registry.CRPalettes.DyedOnlyPalettesColorList;
 import com.railwayteam.railways.util.TextUtils;
 import com.railwayteam.railways.internal.compat.create.AllTags;
-import com.zurrtum.create.content.processing.sequenced.SequencedAssemblyItem;
-import com.zurrtum.create.content.trains.track.TrackMaterial;
+import com.simibubi.create.content.processing.sequenced.SequencedAssemblyItem;
+import com.simibubi.create.content.trains.track.TrackMaterial;
 import com.railwayteam.railways.internal.compat.create.foundation.data.CreateRegistrate;
 import com.railwayteam.railways.internal.compat.registrate.builders.ItemBuilder;
 import com.railwayteam.railways.internal.compat.registrate.util.entry.ItemEntry;
@@ -66,7 +66,7 @@ public class CRItems {
     }
 
     private static ItemBuilder<? extends Item, ?> makeMinecart(String name, Supplier<? extends EntityType<? extends AbstractMinecart>> type) {
-        return REGISTRATE.item(name, (props) -> new MinecartItem(type.get(), props));
+        return REGISTRATE.item(name, (props) -> new MinecartItem(props.spawns(type.get())));
     }
 
     public static Item woolByColor(DyeColor color) {

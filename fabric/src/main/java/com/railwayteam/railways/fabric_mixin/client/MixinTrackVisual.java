@@ -12,19 +12,19 @@ package com.railwayteam.railways.fabric_mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.engine_room.flywheel.lib.transform.PoseTransformStack;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingRenderUtils;
 import com.railwayteam.railways.content.custom_tracks.casing.TrackCasingLayout;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.client.content.trains.track.TrackVisual;
-import com.zurrtum.create.client.flywheel.api.visual.BlockEntityVisual;
-import com.zurrtum.create.client.flywheel.api.visual.ShaderLightVisual;
-import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext;
-import com.zurrtum.create.client.flywheel.lib.instance.TransformedInstance;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
-import com.zurrtum.create.client.flywheel.lib.transform.TransformStack;
-import com.zurrtum.create.client.flywheel.lib.visual.AbstractVisual;
-import com.zurrtum.create.content.trains.track.BezierConnection;
-import com.zurrtum.create.content.trains.track.TrackBlockEntity;
+import net.createmod.catnip.data.Pair;
+import com.simibubi.create.content.trains.track.TrackVisual;
+import dev.engine_room.flywheel.api.visual.BlockEntityVisual;
+import dev.engine_room.flywheel.api.visual.ShaderLightVisual;
+import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import dev.engine_room.flywheel.lib.instance.TransformedInstance;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import dev.engine_room.flywheel.lib.visual.AbstractVisual;
+import com.simibubi.create.content.trains.track.BezierConnection;
+import com.simibubi.create.content.trains.track.TrackBlockEntity;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -99,7 +99,7 @@ public abstract class MixinTrackVisual extends AbstractVisual implements BlockEn
     @Unique
     private void railways$makeCasingData(boolean connections) {
         PoseStack ms = new PoseStack();
-        TransformStack.of(ms)
+        new PoseTransformStack(ms)
             .translate(visualPos)
             .nudge((int) this.pos.asLong());
 

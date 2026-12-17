@@ -23,8 +23,8 @@ import com.railwayteam.railways.content.smokestack.SmokeEmissionParams;
 import com.railwayteam.railways.content.smokestack.block.be.SmokeStackBlockEntity;
 import com.railwayteam.railways.registry.CRBlockEntities;
 import com.railwayteam.railways.util.ShapeWrapper;
-import com.zurrtum.create.foundation.block.IBE;
-import com.zurrtum.create.AllItemTags;
+import com.simibubi.create.foundation.block.IBE;
+import com.simibubi.create.foundation.item.ItemHelper;
 import com.railwayteam.railways.internal.annotation.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -105,7 +105,7 @@ public class SmokeStackBlock extends AbstractSmokeStackBlock<SmokeStackBlockEnti
     protected InteractionResult useItemOn(ItemStack itemStack, BlockState pState, Level pLevel, BlockPos pPos, Player pPlayer,
                                           InteractionHand pHand, BlockHitResult pHit) {
         if (itemStack.getItem() instanceof DyeItem dyeItem) {
-            DyeColor color = AllItemTags.getDyeColor(itemStack);
+            DyeColor color = ItemHelper.getDyeColor(itemStack);
             withBlockEntityDo(pLevel, pPos, te -> te.setColor(color));
             if (!pPlayer.isCreative()) {
                 itemStack.shrink(1);

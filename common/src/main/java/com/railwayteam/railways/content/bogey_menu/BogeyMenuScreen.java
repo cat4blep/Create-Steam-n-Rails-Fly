@@ -20,36 +20,37 @@ import com.railwayteam.railways.registry.CRGuiTextures;
 import com.railwayteam.railways.registry.CRIcons;
 import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.packet.BogeyStyleSelectionPacket;
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.AllSoundEvents;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.client.catnip.animation.AnimationTickHolder;
-import com.zurrtum.create.client.catnip.gui.AbstractSimiScreen;
-import com.zurrtum.create.client.catnip.gui.element.GuiGameElement;
-import com.zurrtum.create.client.catnip.gui.render.EntityBlockRenderState;
-import com.zurrtum.create.client.foundation.gui.AllGuiTextures;
-import com.zurrtum.create.client.foundation.gui.AllIcons;
-import com.zurrtum.create.client.foundation.gui.widget.IconButton;
-import com.zurrtum.create.client.foundation.gui.widget.Indicator;
-import com.zurrtum.create.client.foundation.gui.widget.Label;
-import com.zurrtum.create.client.foundation.gui.widget.ScrollInput;
-import com.zurrtum.create.client.foundation.gui.widget.SelectionScrollInput;
-import com.zurrtum.create.client.foundation.gui.widget.TooltipArea;
-import com.zurrtum.create.content.trains.bogey.AbstractBogeyBlock;
-import com.zurrtum.create.content.trains.bogey.AbstractBogeyBlockEntity;
-import com.zurrtum.create.content.trains.bogey.BogeySize;
-import com.zurrtum.create.content.trains.bogey.BogeyStyle;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllSoundEvents;
+import net.createmod.catnip.data.Pair;
+import net.createmod.catnip.animation.AnimationTickHolder;
+import net.createmod.catnip.gui.AbstractSimiScreen;
+import net.createmod.catnip.gui.element.GuiGameElement;
+import net.createmod.catnip.gui.render.EntityBlockRenderState;
+import com.simibubi.create.foundation.gui.AllGuiTextures;
+import com.simibubi.create.foundation.gui.AllIcons;
+import com.simibubi.create.foundation.gui.widget.IconButton;
+import com.simibubi.create.foundation.gui.widget.Indicator;
+import com.simibubi.create.foundation.gui.widget.Label;
+import com.simibubi.create.foundation.gui.widget.ScrollInput;
+import com.simibubi.create.foundation.gui.widget.SelectionScrollInput;
+import com.simibubi.create.foundation.gui.widget.TooltipArea;
+import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
+import com.simibubi.create.content.trains.bogey.AbstractBogeyBlockEntity;
+import com.simibubi.create.content.trains.bogey.BogeySize;
+import com.simibubi.create.content.trains.bogey.BogeyStyle;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -165,7 +166,7 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 		float casingTextureSize = casingScale * 16 + casingPadding;
 		float casingCenterX = x + background.width + 31;
 		float casingCenterY = y + background.height - 11;
-		GuiGameElement.GuiBlockStateRenderBuilder casingPreview = GuiGameElement.of(AllBlocks.RAILWAY_CASING.defaultBlockState());
+		GuiGameElement.GuiBlockStateRenderBuilder casingPreview = GuiGameElement.of(AllBlocks.RAILWAY_CASING.getDefaultState());
 		GuiGameElement.GuiRenderBuilder<?> casingTransform = casingPreview;
 		casingTransform.scale(casingScale);
 		casingTransform.padding(casingPadding);
@@ -200,9 +201,9 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 
 		if (font.width(displayName) > 126) {
 			longBogeyTooltipArea.withTooltip(ImmutableList.of(displayName));
-			longBogeyTooltipArea.visible = true;
+			longBogeyTooltipArea.setVisible(true);
 		} else {
-			longBogeyTooltipArea.visible = false;
+			longBogeyTooltipArea.setVisible(false);
 		}
 
 		Indicator.State[] states = BogeyMenuHandlerClient.getTrackCompat(selectedBogey);
@@ -272,7 +273,7 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 	}
 
 	private void renderIcon(GuiGraphicsExtractor guiGraphics, Identifier icon, int x, int y) {
-		guiGraphics.blit(RenderPipelines.GUI_TEXTURED, icon, x, y, 0, 0, 16, 16, 16, 16);
+		guiGraphics.blit(GuiPipeline.TEXTURED, icon, x, y, 0, 0, 16, 16, 16, 16);
 	}
 
 	private Component trimToWidth(Component component, int maxWidth) {
@@ -327,7 +328,7 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-		if (event.button() == 0 && insideScrollbar(event.x(), event.y())) {
+		if (event.isLeftMouse() && insideScrollbar(event.x(), event.y())) {
 			scrolling = canScroll();
 			return true;
 		}
@@ -336,7 +337,7 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 
 	@Override
 	public boolean mouseReleased(MouseButtonEvent event) {
-		if (event.button() == 0)
+		if (event.isLeftMouse())
 			scrolling = false;
 		return super.mouseReleased(event);
 	}
@@ -349,7 +350,7 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 		int scrollbarTop = guiTop + 41;
 		int scrollbarBottom = scrollbarTop + 108;
 		float scrollFactor = (float) ((event.y() - scrollbarTop - 7.5F) / (scrollbarBottom - scrollbarTop - 15.0F));
-		scrollOffs = Mth.clamp(scrollFactor, 0, 1);
+		scrollOffs = Math.clamp(scrollFactor, 0, 1);
 		scrollTo(scrollOffs);
 		return true;
 	}
@@ -363,12 +364,13 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 		double listSize = selectedCategory.getBogeyEntryList().size() - 6;
 		float scrollFactor = (float) (scrollY / listSize);
 		float oldScrollOffs = scrollOffs;
-		scrollOffs = Mth.clamp(scrollOffs - scrollFactor, 0, 1);
+		scrollOffs = Math.clamp(scrollOffs - scrollFactor, 0, 1);
 		scrollTo(scrollOffs);
 
 		if (!soundPlayed && scrollOffs != oldScrollOffs)
 			Minecraft.getInstance().getSoundManager()
-				.play(SimpleSoundInstance.forUI(AllSoundEvents.SCROLL_VALUE.getMainEvent(), 1.5f + 0.1f * scrollOffs));
+				.play(SimpleSoundInstance.forUI(Holder.direct(AllSoundEvents.SCROLL_VALUE.getMainEvent()),
+					1.5f + 0.1f * scrollOffs, 0.25f));
 		soundPlayed = true;
 		return true;
 	}
@@ -460,7 +462,7 @@ public class BogeyMenuScreen extends AbstractSimiScreen {
 		}
 
 		@Override
-		protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+		protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
 		}
 
 		@Override

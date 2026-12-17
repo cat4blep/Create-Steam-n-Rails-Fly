@@ -21,7 +21,7 @@ package com.railwayteam.railways.content.handcar;
 import com.railwayteam.railways.content.custom_bogeys.blocks.base.CRBogeyBlock;
 import com.railwayteam.railways.registry.CRBogeyStyles;
 import com.railwayteam.railways.registry.CRShapes;
-import com.zurrtum.create.content.trains.bogey.AllBogeySizes;
+import com.simibubi.create.content.trains.bogey.AllBogeySizes;
 import com.railwayteam.railways.internal.annotation.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;

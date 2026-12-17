@@ -18,16 +18,16 @@ import com.mojang.serialization.RecordBuilder;
 import com.railwayteam.railways.content.switches.TrackSwitchBlock.SwitchState;
 import com.railwayteam.railways.mixin_interfaces.ISwitchDisabledEdge;
 import com.railwayteam.railways.registry.CREdgePointTypes;
-import com.zurrtum.create.Create;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.content.trains.graph.DimensionPalette;
-import com.zurrtum.create.content.trains.graph.EdgePointType;
-import com.zurrtum.create.content.trains.graph.TrackEdge;
-import com.zurrtum.create.content.trains.graph.TrackGraph;
-import com.zurrtum.create.content.trains.graph.TrackNode;
-import com.zurrtum.create.content.trains.graph.TrackNodeLocation;
-import com.zurrtum.create.content.trains.signal.SignalPropagator;
-import com.zurrtum.create.content.trains.signal.SingleBlockEntityEdgePoint;
+import com.simibubi.create.Create;
+import net.createmod.catnip.data.Couple;
+import com.simibubi.create.content.trains.graph.DimensionPalette;
+import com.simibubi.create.content.trains.graph.EdgePointType;
+import com.simibubi.create.content.trains.graph.TrackEdge;
+import com.simibubi.create.content.trains.graph.TrackGraph;
+import com.simibubi.create.content.trains.graph.TrackNode;
+import com.simibubi.create.content.trains.graph.TrackNodeLocation;
+import com.simibubi.create.content.trains.signal.SignalPropagator;
+import com.simibubi.create.content.trains.signal.SingleBlockEntityEdgePoint;
 import io.netty.handler.codec.DecoderException;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.MinecraftServer;
@@ -401,7 +401,9 @@ public class TrackSwitch extends SingleBlockEntityEdgePoint {
 
 	public void read(FriendlyByteBuf buffer, DimensionPalette dimensions) {
 		super.read(buffer, dimensions);
-		switchState = SwitchState.values()[buffer.readInt()];
+		int state = buffer.readInt();
+		SwitchState[] states = SwitchState.values();
+		switchState = state >= 0 && state < states.length ? states[state] : SwitchState.NORMAL;
 		automatic = buffer.readBoolean();
 		locked = buffer.readBoolean();
 		autoTrainsSwitch = buffer.readBoolean();

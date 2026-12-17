@@ -1,6 +1,6 @@
 package com.railwayteam.railways.fabric_mixin.client;
 
-import com.zurrtum.create.client.model.obj.ObjMaterialLibrary;
+import com.simibubi.create.model.obj.ObjMaterialLibrary;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * {@code mat == null} check so those faces are skipped instead of crashing, letting the Railways
  * OBJ models (boilers, bogeys, buffers, gauge bases) render.
  */
-@Mixin(targets = "com.zurrtum.create.client.model.obj.ObjGeometry$ModelMesh", remap = false)
+@Mixin(targets = "com.simibubi.create.model.obj.ObjGeometry$ModelMesh", remap = false)
 public abstract class MixinObjGeometryModelMesh {
     @Shadow
     public ObjMaterialLibrary.Material mat;

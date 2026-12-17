@@ -18,7 +18,7 @@
 
 package com.railwayteam.railways.mixin.client;
 
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;

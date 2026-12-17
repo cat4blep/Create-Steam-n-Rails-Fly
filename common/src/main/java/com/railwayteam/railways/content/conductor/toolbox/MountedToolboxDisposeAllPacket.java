@@ -2,7 +2,7 @@ package com.railwayteam.railways.content.conductor.toolbox;
 
 import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.multiloader.C2SPacket;
-import com.zurrtum.create.content.equipment.toolbox.ToolboxHandler;
+import com.simibubi.create.content.equipment.toolbox.ToolboxHandler;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -35,7 +35,7 @@ public class MountedToolboxDisposeAllPacket implements C2SPacket {
 		if (toolbox == null)
 			return;
 		if (doDisposal(toolbox, player, conductor))
-			ToolboxHandler.syncData(player, com.zurrtum.create.AllSynchedDatas.TOOLBOX.get(player));
+			ToolboxHandler.syncData(player, com.simibubi.create.AllSynchedDatas.TOOLBOX.get(player));
 	}
 
 	public static boolean doDisposal(MountedToolbox toolbox, ServerPlayer player, ConductorEntity conductor) {

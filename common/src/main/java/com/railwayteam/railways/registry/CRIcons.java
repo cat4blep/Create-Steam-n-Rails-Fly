@@ -3,9 +3,9 @@ package com.railwayteam.railways.registry;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.railwayteam.railways.Railways;
-import com.zurrtum.create.client.foundation.gui.AllIcons;
+import com.simibubi.create.foundation.gui.AllIcons;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
@@ -35,12 +35,12 @@ public class CRIcons extends AllIcons {
 
     @Override
     public void render(GuiGraphicsExtractor graphics, int x, int y) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ICON_ATLAS, x, y, crIconX, crIconY, 16, 16, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, ICON_ATLAS, x, y, crIconX, crIconY, 16, 16, 256, 256);
     }
 
     @Override
     public void render(GuiGraphicsExtractor graphics, int x, int y, int color) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ICON_ATLAS, x, y, crIconX, crIconY,
+        graphics.blit(GuiPipeline.TEXTURED, ICON_ATLAS, x, y, crIconX, crIconY,
             16, 16, 16, 16, 256, 256, color);
     }
 

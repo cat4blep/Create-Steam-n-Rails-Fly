@@ -11,12 +11,12 @@
 package com.railwayteam.railways.content.fuel.tank;
 
 import com.railwayteam.railways.registry.CRSpriteShifts;
-import com.zurrtum.create.client.content.fluids.tank.FluidTankCTBehaviour;
+import com.simibubi.create.content.fluids.tank.FluidTankCTBehaviour;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel.UnbakedRoot;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Create Fly 26.2 block-state model using Railway's connected-texture sprites. */
-public class FuelTankModel extends com.zurrtum.create.client.infrastructure.model.FluidTankModel {
+public class FuelTankModel extends com.simibubi.create.content.fluids.tank.FluidTankModel {
     public FuelTankModel(BlockState state, UnbakedRoot unbaked) {
         super(
             state,

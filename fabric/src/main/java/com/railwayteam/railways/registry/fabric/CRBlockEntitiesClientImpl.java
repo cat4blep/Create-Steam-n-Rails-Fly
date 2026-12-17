@@ -14,8 +14,8 @@ import com.railwayteam.railways.content.fuel.psi.PortableFuelInterfaceRenderer;
 import com.railwayteam.railways.content.fuel.psi.PortableFuelInterfaceMovementRender;
 import com.railwayteam.railways.content.fuel.tank.FuelTankModel;
 import com.railwayteam.railways.content.fuel.tank.FuelTankRenderer;
-import com.zurrtum.create.client.AllBlockEntityRenders;
-import com.zurrtum.create.client.AllModels;
+import com.simibubi.create.AllBlockEntityRenders;
+import com.simibubi.create.AllModels;
 
 /** Client-only fuel model and block-entity renderer wiring. */
 public final class CRBlockEntitiesClientImpl {

@@ -41,7 +41,7 @@ public class ModSetup {
   /**
    * Registers every Railways block while vanilla is still building its block-state id map.
    *
-   * <p>Create Fly invokes this through its {@code create_plugin} entrypoint from the tail of
+   * <p>Create Beta invokes this through its {@code create_plugin} entrypoint from the tail of
    * {@code Blocks.<clinit>}, immediately before vanilla iterates the block registry. Registering
    * these blocks from the regular Fabric initializer is too late on 26.2.</p>
    */

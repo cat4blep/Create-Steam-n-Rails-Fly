@@ -19,9 +19,9 @@
 package com.railwayteam.railways.content.custom_bogeys.special.invisible;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.zurrtum.create.client.content.trains.bogey.BogeyVisual;
-import com.zurrtum.create.client.flywheel.api.instance.Instance;
-import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext;
+import com.simibubi.create.content.trains.bogey.BogeyVisual;
+import dev.engine_room.flywheel.api.instance.Instance;
+import dev.engine_room.flywheel.api.visualization.VisualizationContext;
 import net.minecraft.nbt.CompoundTag;
 import org.jetbrains.annotations.Nullable;
 

@@ -25,7 +25,7 @@ import com.railwayteam.railways.content.smokestack.SmokestackStyle;
 import com.railwayteam.railways.content.smokestack.block.StyledSmokeStackBlock;
 import com.railwayteam.railways.content.smokestack.block.be.SmokeStackBlockEntity;
 import com.railwayteam.railways.util.ShapeWrapper;
-import com.zurrtum.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.railwayteam.railways.internal.annotation.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockPos.MutableBlockPos;
@@ -48,7 +48,7 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -168,7 +168,7 @@ public non-sealed class VariableSmokeStackBlock extends StyledSmokeStackBlock im
             return InteractionResult.SUCCESS;
         }
 
-        return InteractionResult.PASS;
+        return super.useItemOn(heldItem, pState, pLevel, pPos, pPlayer, pHand, pHit);
     }
 
     public static void incrementSize(LevelAccessor level, BlockPos pos) {
@@ -177,10 +177,9 @@ public non-sealed class VariableSmokeStackBlock extends StyledSmokeStackBlock im
         BlockState base = level.getBlockState(pos);
         if (!(base.getBlock() instanceof VariableSmokeStackBlock baseBlock)) return;
 
-        SoundType soundtype = base.getSoundType();
-        float volume = (soundtype.getVolume() + 1.0F) / 2.0F;
+        BlockSoundSet sounds = base.getSounds(level);
+        float volume = (sounds.volume() + 1.0F) / 2.0F;
         SoundEvent growSound = SoundEvents.NOTE_BLOCK_XYLOPHONE.value();
-        SoundEvent hitSound = soundtype.getHitSound();
 
         EnumProperty<VariableStackPart> basePartProperty = baseBlock.partProperty();
         VariableStackPart basePart = base.getValue(basePartProperty);
@@ -189,7 +188,7 @@ public non-sealed class VariableSmokeStackBlock extends StyledSmokeStackBlock im
 
             float pitch = (float) Math.pow(2, 1 / 12.0);
             level.playSound(null, pos, growSound, SoundSource.BLOCKS, volume / 4f, pitch);
-            level.playSound(null, pos, hitSound, SoundSource.BLOCKS, volume, pitch);
+            sounds.hitSound().ifPresent(sound -> level.playSound(null, pos, sound.value(), SoundSource.BLOCKS, volume, pitch));
             return;
         }
 
@@ -206,7 +205,7 @@ public non-sealed class VariableSmokeStackBlock extends StyledSmokeStackBlock im
 
                     float pitch = (float) Math.pow(2, -(i * 2) / 12.0);
                     level.playSound(null, currentPos, growSound, SoundSource.BLOCKS, volume / 4f, pitch);
-                    level.playSound(null, currentPos, hitSound, SoundSource.BLOCKS, volume, pitch);
+                    sounds.hitSound().ifPresent(sound -> level.playSound(null, currentPos, sound.value(), SoundSource.BLOCKS, volume, pitch));
                     return;
                 }
                 currentPos.move(Direction.UP);
@@ -223,7 +222,7 @@ public non-sealed class VariableSmokeStackBlock extends StyledSmokeStackBlock im
 
             float pitch = (float) Math.pow(2, -(i * 2 - 1) / 12.0);
             level.playSound(null, currentPos, growSound, SoundSource.BLOCKS, volume / 4f, pitch);
-            level.playSound(null, currentPos, hitSound, SoundSource.BLOCKS, volume, pitch);
+            sounds.hitSound().ifPresent(sound -> level.playSound(null, currentPos, sound.value(), SoundSource.BLOCKS, volume, pitch));
             return;
         }
     }

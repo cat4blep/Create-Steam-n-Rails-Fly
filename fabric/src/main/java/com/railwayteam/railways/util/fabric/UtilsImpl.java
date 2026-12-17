@@ -1,8 +1,9 @@
 package com.railwayteam.railways.util.fabric;
 
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.infrastructure.packet.s2c.HonkReturnPacket;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.infrastructure.packet.s2c.HonkReturnPacket;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -21,7 +22,7 @@ public class UtilsImpl {
     public static void sendHonkPacket(Level level, Train train, boolean isHonk) {
         MinecraftServer server = level.getServer();
         if (server != null) {
-            server.getPlayerList().broadcastAll(new HonkReturnPacket(train, isHonk));
+            server.getPlayerList().broadcastAll(new ClientboundCustomPayloadPacket(new HonkReturnPacket(train, isHonk)));
         }
     }
 

@@ -24,7 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class CreateFlyVersionRangeTest {
     @Test
-    void staysOnTheCompatibleCreateFly609Line() throws Exception {
+    void acceptsCreateBeta6010FromBuildTwo() throws Exception {
         Properties properties = new Properties();
         try (InputStream input = Files.newInputStream(Path.of("gradle.properties"))) {
             properties.load(input);
@@ -35,8 +35,11 @@ class CreateFlyVersionRangeTest {
         );
 
         assertFalse(range.test(Version.parse("6.0.9-1")));
-        assertTrue(range.test(Version.parse("6.0.9-2")));
+        assertFalse(range.test(Version.parse("6.0.9-2")));
         assertFalse(range.test(Version.parse("6.0.10-1")));
-        assertFalse(range.test(Version.parse("6.0.10")));
+        assertTrue(range.test(Version.parse("6.0.10-2")));
+        assertTrue(range.test(Version.parse("6.0.10-3")));
+        assertTrue(range.test(Version.parse("6.0.10")));
+        assertFalse(range.test(Version.parse("6.0.11-1")));
     }
 }

@@ -15,7 +15,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.content.palettes.painting.PaintPitcherItem;
 import com.railwayteam.railways.util.ItemUtils;
-import com.zurrtum.create.content.equipment.potatoCannon.PotatoCannonItem;
+import com.simibubi.create.content.equipment.potatoCannon.PotatoCannonItem;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -29,7 +29,7 @@ public class MixinPotatoCannonItem {
         method = "use",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/content/equipment/potatoCannon/PotatoCannonItem;getAmmo(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Lcom/zurrtum/create/content/equipment/potatoCannon/PotatoCannonItem$Ammo;"
+            target = "Lcom/simibubi/create/content/equipment/potatoCannon/PotatoCannonItem;getAmmo(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)Lcom/simibubi/create/content/equipment/potatoCannon/PotatoCannonItem$Ammo;"
         )
     )
     private static @Nullable PotatoCannonItem.Ammo railways$splitPitcher(

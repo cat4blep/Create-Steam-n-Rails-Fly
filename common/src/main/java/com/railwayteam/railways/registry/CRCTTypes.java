@@ -19,7 +19,7 @@
 package com.railwayteam.railways.registry;
 
 import com.railwayteam.railways.Railways;
-import com.zurrtum.create.client.foundation.block.connected.CTType;
+import com.simibubi.create.foundation.block.connected.CTType;
 public final class CRCTTypes {
     private CRCTTypes() {}
 

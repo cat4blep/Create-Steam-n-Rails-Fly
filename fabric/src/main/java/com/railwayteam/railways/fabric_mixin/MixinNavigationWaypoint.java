@@ -14,11 +14,11 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.content.schedule.WaypointDestinationInstruction;
 import com.railwayteam.railways.mixin_interfaces.IWaypointableNavigation;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.content.trains.entity.Navigation;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.content.trains.graph.TrackNode;
-import com.zurrtum.create.content.trains.station.GlobalStation;
+import net.createmod.catnip.data.Pair;
+import com.simibubi.create.content.trains.entity.Navigation;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.graph.TrackNode;
+import com.simibubi.create.content.trains.station.GlobalStation;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -51,7 +51,7 @@ public abstract class MixinNavigationWaypoint implements IWaypointableNavigation
         at = @At(
             value = "FIELD",
             opcode = Opcodes.GETFIELD,
-            target = "Lcom/zurrtum/create/content/trains/entity/Navigation;distanceToDestination:D"
+            target = "Lcom/simibubi/create/content/trains/entity/Navigation;distanceToDestination:D"
         )
     )
     private double railways$keepWaypointCruising(Navigation instance, Operation<Double> original) {
@@ -62,7 +62,7 @@ public abstract class MixinNavigationWaypoint implements IWaypointableNavigation
         method = "lambda$tick$0",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/content/trains/station/GlobalStation;canApproachFrom(Lcom/zurrtum/create/content/trains/graph/TrackNode;)Z"
+            target = "Lcom/simibubi/create/content/trains/station/GlobalStation;canApproachFrom(Lcom/simibubi/create/content/trains/graph/TrackNode;)Z"
         )
     )
     private boolean railways$scanSignalsPastWaypoint(
@@ -78,13 +78,13 @@ public abstract class MixinNavigationWaypoint implements IWaypointableNavigation
         at = @At(
             value = "FIELD",
             opcode = Opcodes.GETFIELD,
-            target = "Lcom/zurrtum/create/content/trains/entity/Navigation;waitingForSignal:Lcom/zurrtum/create/catnip/data/Pair;"
+            target = "Lcom/simibubi/create/content/trains/entity/Navigation;waitingForSignal:Lnet/createmod/catnip/data/Pair;"
         ),
         slice = @Slice(
             from = @At(value = "CONSTANT", args = "doubleValue=0.25"),
             to = @At(
                 value = "INVOKE",
-                target = "Lcom/zurrtum/create/content/trains/entity/Train;leaveStation()V"
+                target = "Lcom/simibubi/create/content/trains/entity/Train;leaveStation()V"
             )
         )
     )
@@ -100,7 +100,7 @@ public abstract class MixinNavigationWaypoint implements IWaypointableNavigation
         at = @At(
             value = "FIELD",
             opcode = Opcodes.GETFIELD,
-            target = "Lcom/zurrtum/create/content/trains/entity/Navigation;distanceToDestination:D"
+            target = "Lcom/simibubi/create/content/trains/entity/Navigation;distanceToDestination:D"
         )
     )
     private double railways$keepWaypointSignalReservation(

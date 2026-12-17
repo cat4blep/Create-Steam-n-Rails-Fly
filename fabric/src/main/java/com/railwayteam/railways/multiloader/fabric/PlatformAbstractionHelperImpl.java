@@ -2,7 +2,7 @@ package com.railwayteam.railways.multiloader.fabric;
 
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
-import com.zurrtum.create.Create;
+import com.simibubi.create.Create;
 import net.minecraft.world.item.Items;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;

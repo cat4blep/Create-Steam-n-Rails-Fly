@@ -12,12 +12,12 @@ package com.railwayteam.railways.content.schedule.client;
 
 import com.google.common.collect.ImmutableList;
 import com.railwayteam.railways.content.schedule.RedstoneLinkInstruction;
-import com.zurrtum.create.AllItems;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.client.content.trains.schedule.IScheduleInput;
-import com.zurrtum.create.client.foundation.gui.ModularGuiLineBuilder;
-import com.zurrtum.create.client.foundation.utility.CreateLang;
-import com.zurrtum.create.content.redstone.link.RedstoneLinkNetworkHandler.Frequency;
+import com.simibubi.create.AllItems;
+import net.createmod.catnip.data.Pair;
+import com.simibubi.create.content.trains.schedule.IScheduleInput;
+import com.simibubi.create.foundation.gui.ModularGuiLineBuilder;
+import com.simibubi.create.foundation.utility.CreateLang;
+import com.simibubi.create.content.redstone.link.RedstoneLinkNetworkHandler.Frequency;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -86,6 +86,6 @@ public class RedstoneLinkInstructionRender implements IScheduleInput<RedstoneLin
     }
 
     private ItemStack icon() {
-        return AllItems.REDSTONE_LINK.getDefaultInstance();
+        return AllItems.REDSTONE_LINK.asStack();
     }
 }

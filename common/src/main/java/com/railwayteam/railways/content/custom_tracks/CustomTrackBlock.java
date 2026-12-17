@@ -22,8 +22,8 @@ import com.railwayteam.railways.content.custom_tracks.casing.CasingChecker;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
 import com.railwayteam.railways.util.AdventureUtils;
 import com.railwayteam.railways.util.EntityUtils;
-import com.zurrtum.create.AllItems;
-import com.zurrtum.create.content.trains.track.TrackPropagator;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.trains.track.TrackPropagator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -42,7 +42,7 @@ public class CustomTrackBlock  { //done using a brass hand on a track should cal
         if (AdventureUtils.isAdventure(player))
             return InteractionResult.FAIL;
         ItemStack handStack = player.getItemInHand(hand);
-        if (handStack.is(AllItems.BRASS_HAND)) {
+        if (handStack.is(AllItems.BRASS_HAND.get())) {
             TrackPropagator.onRailAdded(world, pos, state);
             return InteractionResult.SUCCESS;
         }

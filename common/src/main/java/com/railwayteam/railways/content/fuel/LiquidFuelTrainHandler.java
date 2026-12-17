@@ -20,11 +20,13 @@ package com.railwayteam.railways.content.fuel;
 
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.multiloader.PlatformAbstractionHelper;
-import com.railwayteam.railways.util.FluidUtils;
-import com.zurrtum.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;
-import net.minecraft.world.level.material.Fluid;
 import com.railwayteam.railways.multiloader.fabric.PlatformAbstractionHelperImpl;
+import com.railwayteam.railways.util.FluidUtils;
+import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.material.Fluid;
 import org.jetbrains.annotations.Nullable;
 
 public class LiquidFuelTrainHandler {
@@ -53,26 +55,24 @@ public class LiquidFuelTrainHandler {
         if (fuelType != null) {
             burnTime = fuelType.getInvalid() ? 0 : fuelType.getFuelTicks();
         } else {
-            int bucketBurnTime = level == null
-                ? PlatformAbstractionHelper.getBurnTime(fluid.getBucket())
-                : PlatformAbstractionHelperImpl.getBurnTime(fluid.getBucket(), level);
-
-            // Divide burnTime by 10 to get burnTime for 1/10th of a bucket and then by divide by 4,
-            // so it isn't so strong
-            burnTime = (bucketBurnTime / 10) / 4;
+            // Each drain consumes a tenth of a bucket at one quarter of its furnace burn time.
+            burnTime = bucketBurnTime(fluid, level) / 40;
         }
 
         return burnTime;
     }
 
-    public static boolean isFuel(Fluid fluid) {
-        LiquidFuelType fuelType = getType(fluid);
+    private static int bucketBurnTime(Fluid fluid, @Nullable ServerLevel level) {
+        Item bucket = BuiltInRegistries.ITEM.getValue(fluid.getBucket());
+        if (bucket == null)
+            return 0;
+        return level == null
+            ? PlatformAbstractionHelper.getBurnTime(bucket)
+            : PlatformAbstractionHelperImpl.getBurnTime(bucket, level);
+    }
 
-        if (fuelType != null) {
-            return true;
-        } else {
-            return PlatformAbstractionHelper.getBurnTime(fluid.getBucket()) > 0;
-        }
+    public static boolean isFuel(Fluid fluid) {
+        return getType(fluid) != null || bucketBurnTime(fluid, null) > 0;
     }
 
     public static boolean isFuelForTanks(Fluid fluid) {

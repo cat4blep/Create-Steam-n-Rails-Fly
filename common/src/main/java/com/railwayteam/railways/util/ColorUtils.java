@@ -54,7 +54,7 @@ public class ColorUtils {
     }
 
     public static MapColor mapColorFromDye(@NotNull DyeColor dyeColor) {
-        return dyeColor.getMapColor();
+        return MapColor.DYE_TO_DEFAULT_COLOR.pick(dyeColor);
     }
 
     public static Item getDyeColorDyeItem(DyeColor color) {

@@ -18,23 +18,23 @@
 
 package com.railwayteam.railways.util;
 
-import com.zurrtum.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import static com.zurrtum.create.content.trains.track.TrackBlock.HAS_BE;
-import static com.zurrtum.create.content.trains.track.TrackBlock.SHAPE;
-import static com.zurrtum.create.foundation.block.ProperWaterloggedBlock.WATERLOGGED;
+import static com.simibubi.create.content.trains.track.TrackBlock.HAS_BE;
+import static com.simibubi.create.content.trains.track.TrackBlock.SHAPE;
+import static com.simibubi.create.foundation.block.ProperWaterloggedBlock.WATERLOGGED;
 
 
 public class BlockStateUtils {
@@ -50,7 +50,7 @@ public class BlockStateUtils {
             .setValue(WATERLOGGED, state.getValue(WATERLOGGED));
     }
 
-    public static SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, Entity entity) {
+    public static BlockSoundSet getSoundType(BlockState state, LevelReader level, BlockPos pos, Entity entity) {
         return com.railwayteam.railways.util.fabric.BlockStateUtilsImpl.getSoundType(state, level, pos, entity);
     }
 

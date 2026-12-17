@@ -18,22 +18,22 @@
 
 package com.railwayteam.railways.ponder.scenes;
 
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.AllItems;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllItems;
 import net.minecraft.world.item.ItemStack;
-import com.zurrtum.create.content.contraptions.elevator.ElevatorContactBlock;
-import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorBlock;
-import com.zurrtum.create.client.foundation.ponder.CreateSceneBuilder;
-import com.zurrtum.create.catnip.animation.LerpedFloat;
-import com.zurrtum.create.catnip.math.Pointing;
-import com.zurrtum.create.client.ponder.api.PonderPalette;
-import com.zurrtum.create.client.ponder.api.element.ElementLink;
-import com.zurrtum.create.client.ponder.api.element.WorldSectionElement;
-import com.zurrtum.create.client.ponder.api.scene.SceneBuilder;
-import com.zurrtum.create.client.ponder.api.scene.SceneBuildingUtil;
-import com.zurrtum.create.client.ponder.api.scene.Selection;
-import com.zurrtum.create.client.ponder.foundation.PonderScene;
-import com.zurrtum.create.client.ponder.foundation.instruction.PonderInstruction;
+import com.simibubi.create.content.contraptions.elevator.ElevatorContactBlock;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
+import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import net.createmod.catnip.animation.LerpedFloat;
+import net.createmod.catnip.math.Pointing;
+import net.createmod.ponder.api.PonderPalette;
+import net.createmod.ponder.api.element.ElementLink;
+import net.createmod.ponder.api.element.WorldSectionElement;
+import net.createmod.ponder.api.scene.SceneBuilder;
+import net.createmod.ponder.api.scene.SceneBuildingUtil;
+import net.createmod.ponder.api.scene.Selection;
+import net.createmod.ponder.foundation.PonderScene;
+import net.createmod.ponder.foundation.instruction.PonderInstruction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
@@ -89,7 +89,7 @@ public class DoorScenes {
 
         openDoor(scene, elevatorDoorBottomPos); // open elevator door in preparation
         scene.world().cycleBlockProperty(outerContactLowerPos, ElevatorContactBlock.CALLING);
-        scene.world().setBlocks(glassArea, AllBlocks.FRAMED_GLASS.defaultBlockState(), false);
+        scene.world().setBlocks(glassArea, AllBlocks.FRAMED_GLASS.get().defaultBlockState(), false);
 
         // show baseplate and door
 

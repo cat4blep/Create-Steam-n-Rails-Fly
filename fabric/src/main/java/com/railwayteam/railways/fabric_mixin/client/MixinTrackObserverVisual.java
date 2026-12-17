@@ -12,10 +12,10 @@ package com.railwayteam.railways.fabric_mixin.client;
 
 import com.railwayteam.railways.content.custom_tracks.phantom.PhantomSpriteManager;
 import com.railwayteam.railways.content.custom_tracks.phantom.PhantomTrackOverlays;
-import com.zurrtum.create.client.content.trains.observer.TrackObserverVisual;
-import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext;
-import com.zurrtum.create.client.flywheel.lib.visual.AbstractBlockEntityVisual;
-import com.zurrtum.create.content.trains.observer.TrackObserverBlockEntity;
+import com.simibubi.create.content.trains.observer.TrackObserverVisual;
+import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import dev.engine_room.flywheel.lib.visual.AbstractBlockEntityVisual;
+import com.simibubi.create.content.trains.observer.TrackObserverBlockEntity;
 import net.minecraft.core.BlockPos;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

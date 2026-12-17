@@ -12,10 +12,10 @@ package com.railwayteam.railways.fabric_mixin;
 
 import com.railwayteam.railways.mixin.AccessorNavigation;
 import com.railwayteam.railways.mixin_interfaces.IWaypointableNavigation;
-import com.zurrtum.create.content.trains.entity.Navigation;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.content.trains.entity.TravellingPoint;
-import com.zurrtum.create.content.trains.station.GlobalStation;
+import com.simibubi.create.content.trains.entity.Navigation;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.entity.TravellingPoint;
+import com.simibubi.create.content.trains.station.GlobalStation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;

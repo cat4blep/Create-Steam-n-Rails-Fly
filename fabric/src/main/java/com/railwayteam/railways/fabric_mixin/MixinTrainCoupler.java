@@ -9,12 +9,12 @@ import com.mojang.serialization.MapLike;
 import com.mojang.serialization.RecordBuilder;
 import com.railwayteam.railways.mixin_interfaces.IOccupiedCouplers;
 import com.railwayteam.railways.registry.CREdgePointTypes;
-import com.zurrtum.create.foundation.codec.CreateCodecs;
-import com.zurrtum.create.content.trains.entity.Carriage;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.content.trains.entity.TravellingPoint;
-import com.zurrtum.create.content.trains.graph.DimensionPalette;
-import com.zurrtum.create.content.trains.graph.TrackGraph;
+import com.simibubi.create.foundation.codec.CreateCodecs;
+import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.entity.TravellingPoint;
+import com.simibubi.create.content.trains.graph.DimensionPalette;
+import com.simibubi.create.content.trains.graph.TrackGraph;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -55,7 +55,7 @@ public abstract class MixinTrainCoupler implements IOccupiedCouplers {
         method = "earlyTick",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/content/trains/entity/Train;addToSignalGroups(Ljava/util/Collection;)V",
+            target = "Lcom/simibubi/create/content/trains/entity/Train;addToSignalGroups(Ljava/util/Collection;)V",
             ordinal = 2,
             shift = At.Shift.AFTER
         )

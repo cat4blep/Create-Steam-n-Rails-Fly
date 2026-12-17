@@ -62,10 +62,10 @@ class PaintPitcherFluidStorage implements SingleSlotStorage<FluidVariant> {
     }
 
     private static @Nullable PitcherColor getVariantColor(FluidVariant resource) {
-        if (Fluids.WATER.isSame(resource.getFluid()))
+        if (resource.is(Fluids.WATER))
             return PitcherColor.SANDY_WATER;
 
-        if (!CRFluids.PAINT.get().isSame(resource.getFluid()))
+        if (!resource.is(CRFluids.PAINT.get()))
             return null;
 
         CustomData data = resource.get(DataComponents.CUSTOM_DATA);

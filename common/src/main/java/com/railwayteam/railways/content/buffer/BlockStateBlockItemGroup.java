@@ -23,7 +23,7 @@ import com.railwayteam.railways.content.cycle_menu.TagCycleHandlerClient;
 import com.railwayteam.railways.content.cycle_menu.TagCycleHandlerServer;
 import com.railwayteam.railways.multiloader.Env;
 import com.railwayteam.railways.internal.compat.create.foundation.data.CreateRegistrate;
-import com.zurrtum.create.client.foundation.item.ItemDescription;
+import com.simibubi.create.foundation.item.ItemDescription;
 import com.railwayteam.railways.internal.compat.registrate.builders.ItemBuilder;
 import com.railwayteam.railways.internal.compat.registrate.util.entry.BlockEntry;
 import com.railwayteam.railways.internal.compat.registrate.util.entry.ItemEntry;

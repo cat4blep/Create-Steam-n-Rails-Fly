@@ -10,7 +10,7 @@
 
 package com.railwayteam.railways.fabric_mixin.client;
 
-import com.zurrtum.create.client.content.trains.entity.TrainRelocatorClient;
+import com.simibubi.create.content.trains.entity.TrainRelocatorClient;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;

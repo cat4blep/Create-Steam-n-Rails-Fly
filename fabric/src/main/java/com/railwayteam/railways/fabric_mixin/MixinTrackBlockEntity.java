@@ -6,12 +6,12 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingChecker;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingCollisionUtils;
 import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
-import com.zurrtum.create.catnip.levelWrappers.SchematicLevel;
-import com.zurrtum.create.content.trains.track.BezierConnection;
-import com.zurrtum.create.content.trains.track.TrackBlock;
-import com.zurrtum.create.content.trains.track.TrackBlockEntity;
-import com.zurrtum.create.content.trains.track.TrackShape;
-import com.zurrtum.create.foundation.blockEntity.SmartBlockEntity;
+import net.createmod.catnip.levelWrappers.SchematicLevel;
+import com.simibubi.create.content.trains.track.BezierConnection;
+import com.simibubi.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackBlockEntity;
+import com.simibubi.create.content.trains.track.TrackShape;
+import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -141,7 +141,7 @@ public abstract class MixinTrackBlockEntity extends SmartBlockEntity implements 
         method = "removeInboundConnections",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/infrastructure/packet/s2c/RemoveBlockEntityPacket;<init>(Lnet/minecraft/core/BlockPos;)V"
+            target = "Lcom/simibubi/create/foundation/blockEntity/RemoveBlockEntityPacket;<init>(Lnet/minecraft/core/BlockPos;)V"
         ),
         cancellable = true
     )

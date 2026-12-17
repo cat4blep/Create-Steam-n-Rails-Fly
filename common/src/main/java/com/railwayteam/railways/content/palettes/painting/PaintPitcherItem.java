@@ -130,7 +130,7 @@ public abstract class PaintPitcherItem extends Item {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         if (data == null) return MAX_LEVELS;
 
-        return Mth.clamp(data.copyTag().getIntOr(FILL_LEVEL_TAG, MAX_LEVELS), 0, MAX_LEVELS);
+        return Math.clamp(data.copyTag().getIntOr(FILL_LEVEL_TAG, MAX_LEVELS), 0, MAX_LEVELS);
     }
 
     public long getFluidAmount(ItemStack stack) {
@@ -159,7 +159,7 @@ public abstract class PaintPitcherItem extends Item {
     }
 
     public ItemStack copyAsFilledStack(ItemStack base, int levels) {
-        levels = Mth.clamp(levels, 0, MAX_LEVELS);
+        levels = Math.clamp(levels, 0, MAX_LEVELS);
         if (levels == 0) {
             ItemStack stack = CRItems.EMPTY_PAINT_PITCHER.asStack();
             copyStackData(base, stack);

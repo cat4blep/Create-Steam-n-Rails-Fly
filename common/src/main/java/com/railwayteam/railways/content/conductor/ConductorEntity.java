@@ -13,24 +13,24 @@ import com.railwayteam.railways.util.EntityUtils;
 import com.railwayteam.railways.util.ItemUtils;
 import com.railwayteam.railways.util.Utils;
 import com.railwayteam.railways.util.packet.SetCameraViewPacket;
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.AllItemTags;
-import com.zurrtum.create.AllItems;
-import com.zurrtum.create.AllSoundEvents;
-import com.zurrtum.create.Create;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.catnip.data.Iterate;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.catnip.data.WorldAttached;
-import com.zurrtum.create.content.equipment.toolbox.ToolboxBlock;
-import com.zurrtum.create.content.redstone.link.IRedstoneLinkable;
-import com.zurrtum.create.content.redstone.link.RedstoneLinkNetworkHandler.Frequency;
-import com.zurrtum.create.content.redstone.link.controller.LinkedControllerItem;
-import com.zurrtum.create.content.trains.entity.Carriage;
-import com.zurrtum.create.content.trains.entity.CarriageContraption;
-import com.zurrtum.create.content.trains.entity.CarriageContraptionEntity;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.content.trains.schedule.ScheduleRuntime;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.foundation.item.ItemHelper;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.AllSoundEvents;
+import com.simibubi.create.Create;
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.data.Iterate;
+import net.createmod.catnip.data.Pair;
+import net.createmod.catnip.data.WorldAttached;
+import com.simibubi.create.content.equipment.toolbox.ToolboxBlock;
+import com.simibubi.create.content.redstone.link.IRedstoneLinkable;
+import com.simibubi.create.content.redstone.link.RedstoneLinkNetworkHandler.Frequency;
+import com.simibubi.create.content.redstone.link.controller.LinkedControllerItem;
+import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.CarriageContraption;
+import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.schedule.ScheduleRuntime;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.BlockPos;
@@ -273,10 +273,10 @@ public class ConductorEntity extends AbstractGolem {
         knownMovePacketCount = receivedMovePacketCount;
     }
 
-    public void doCheckFallDamage(double y, boolean onGround) {
+    public void doCheckFallDamage(boolean onGround) {
         if (this.touchingUnloadedChunk()) return;
         BlockPos blockPos = this.getOnPos();
-        super.checkFallDamage(y, onGround, this.level().getBlockState(blockPos), blockPos);
+        super.checkFallDamage(onGround, this.level().getBlockState(blockPos), blockPos);
     }
 
     @Override
@@ -362,10 +362,10 @@ public class ConductorEntity extends AbstractGolem {
         this.setXRot(this.getXRot() + f);
         this.setYRot(this.getYRot() + g);
         rotateAnyway = true;
-        this.setXRot(Mth.clamp(this.getXRot(), -90.0f, 90.0f));
+        this.setXRot(Math.clamp(this.getXRot(), -90.0f, 90.0f));
         this.xRotO += f;
         this.yRotO += g;
-        this.xRotO = Mth.clamp(this.xRotO, -90.0f, 90.0f);
+        this.xRotO = Math.clamp(this.xRotO, -90.0f, 90.0f);
         if (this.getVehicle() != null)
             this.getVehicle().onPassengerTurned(this);
     }
@@ -837,7 +837,7 @@ public class ConductorEntity extends AbstractGolem {
     public boolean hurtServer(@NotNull ServerLevel level, @NotNull DamageSource source, float amount) {
         if (getRootVehicle() instanceof CarriageContraptionEntity)
             return false;
-        if (source.getEntity() instanceof LivingEntity living && living.getMainHandItem().is(AllItems.WRENCH))
+        if (source.getEntity() instanceof LivingEntity living && living.getMainHandItem().is(AllItems.WRENCH.get()))
             amount = 10;
         return super.hurtServer(level, source, amount);
     }
@@ -847,7 +847,7 @@ public class ConductorEntity extends AbstractGolem {
 
     @Override
     @Nullable
-    protected SoundEvent getHurtSound(DamageSource src) { return SoundEvents.NETHERITE_BLOCK_BREAK; }
+    protected SoundEvent getHurtSound(DamageSource src) { return SoundEvents.NETHERITE_BLOCK.breakSound().orElseThrow().value(); }
 
     @Override
     @Nullable
@@ -861,7 +861,7 @@ public class ConductorEntity extends AbstractGolem {
     protected @NotNull InteractionResult mobInteract(Player player, @NotNull InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (stack.getItem() instanceof DyeItem) {
-            DyeColor dyeColor = AllItemTags.getDyeColor(stack);
+            DyeColor dyeColor = ItemHelper.getDyeColor(stack);
             if (dyeColor == null)
                 return InteractionResult.PASS;
             setColor(dyeColor);
@@ -905,7 +905,7 @@ public class ConductorEntity extends AbstractGolem {
                 }
                 updateFrequencyListeners();
             }
-        } else if (getJob() == Job.DEFAULT && stack.is(AllItems.GOGGLES)) {
+        } else if (getJob() == Job.DEFAULT && stack.is(AllItems.GOGGLES.get())) {
             setJob(Job.SPY);
             stack.shrink(1);
             return InteractionResult.SUCCESS;

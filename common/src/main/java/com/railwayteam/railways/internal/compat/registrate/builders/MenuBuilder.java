@@ -7,7 +7,9 @@ import io.netty.buffer.Unpooled;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.menu.v1.ExtendedMenuType;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
@@ -77,6 +79,6 @@ public class MenuBuilder<T extends AbstractContainerMenu, P> extends AbstractBui
             return;
         ScreenFactory<T, S> factory = (ScreenFactory<T, S>) supplied;
         MenuScreens.ScreenConstructor<T, S> constructor = (menu, inventory, title) -> factory.create(menu, inventory, title);
-        MenuScreens.register(type, constructor);
+        Registry.register(BuiltInClientRegistries.MENU_SCREEN, owner.id(name), constructor);
     }
 }

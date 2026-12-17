@@ -20,8 +20,8 @@ package com.railwayteam.railways.fabric_mixin.client;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.smokestack.block.be.SmokeStackBlockEntity;
-import com.zurrtum.create.client.api.goggles.IHaveGoggleInformation;
-import com.zurrtum.create.client.catnip.lang.Lang;
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import net.createmod.catnip.lang.Lang;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.Nullable;

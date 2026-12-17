@@ -4,7 +4,7 @@ import com.railwayteam.railways.content.custom_tracks.CustomTrackBlockStateGener
 import com.railwayteam.railways.content.custom_tracks.gen_template.OutputPrefixer;
 import com.railwayteam.railways.content.custom_tracks.gen_template.TextureKey;
 import com.railwayteam.railways.content.custom_tracks.gen_template.TrackGenTemplate;
-import com.zurrtum.create.content.trains.track.TrackShape;
+import com.simibubi.create.content.trains.track.TrackShape;
 
 import java.util.Map;
 

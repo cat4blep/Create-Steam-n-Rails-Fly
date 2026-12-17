@@ -38,18 +38,18 @@ import com.railwayteam.railways.content.palettes.trapdoors.PalettesTrapDoorBlock
 import com.railwayteam.railways.util.BlockStateUtils;
 import com.railwayteam.railways.util.TextUtils;
 import com.railwayteam.railways.internal.compat.create.AllTags;
-import com.zurrtum.create.content.contraptions.behaviour.TrapdoorMovingInteraction;
-import com.zurrtum.create.content.decoration.MetalLadderBlock;
-import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorMovementBehaviour;
-import com.zurrtum.create.content.kinetics.flywheel.FlywheelBlock;
-import com.zurrtum.create.client.foundation.item.ItemDescription;
+import com.simibubi.create.content.contraptions.behaviour.TrapdoorMovingInteraction;
+import com.simibubi.create.content.decoration.MetalLadderBlock;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorMovementBehaviour;
+import com.simibubi.create.content.kinetics.flywheel.FlywheelBlock;
+import com.simibubi.create.foundation.item.ItemDescription;
 import com.railwayteam.railways.internal.compat.create.foundation.data.CreateRegistrate;
 import com.railwayteam.railways.internal.compat.registrate.builders.BlockBuilder;
 import com.railwayteam.railways.internal.compat.registrate.providers.ProviderType;
 import com.railwayteam.railways.internal.compat.registrate.providers.loot.RegistrateBlockLootTables;
 import com.railwayteam.railways.internal.compat.registrate.util.entry.BlockEntry;
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullUnaryOperator;
-import com.zurrtum.create.catnip.data.Pair;
+import net.createmod.catnip.data.Pair;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
@@ -60,7 +60,7 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -582,7 +582,7 @@ public class CRPalettes {
             .isViewBlocking(CRPalettes::never)
             .instrument(NoteBlockInstrument.HAT)
             .strength(0.3F)
-            .sound(SoundType.GLASS)
+            .sound(BlockSoundSets.GLASS)
             .noOcclusion();
     }
 

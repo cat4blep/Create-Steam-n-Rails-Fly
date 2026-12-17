@@ -15,12 +15,12 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.railwayteam.railways.content.custom_tracks.monorail.CustomTrackBlockOutline;
 import com.railwayteam.railways.registry.CRTrackMaterials;
-import com.zurrtum.create.AllItemTags;
-import com.zurrtum.create.client.content.trains.track.TrackBlockOutline;
-import com.zurrtum.create.content.trains.track.BezierConnection;
-import com.zurrtum.create.content.trains.track.TrackBlock;
-import com.zurrtum.create.content.trains.track.TrackBlockEntity;
-import com.zurrtum.create.content.trains.track.TrackShape;
+import com.simibubi.create.AllTags.AllItemTags;
+import com.simibubi.create.content.trains.track.TrackBlockOutline;
+import com.simibubi.create.content.trains.track.BezierConnection;
+import com.simibubi.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackBlockEntity;
+import com.simibubi.create.content.trains.track.TrackShape;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.BlockPos;
@@ -47,7 +47,7 @@ public class MixinTrackBlockOutline {
         method = "pickCurves",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/catnip/math/VoxelShaper;get(Lnet/minecraft/core/Direction;)Lnet/minecraft/world/phys/shapes/VoxelShape;"
+            target = "Lnet/createmod/catnip/math/VoxelShaper;get(Lnet/minecraft/core/Direction;)Lnet/minecraft/world/phys/shapes/VoxelShape;"
         )
     )
     private static VoxelShape railways$pickCurveWithMaterialShape(
@@ -65,7 +65,7 @@ public class MixinTrackBlockOutline {
         method = "drawCurveSelection",
         at = @At(
             value = "INVOKE",
-            target = "Lcom/zurrtum/create/client/content/trains/track/TrackBlockOutline;submitShape(Lnet/minecraft/client/Minecraft;Lnet/minecraft/world/phys/shapes/VoxelShape;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IF)V"
+            target = "Lcom/simibubi/create/content/trains/track/TrackBlockOutline;submitShape(Lnet/minecraft/client/Minecraft;Lnet/minecraft/world/phys/shapes/VoxelShape;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;IF)V"
         ),
         index = 1
     )
@@ -122,7 +122,7 @@ public class MixinTrackBlockOutline {
         }
 
         int color = TrackBlockOutline.BLACK_COLOR;
-        if (minecraft.player.getMainHandItem().is(AllItemTags.TRACKS)) {
+        if (minecraft.player.getMainHandItem().is(AllItemTags.TRACKS.tag)) {
             color = TrackBlockOutline.RED_COLOR;
             if (!trackShape.isJunction()) {
                 BlockEntity blockEntity = minecraft.level.getBlockEntity(pos);

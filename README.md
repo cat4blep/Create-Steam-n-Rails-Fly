@@ -1,12 +1,19 @@
-  <h1>Create: Steam 'n' Rails — Create Fly port</h1>
-  <p>Steam 'n' Rails for Fabric, Minecraft 26.3, and Create Fly.</p>
+<div align="center">
+  <h1>Create: Steam 'n' Rails — Create Beta port</h1>
+  <p>Steam 'n' Rails for Fabric, Minecraft 26.4, and Create Beta.</p>
 
 [![discord-plural](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-plural_vector.svg)](https://discord.gg/r75NPJWD68) 
 </div>
 
-This repository ports [Create: Steam 'n' Rails](https://github.com/Layers-of-Railways/Railway) to [Create Fly](https://github.com/ZurrTum/Create-Fly) for stable Minecraft 26.3. Steam 'n' Rails expands Create's train and steam systems with custom tracks, semaphores, conductors, bogeys, palettes, and other railway content.
+This repository ports [Create: Steam 'n' Rails](https://github.com/Layers-of-Railways/Railway) to [Create Beta](https://github.com/BlackBoxCreations/CreateBeta) for Minecraft 26.4. Steam 'n' Rails expands Create's train and steam systems with custom tracks, semaphores, conductors, bogeys, palettes, and other railway content.
 
-This is a Fabric-only port. Forge and NeoForge are not supported. Use Create Fly rather than another Create implementation, and do not install the original Steam 'n' Rails JAR alongside this port.
+## Installation
+
+Use Java 25 with Minecraft 26.4, Fabric Loader 0.20.1 or later and Fabric API 0.169.3+26.4 or later for this Minecraft version. Install [Create Beta 6.0.10-2 for Fabric](https://www.curseforge.com/minecraft/mc-mods/create-beta/files/10281472) and the Railways JAR on both client and server. Remove older copies of Create Fly and Steam 'n' Rails before starting the game.
+
+## Building
+
+With JDK 25 selected, run `./gradlew clean build validateAccessWidener` or `gradlew.bat clean build validateAccessWidener` on Windows. The playable JAR is written to `build/libs`.
 
 ## Issue reports
 
@@ -14,9 +21,9 @@ When [reporting a problem](https://github.com/cat4blep/Create-Steam-n-Rails-Fly/
 
 ## Contributing
 
-Open an issue before starting a large change so its scope can be agreed on and duplicate work can be avoided. Pull requests should describe the affected Minecraft/Create Fly versions and include the checks used to verify the change.
+Open an issue before starting a large change so its scope can be agreed on and duplicate work can be avoided. Pull requests should describe the affected Minecraft/Create Beta versions and include the checks used to verify the change.
 
-Branches for this port must be named **exactly** `<modloader>-<version>`, with no additional words or suffixes. The current branch is `fabric-26.3`.
+Branches for this port must be named **exactly** `<modloader>-<version>`, with no additional words or suffixes. The current branch is `fabric-26.4`.
 
 Translations for the upstream project are managed through [Crowdin](https://crowdin.com/project/create-steam-n-rails-official). Translation questions can be asked in the [translator's chat](https://discord.com/channels/706277846389227612/1049156352553000970) on the Steam 'n' Rails Discord.
 
@@ -29,7 +36,8 @@ Certain sections of the code are derived from projects with compatible licenses,
 ## Credits
 
 - [Layers of Railways](https://github.com/Layers-of-Railways/Railway) and its contributors for Create: Steam 'n' Rails.
+- [BlackBoxCreations/CreateBeta](https://github.com/BlackBoxCreations/CreateBeta) for the Minecraft 26.4 port of Create.
 - [ZurrTum/Create-Fly](https://github.com/ZurrTum/Create-Fly) and its contributors for the Create Fly port used by Minecraft 26.3.
 - [zoom-packers/Create-Steam-n-Rails-Fly](https://github.com/zoom-packers/Create-Steam-n-Rails-Fly/tree/zp5/26.3) for Minecraft 26.3 API changes adapted from the Zoompack port.
-- [chaevsfe/Create-Steam-n-Rails-Fly](https://github.com/chaevsfe/Create-Steam-n-Rails-Fly) for fixes adapted into release 1.2.
+- [chaevsfe/Create-Steam-n-Rails-Fly](https://github.com/chaevsfe/Create-Steam-n-Rails-Fly) for fixes adapted into releases 1.2 and 1.6.
 - The original Create team and all projects credited in the source and license notices.

@@ -22,10 +22,10 @@ import com.railwayteam.railways.content.conductor.toolbox.MountedToolbox;
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolboxDisposeAllPacket;
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolboxEquipPacket;
 import com.railwayteam.railways.registry.CRPackets;
-import com.zurrtum.create.client.content.equipment.toolbox.RadialToolboxMenu;
-import com.zurrtum.create.client.content.equipment.toolbox.RadialToolboxMenu.State;
-import com.zurrtum.create.content.equipment.toolbox.ToolboxBlockEntity;
-import com.zurrtum.create.client.catnip.gui.AbstractSimiScreen;
+import com.simibubi.create.content.equipment.toolbox.RadialToolboxMenu;
+import com.simibubi.create.content.equipment.toolbox.RadialToolboxMenu.State;
+import com.simibubi.create.content.equipment.toolbox.ToolboxBlockEntity;
+import net.createmod.catnip.gui.AbstractSimiScreen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -59,7 +59,7 @@ public abstract class MixinRadialToolboxMenu extends AbstractSimiScreen {
 			remap = true,
 			at = @At(
 					value = "INVOKE",
-					target = "Lcom/zurrtum/create/infrastructure/packet/c2s/ToolboxDisposeAllPacket;<init>(Lnet/minecraft/core/BlockPos;)V",
+					target = "Lcom/simibubi/create/content/equipment/toolbox/ToolboxDisposeAllPacket;<init>(Lnet/minecraft/core/BlockPos;)V",
 					remap = false
 			),
 			cancellable = true
@@ -78,13 +78,13 @@ public abstract class MixinRadialToolboxMenu extends AbstractSimiScreen {
 					// skip first one, unequip works fine
 					@At(
 							value = "INVOKE",
-							target = "Lcom/zurrtum/create/infrastructure/packet/c2s/ToolboxEquipPacket;<init>(Lnet/minecraft/core/BlockPos;II)V",
+							target = "Lcom/simibubi/create/content/equipment/toolbox/ToolboxEquipPacket;<init>(Lnet/minecraft/core/BlockPos;II)V",
 							ordinal = 1,
 							remap = false
 					),
 					@At(
 							value = "INVOKE",
-							target = "Lcom/zurrtum/create/infrastructure/packet/c2s/ToolboxEquipPacket;<init>(Lnet/minecraft/core/BlockPos;II)V",
+							target = "Lcom/simibubi/create/content/equipment/toolbox/ToolboxEquipPacket;<init>(Lnet/minecraft/core/BlockPos;II)V",
 							ordinal = 2,
 							remap = false
 					),
@@ -108,7 +108,7 @@ public abstract class MixinRadialToolboxMenu extends AbstractSimiScreen {
 			remap = true,
 			at = @At(
 					value = "INVOKE",
-					target = "Lcom/zurrtum/create/infrastructure/packet/c2s/ToolboxEquipPacket;<init>(Lnet/minecraft/core/BlockPos;II)V",
+					target = "Lcom/simibubi/create/content/equipment/toolbox/ToolboxEquipPacket;<init>(Lnet/minecraft/core/BlockPos;II)V",
 					remap = false
 			),
 			cancellable = true

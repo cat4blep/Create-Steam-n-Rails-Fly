@@ -19,7 +19,7 @@
 package com.railwayteam.railways.multiloader.fluid;
 
 import com.mojang.serialization.Codec;
-import com.zurrtum.create.foundation.fluid.FluidIngredient;
+import com.simibubi.create.foundation.fluid.FluidIngredient;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;

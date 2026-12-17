@@ -3,12 +3,11 @@ package com.railwayteam.railways.content.conductor;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.rendertype.RenderSetup;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -40,10 +39,6 @@ public class ConductorCapLayer extends RenderLayer<ConductorRenderState, Conduct
     }
 
     public static RenderType entityCutoutNoCull(Identifier texture) {
-        return RenderType.create("railways_conductor_cap", RenderSetup.builder(RenderPipelines.ENTITY_CUTOUT)
-            .withTexture("Sampler0", texture)
-            .useLightmap()
-            .useOverlay()
-            .createRenderSetup());
+        return RenderTypes.entityCutout(texture);
     }
 }

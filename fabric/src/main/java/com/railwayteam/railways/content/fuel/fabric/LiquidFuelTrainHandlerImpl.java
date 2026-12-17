@@ -1,8 +1,8 @@
 package com.railwayteam.railways.content.fuel.fabric;
 
 import com.railwayteam.railways.content.fuel.LiquidFuelTrainHandler;
-import com.zurrtum.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;
-import com.zurrtum.create.infrastructure.fluids.FluidStack;
+import com.simibubi.create.api.contraption.storage.fluid.MountedFluidStorageWrapper;
+import com.simibubi.create.infrastructure.fluids.FluidStack;
 import net.minecraft.server.level.ServerLevel;
 import org.jetbrains.annotations.Nullable;
 

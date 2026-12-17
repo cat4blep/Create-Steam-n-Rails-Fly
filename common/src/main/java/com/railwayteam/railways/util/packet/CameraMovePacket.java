@@ -66,8 +66,8 @@ public class CameraMovePacket implements C2SPacket, S2CPacket {
                 || !Floats.isFinite(pitch) || !Floats.isFinite(yaw);
     }
 
-    private static double clampHorizontal(double value) { return Mth.clamp(value, -3.0E7, 3.0E7); }
-    private static double clampVertical(double value)   { return Mth.clamp(value, -2.0E7, 2.0E7); }
+    private static double clampHorizontal(double value) { return Math.clamp(value, -3.0E7, 3.0E7); }
+    private static double clampVertical(double value)   { return Math.clamp(value, -2.0E7, 2.0E7); }
 
     /**
      * Stable 26.2 checks collisions at the exact packet destination against shapes that were not
@@ -119,7 +119,6 @@ public class CameraMovePacket implements C2SPacket, S2CPacket {
         }
 
         double ix = conductor.getX(), iy = conductor.getY(), iz = conductor.getZ();
-        double ly = conductor.getY();
 
         double dm = cx - conductor.firstGoodX;
         double dn = cy - conductor.firstGoodY;
@@ -168,7 +167,7 @@ public class CameraMovePacket implements C2SPacket, S2CPacket {
 
         conductor.absSnapTo(cx, cy, cz, gy, gx);
 
-        conductor.doCheckFallDamage(conductor.getY() - ly, onGround);
+        conductor.doCheckFallDamage(onGround);
         conductor.setOnGround(onGround);
         if (climbing) conductor.resetFallDistance();
         conductor.lastGoodX = conductor.getX();

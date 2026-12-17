@@ -56,15 +56,16 @@ public class CompatCherryTrackFix extends DataFix {
     }
     protected TypeRewriteRule makeRule() {
         return this.fixTypeEverywhereTyped(this.name + " for block_state", this.getInputSchema().getType(References.BLOCK_STATE), typed -> typed.update(DSL.remainderFinder(), dynamic -> {
-            Optional<String> optional = dynamic.get("Name").asString().result();
+            BlockStateKeys keys = BlockStateKeys.of(dynamic);
+            Optional<String> optional = dynamic.get(keys.id).asString().result();
 
             if (optional.isPresent()) {
                 if (standardCherryOld.contains(optional.get())) {
-                    return fixCherryData(dynamic, "railways:track_cherry");
+                    return fixCherryData(dynamic, keys, "railways:track_cherry");
                 } else if (wideCherryOld.contains(optional.get())) {
-                    return fixCherryData(dynamic, "railways:track_cherry_wide");
+                    return fixCherryData(dynamic, keys, "railways:track_cherry_wide");
                 } else if (narrowCherryOld.contains(optional.get())) {
-                    return fixCherryData(dynamic, "railways:track_cherry_narrow");
+                    return fixCherryData(dynamic, keys, "railways:track_cherry_narrow");
                 }
             }
 
@@ -72,8 +73,8 @@ public class CompatCherryTrackFix extends DataFix {
         }));
     }
 
-    private static Dynamic<?> fixCherryData(Dynamic<?> dynamic, String name) {
-        dynamic = dynamic.set("Name", dynamic.createString(name));
-        return dynamic.set("Properties", dynamic.get("Properties").orElseEmptyMap());
+    private static Dynamic<?> fixCherryData(Dynamic<?> dynamic, BlockStateKeys keys, String name) {
+        dynamic = dynamic.set(keys.id, dynamic.createString(name));
+        return dynamic.set(keys.properties, dynamic.get(keys.properties).orElseEmptyMap());
     }
 }

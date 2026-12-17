@@ -11,11 +11,11 @@
 package com.railwayteam.railways.fabric_mixin;
 
 import com.railwayteam.railways.content.fuel.psi.PortableFuelInterfaceBlockEntity;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.catnip.math.BlockFace;
-import com.zurrtum.create.content.fluids.FluidNetwork;
-import com.zurrtum.create.content.fluids.PipeConnection;
-import com.zurrtum.create.infrastructure.fluids.FluidInventory;
+import net.createmod.catnip.data.Pair;
+import net.createmod.catnip.math.BlockFace;
+import com.simibubi.create.content.fluids.FluidNetwork;
+import com.simibubi.create.content.fluids.PipeConnection;
+import com.simibubi.create.infrastructure.fluids.FluidInventory;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

@@ -32,19 +32,19 @@ import com.railwayteam.railways.content.animated_flywheel.FlywheelMovementRender
 import com.railwayteam.railways.content.palettes.ct.PaletteConnectedTextures;
 import com.railwayteam.railways.content.semaphore.SemaphoreRenderer;
 import com.railwayteam.railways.content.switches.TrackSwitchRenderer;
-import com.zurrtum.create.client.AllModels;
-import com.zurrtum.create.client.AllBlockEntityRenders;
-import com.zurrtum.create.client.AllDisplaySourceRenders;
-import com.zurrtum.create.client.content.redstone.displayLink.source.SingleLineDisplaySourceRender;
-import com.zurrtum.create.client.content.trains.bogey.BogeyBlockEntityRenderer;
-import com.zurrtum.create.client.content.trains.bogey.BogeyBlockEntityVisual;
+import com.simibubi.create.AllModels;
+import com.simibubi.create.AllBlockEntityRenders;
+import com.simibubi.create.AllDisplaySourceRenders;
+import com.simibubi.create.content.redstone.displayLink.source.SingleLineDisplaySourceRender;
+import com.simibubi.create.content.trains.bogey.BogeyBlockEntityRenderer;
+import com.simibubi.create.content.trains.bogey.BogeyBlockEntityVisual;
 import com.railwayteam.railways.content.custom_tracks.casing.CasingRenderUtils;
 import com.railwayteam.railways.ponder.CRPonderPlugin;
 import com.railwayteam.railways.registry.CRBlockPartials;
 import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CRBlockEntities;
 import com.railwayteam.railways.registry.CRBogeyStyleRenders;
-import com.zurrtum.create.client.ponder.foundation.PonderIndex;
+import net.createmod.ponder.foundation.PonderIndex;
 import com.railwayteam.railways.registry.CRCommandsClient;
 import com.railwayteam.railways.registry.CRDevCaps;
 import com.railwayteam.railways.registry.CRDisplaySources;
@@ -58,18 +58,18 @@ import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.railwayteam.railways.registry.CRContainerTypes;
 import com.railwayteam.railways.util.CustomTrackOverlayRendering;
 import com.railwayteam.railways.util.DevCapeUtils;
-import com.zurrtum.create.client.AllTrackMaterialModels;
-import com.zurrtum.create.client.AllTrackRenders;
-import com.zurrtum.create.client.content.trains.track.StandardTrackBlockRenderer;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
-import com.zurrtum.create.content.trains.track.TrackMaterial;
+import com.simibubi.create.AllTrackMaterialModels;
+import com.simibubi.create.AllTrackRenders;
+import com.simibubi.create.content.trains.track.StandardTrackBlockRenderer;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import com.simibubi.create.content.trains.track.TrackMaterial;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MinecartRenderer;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
@@ -217,7 +217,7 @@ public class RailwaysClient {
     }
   }
 
-  public static void registerClientCommands(Consumer<CommandDispatcher<SharedSuggestionProvider>> consumer) {
+  public static void registerClientCommands(Consumer<CommandDispatcher<FabricClientCommandSource>> consumer) {
     com.railwayteam.railways.fabric.RailwaysClientImpl.registerClientCommands(consumer);
   }
 

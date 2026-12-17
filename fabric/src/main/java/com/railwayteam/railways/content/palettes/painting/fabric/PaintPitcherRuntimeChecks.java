@@ -19,9 +19,9 @@ import com.railwayteam.railways.registry.CRItems;
 import com.railwayteam.railways.registry.CRPotatoProjectileTypes;
 import com.railwayteam.railways.util.ItemUtils;
 import com.railwayteam.railways.util.Utils;
-import com.zurrtum.create.api.equipment.potatoCannon.PotatoCannonProjectileType;
-import com.zurrtum.create.api.registry.CreateRegistries;
-import com.zurrtum.create.api.registry.CreateRegistryKeys;
+import com.simibubi.create.api.equipment.potatoCannon.PotatoCannonProjectileType;
+import com.simibubi.create.api.registry.CreateBuiltInRegistries;
+import com.simibubi.create.api.registry.CreateRegistries;
 import net.fabricmc.fabric.api.transfer.v1.context.ContainerItemContext;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
@@ -39,6 +39,8 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
 
 /** Development-time runtime checks for the component and Transfer API parts of paint pitchers. */
 public final class PaintPitcherRuntimeChecks {
@@ -93,6 +95,12 @@ public final class PaintPitcherRuntimeChecks {
     }
 
     private static void checkFluidTransfer() {
+        FluidState paintState = CRFluids.PAINT.get().defaultFluidState();
+        require(Fluid.FLUID_STATE_REGISTRY.getId(paintState) >= 0,
+            "paint was registered after the vanilla fluid state map was built");
+        require(paintState.isSource() && !paintState.isFalling() && paintState.getAmount() == FluidState.AMOUNT_FULL,
+            "paint must be a full, stationary fluid source");
+
         TestItemSlot slot = new TestItemSlot(CRItems.EMPTY_PAINT_PITCHER.asStack());
         ContainerItemContext context = ContainerItemContext.ofSingleSlot(slot);
         Storage<FluidVariant> storage = context.find(FluidStorage.ITEM);
@@ -168,13 +176,13 @@ public final class PaintPitcherRuntimeChecks {
 
     private static void checkPotatoProjectileRegistration(MinecraftServer server) {
         require(
-            CreateRegistries.POTATO_PROJECTILE_BLOCK_HIT_ACTION.getValue(Railways.asResource("paint"))
+            CreateBuiltInRegistries.POTATO_PROJECTILE_BLOCK_HIT_ACTION.getValue(Railways.asResource("paint"))
                 == CRPotatoProjectileTypes.PaintAction.CODEC,
             "paint block-hit action is not registered"
         );
 
         PotatoCannonProjectileType projectileType = server.registryAccess()
-            .lookupOrThrow(CreateRegistryKeys.POTATO_PROJECTILE_TYPE)
+            .lookupOrThrow(CreateRegistries.POTATO_PROJECTILE_TYPE)
             .getValue(Railways.asResource("paint_pitcher"));
         require(projectileType != null, "paint pitcher projectile type did not load from the data pack");
         require(projectileType.onBlockHit().orElse(null) == CRPotatoProjectileTypes.PaintAction.INSTANCE,

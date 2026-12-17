@@ -37,7 +37,7 @@ class MountedToolboxApiTest {
                     .map(TypeCheckInstruction.class::cast)
                     .anyMatch(instruction -> instruction.opcode() == Opcode.CHECKCAST
                         && instruction.type().asInternalName().equals(
-                            "com/zurrtum/create/content/kinetics/crank/ValveHandleBlock"));
+                            "com/simibubi/create/content/kinetics/crank/ValveHandleBlock"));
                 assertFalse(badCast, () -> method.methodName() + " casts ToolboxBlock to ValveHandleBlock");
             }
         }

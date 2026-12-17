@@ -14,10 +14,10 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.content.shadow_realm.ShadowRealm;
-import com.zurrtum.create.client.content.trains.entity.TrainRelocatorClient;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.infrastructure.component.BezierTrackPointLocation;
-import com.zurrtum.create.infrastructure.packet.c2s.TrainRelocationPacket;
+import com.simibubi.create.content.trains.entity.TrainRelocatorClient;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.track.BezierTrackPointLocation;
+import com.simibubi.create.content.trains.entity.TrainRelocationPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
@@ -57,7 +57,7 @@ public abstract class MixinTrainRelocatorClientShadow {
         method = "relocateClient",
         at = @At(
             value = "NEW",
-            target = "(Ljava/util/UUID;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/Vec3;IZLcom/zurrtum/create/infrastructure/component/BezierTrackPointLocation;)Lcom/zurrtum/create/infrastructure/packet/c2s/TrainRelocationPacket;"
+            target = "(Ljava/util/UUID;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/Vec3;IZLcom/simibubi/create/content/trains/track/BezierTrackPointLocation;)Lcom/simibubi/create/content/trains/entity/TrainRelocationPacket;"
         )
     )
     private static TrainRelocationPacket railways$sendRealShadowTrainId(

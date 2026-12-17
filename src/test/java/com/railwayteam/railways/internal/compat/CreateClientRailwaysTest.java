@@ -11,9 +11,9 @@
 package com.railwayteam.railways.internal.compat;
 
 import com.railwayteam.railways.internal.compat.create.client.CreateClient;
-import com.zurrtum.create.AllClientHandle;
-import com.zurrtum.create.Create;
-import com.zurrtum.create.content.trains.GlobalRailwayManager;
+import com.simibubi.create.AllClientHandle;
+import com.simibubi.create.Create;
+import com.simibubi.create.content.trains.GlobalRailwayManager;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.impl.FabricLoaderImpl;
 import net.fabricmc.loader.impl.metadata.BuiltinModMetadata;
@@ -46,7 +46,7 @@ class CreateClientRailwaysTest {
         var field = FabricLoaderImpl.class.getDeclaredField("modMap");
         field.setAccessible(true);
         var mods = (Map<String, ModContainer>) field.get(FabricLoaderImpl.INSTANCE);
-        var metadata = new BuiltinModMetadata.Builder("create", "6.0.9-2").build();
+        var metadata = new BuiltinModMetadata.Builder("create", "6.0.10-2").build();
         var container = (ModContainer) Proxy.newProxyInstance(ModContainer.class.getClassLoader(),
             new Class<?>[] {ModContainer.class}, (proxy, method, args) -> {
                 if (method.getName().equals("getMetadata")) return metadata;

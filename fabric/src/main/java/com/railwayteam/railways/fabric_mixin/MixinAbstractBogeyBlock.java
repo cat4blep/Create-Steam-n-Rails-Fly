@@ -15,12 +15,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.railwayteam.railways.registry.CRBogeyStyles;
 import com.railwayteam.railways.registry.CRTrackMaterials;
-import com.zurrtum.create.content.trains.bogey.AbstractBogeyBlock;
-import com.zurrtum.create.content.trains.bogey.BogeyStyle;
-import com.zurrtum.create.content.trains.entity.Carriage;
-import com.zurrtum.create.content.trains.entity.CarriageBogey;
-import com.zurrtum.create.content.trains.entity.TravellingPoint;
-import com.zurrtum.create.content.trains.track.ITrackBlock;
+import com.simibubi.create.content.trains.bogey.AbstractBogeyBlock;
+import com.simibubi.create.content.trains.bogey.BogeyStyle;
+import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.CarriageBogey;
+import com.simibubi.create.content.trains.entity.TravellingPoint;
+import com.simibubi.create.content.trains.track.ITrackBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
@@ -65,7 +65,7 @@ public abstract class MixinAbstractBogeyBlock {
 	}
 
 	@WrapMethod(
-		method = "getNextStyle(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/zurrtum/create/content/trains/bogey/BogeyStyle;"
+		method = "getNextStyle(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lcom/simibubi/create/content/trains/bogey/BogeyStyle;"
 	)
 	private BogeyStyle railways$filterContextualStyleCycle(Level level, BlockPos pos,
 														 Operation<BogeyStyle> original) {
@@ -88,7 +88,7 @@ public abstract class MixinAbstractBogeyBlock {
 	}
 
 	@WrapOperation(
-		method = "getNextStyle(Lcom/zurrtum/create/content/trains/bogey/BogeyStyle;)Lcom/zurrtum/create/content/trains/bogey/BogeyStyle;",
+		method = "getNextStyle(Lcom/simibubi/create/content/trains/bogey/BogeyStyle;)Lcom/simibubi/create/content/trains/bogey/BogeyStyle;",
 		at = @At(value = "INVOKE", target = "Ljava/util/Map;values()Ljava/util/Collection;")
 	)
 	private Collection<BogeyStyle> railways$filterStyles(Map<Identifier, BogeyStyle> cycleGroup,
@@ -99,10 +99,10 @@ public abstract class MixinAbstractBogeyBlock {
 	}
 
 	@WrapOperation(
-		method = "getNextStyle(Lcom/zurrtum/create/content/trains/bogey/BogeyStyle;)Lcom/zurrtum/create/content/trains/bogey/BogeyStyle;",
+		method = "getNextStyle(Lcom/simibubi/create/content/trains/bogey/BogeyStyle;)Lcom/simibubi/create/content/trains/bogey/BogeyStyle;",
 		at = @At(
 			value = "INVOKE",
-			target = "Lcom/zurrtum/create/catnip/data/Iterate;cycleValue(Ljava/util/List;Ljava/lang/Object;)Ljava/lang/Object;"
+			target = "Lnet/createmod/catnip/data/Iterate;cycleValue(Ljava/util/List;Ljava/lang/Object;)Ljava/lang/Object;"
 		)
 	)
 	private Object railways$cycleFromFirstCompatibleStyle(List<Object> styles, Object current,

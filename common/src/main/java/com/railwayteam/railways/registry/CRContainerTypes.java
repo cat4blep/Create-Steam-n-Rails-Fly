@@ -21,17 +21,17 @@ package com.railwayteam.railways.registry;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolboxContainer;
 import com.railwayteam.railways.content.conductor.toolbox.MountedToolboxScreen;
-import com.zurrtum.create.api.registry.CreateRegistries;
-import com.zurrtum.create.client.AllMenuScreens;
-import com.zurrtum.create.content.equipment.toolbox.ToolboxBlockEntity;
-import com.zurrtum.create.foundation.gui.menu.MenuType;
+import com.simibubi.create.api.registry.CreateBuiltInRegistries;
+import com.simibubi.create.AllMenuScreens;
+import com.simibubi.create.content.equipment.toolbox.ToolboxBlockEntity;
+import com.simibubi.create.foundation.gui.menu.MenuType;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.Registry;
 
 public class CRContainerTypes {
     public static final MenuType<ToolboxBlockEntity> MOUNTED_TOOLBOX = Registry.register(
-        CreateRegistries.MENU_TYPE,
+        CreateBuiltInRegistries.MENU_TYPE,
         Railways.asResource("mounted_toolbox"),
         MountedToolboxContainer::new
     );

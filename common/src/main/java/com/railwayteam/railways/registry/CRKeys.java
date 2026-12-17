@@ -2,9 +2,10 @@ package com.railwayteam.railways.registry;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.railwayteam.railways.Railways;
-import com.zurrtum.create.client.foundation.utility.ControlsUtil;
+import com.railwayteam.railways.registry.fabric.CRKeysImpl;
+import com.simibubi.create.foundation.utility.ControlsUtil;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
+import org.lwjgl.sdl.SDLMouse;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -29,7 +30,7 @@ public enum CRKeys {
         for (CRKeys key : values()) {
             key.keybind = new KeyMapping(key.description, key.key, CATEGORY);
             NON_CONFLICTING_KEYMAPPINGS.add(key.keybind);
-            registerKeyBinding(key.keybind);
+            CRKeysImpl.registerKeyBinding(key.keybind);
         }
     }
 
@@ -54,7 +55,15 @@ public enum CRKeys {
     }
 
     public int getBoundCode() {
-        return keybind == null ? InputConstants.UNKNOWN.getValue() : getBoundCode(keybind);
+        return keybind == null ? InputConstants.UNKNOWN.getValue() : CRKeysImpl.getBoundCode(keybind);
+    }
+
+    public boolean matchesKey(int keyCode) {
+        return keybind != null && CRKeysImpl.matchesKey(keybind, keyCode);
+    }
+
+    public boolean isMouseBound() {
+        return keybind != null && CRKeysImpl.isMouseBound(keybind);
     }
 
     public static boolean isKeyDown(int key) {
@@ -62,14 +71,10 @@ public enum CRKeys {
     }
 
     public static boolean isMouseButtonDown(int button) {
-        // 26.3: SDL mouse buttons (InputConstants.MOUSE_BUTTON_*: left 1, middle 2, right 3)
-        var mouse = Minecraft.getInstance().mouseHandler;
-        return switch (button) {
-            case InputConstants.MOUSE_BUTTON_LEFT -> mouse.isLeftPressed();
-            case InputConstants.MOUSE_BUTTON_MIDDLE -> mouse.isMiddlePressed();
-            case InputConstants.MOUSE_BUTTON_RIGHT -> mouse.isRightPressed();
-            default -> false;
-        };
+        if (button < InputConstants.MOUSE_BUTTON_LEFT || button > InputConstants.MOUSE_BUTTON_8)
+            return false;
+        // SDL reports button 1 in the least significant bit.
+        return (SDLMouse.SDL_GetMouseState(null, null) & (1 << (button - 1))) != 0;
     }
 
     public static boolean ctrlDown() {
@@ -82,13 +87,5 @@ public enum CRKeys {
 
     public static boolean altDown() {
         return isKeyDown(InputConstants.KEY_LALT) || isKeyDown(InputConstants.KEY_RALT);
-    }
-
-    private static void registerKeyBinding(KeyMapping keyMapping) {
-        com.railwayteam.railways.registry.fabric.CRKeysImpl.registerKeyBinding(keyMapping);
-    }
-
-    private static int getBoundCode(KeyMapping keyMapping) {
-        return com.railwayteam.railways.registry.fabric.CRKeysImpl.getBoundCode(keyMapping);
     }
 }

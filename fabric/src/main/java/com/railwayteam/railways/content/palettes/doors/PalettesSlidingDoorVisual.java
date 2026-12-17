@@ -19,18 +19,18 @@
 package com.railwayteam.railways.content.palettes.doors;
 
 import com.railwayteam.railways.registry.CRBlockPartials;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.catnip.math.AngleHelper;
-import com.zurrtum.create.client.content.decoration.slidingDoor.SlidingDoorRenderer;
-import com.zurrtum.create.client.content.decoration.slidingDoor.SlidingDoorVisual;
-import com.zurrtum.create.client.flywheel.api.instance.Instance;
-import com.zurrtum.create.client.flywheel.api.instance.InstancerProvider;
-import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext;
-import com.zurrtum.create.client.flywheel.lib.instance.InstanceTypes;
-import com.zurrtum.create.client.flywheel.lib.instance.TransformedInstance;
-import com.zurrtum.create.client.flywheel.lib.model.Models;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
-import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorBlockEntity;
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.math.AngleHelper;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorRenderer;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorVisual;
+import dev.engine_room.flywheel.api.instance.Instance;
+import dev.engine_room.flywheel.api.instance.InstancerProvider;
+import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import dev.engine_room.flywheel.lib.instance.InstanceTypes;
+import dev.engine_room.flywheel.lib.instance.TransformedInstance;
+import dev.engine_room.flywheel.lib.model.Models;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -101,7 +101,7 @@ public abstract class PalettesSlidingDoorVisual extends SlidingDoorVisual {
             BlockPos position = getVisualPosition();
             if (value != 0) {
                 float squaredValue = value * value;
-                float scale = Mth.clamp(value * 10, 0, 1) * 0.03125f;
+                float scale = Math.clamp(value * 10, 0, 1) * 0.03125f;
                 left.setIdentityTransform().translate(
                     Math.fma(facingVector.x(), scale, position.getX()),
                     Math.fma(facingVector.y(), scale, position.getY() + SlidingDoorRenderer.DOOR_OFFSET),
@@ -186,7 +186,7 @@ public abstract class PalettesSlidingDoorVisual extends SlidingDoorVisual {
             float y = position.getY();
             float z = position.getZ();
             if (value != 0) {
-                float facingScale = Mth.clamp(value * 10, 0, 1) * 0.03125f;
+                float facingScale = Math.clamp(value * 10, 0, 1) * 0.03125f;
                 float movementScale = value * value * 0.8125f;
                 x = Math.fma(movementVector.x(), movementScale,
                     Math.fma(facingVector.x(), facingScale, x));

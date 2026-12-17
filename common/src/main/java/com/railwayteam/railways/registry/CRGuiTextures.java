@@ -2,10 +2,10 @@ package com.railwayteam.railways.registry;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.content.switches.TrackSwitchBlock;
-import com.zurrtum.create.client.catnip.gui.element.ScreenElement;
-import com.zurrtum.create.catnip.theme.Color;
+import net.createmod.catnip.gui.element.ScreenElement;
+import net.createmod.catnip.theme.Color;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 public enum CRGuiTextures implements ScreenElement {
@@ -57,7 +57,7 @@ public enum CRGuiTextures implements ScreenElement {
     }
 
     public void render(GuiGraphicsExtractor graphics, int x, int y, int textureWidth, int textureHeight) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, location, x, y, startX, startY, width, height, textureWidth, textureHeight);
+        graphics.blit(GuiPipeline.TEXTURED, location, x, y, startX, startY, width, height, textureWidth, textureHeight);
     }
 
     public void render(GuiGraphicsExtractor graphics, int x, int y, Color c) {

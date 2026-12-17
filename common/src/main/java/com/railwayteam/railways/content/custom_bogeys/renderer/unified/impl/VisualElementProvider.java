@@ -20,16 +20,16 @@ package com.railwayteam.railways.content.custom_bogeys.renderer.unified.impl;
 
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ScrollHandle;
-import com.zurrtum.create.client.content.processing.burner.ScrollTransformedInstance;
-import com.zurrtum.create.client.foundation.render.AllInstanceTypes;
-import com.zurrtum.create.client.foundation.render.SpecialModels;
-import com.zurrtum.create.client.flywheel.api.visualization.VisualizationContext;
-import com.zurrtum.create.client.flywheel.lib.instance.InstanceTypes;
-import com.zurrtum.create.client.flywheel.lib.instance.TransformedInstance;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
-import com.zurrtum.create.client.flywheel.lib.transform.Affine;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.client.catnip.render.SpriteShiftEntry;
+import com.simibubi.create.content.processing.burner.ScrollTransformedInstance;
+import com.simibubi.create.foundation.render.AllInstanceTypes;
+import com.simibubi.create.foundation.render.SpecialModels;
+import dev.engine_room.flywheel.api.visualization.VisualizationContext;
+import dev.engine_room.flywheel.lib.instance.InstanceTypes;
+import dev.engine_room.flywheel.lib.instance.TransformedInstance;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import dev.engine_room.flywheel.lib.transform.Affine;
+import net.createmod.catnip.data.Pair;
+import net.createmod.catnip.render.SpriteShiftEntry;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Arrays;

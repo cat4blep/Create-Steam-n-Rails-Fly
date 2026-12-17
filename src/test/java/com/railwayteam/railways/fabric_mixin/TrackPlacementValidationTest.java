@@ -1,6 +1,6 @@
 package com.railwayteam.railways.fabric_mixin;
 
-import com.zurrtum.create.content.trains.track.TrackPlacement;
+import com.simibubi.create.content.trains.track.TrackPlacement;
 import org.junit.jupiter.api.Test;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -28,7 +28,7 @@ class TrackPlacementValidationTest {
         assertEquals(At.Shift.AFTER, point.shift());
 
         try (InputStream bytes = getClass().getClassLoader().getResourceAsStream(
-            "com/zurrtum/create/content/trains/track/TrackPlacement.class"
+            "com/simibubi/create/content/trains/track/TrackPlacement.class"
         )) {
             assertNotNull(bytes);
             List<String> calls = ClassFile.of().parse(bytes.readAllBytes()).methods().stream()

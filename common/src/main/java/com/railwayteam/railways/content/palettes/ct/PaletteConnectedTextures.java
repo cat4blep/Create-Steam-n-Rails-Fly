@@ -25,11 +25,11 @@ import com.railwayteam.railways.registry.CRPalettes.Styles;
 import com.railwayteam.railways.registry.CRPalettes.WindowType;
 import com.railwayteam.railways.registry.CRPalettes.Wrapping;
 import com.railwayteam.railways.registry.CRSpriteShifts;
-import com.zurrtum.create.client.AllModels;
-import com.zurrtum.create.client.foundation.block.connected.CTSpriteShiftEntry;
-import com.zurrtum.create.client.foundation.block.connected.ConnectedTextureBehaviour;
-import com.zurrtum.create.client.foundation.block.connected.SimpleCTBehaviour;
-import com.zurrtum.create.client.infrastructure.model.CTModel;
+import com.simibubi.create.AllModels;
+import com.simibubi.create.foundation.block.connected.CTSpriteShiftEntry;
+import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
+import com.simibubi.create.foundation.block.connected.SimpleCTBehaviour;
+import com.simibubi.create.foundation.block.connected.CTModel;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 

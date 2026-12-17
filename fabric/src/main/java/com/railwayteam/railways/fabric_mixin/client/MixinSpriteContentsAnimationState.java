@@ -10,6 +10,8 @@
 
 package com.railwayteam.railways.fabric_mixin.client;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.railwayteam.railways.content.custom_tracks.phantom.PhantomSpriteManager;
 import com.railwayteam.railways.mixin_interfaces.IPhantomAnimationState;
 import net.minecraft.client.renderer.texture.SpriteContents;
@@ -35,16 +37,16 @@ public abstract class MixinSpriteContentsAnimationState implements IPhantomAnima
     private boolean railways$phantom;
 
     @Unique
-    private boolean railways$uploadPending;
+    private int railways$drawnPhantomFrame;
 
     @Override
     @Unique
     public void railways$setPhantom() {
         railways$phantom = true;
+        railways$drawnPhantomFrame = -1;
         frame = PhantomSpriteManager.isVisible() ? 0 : 1;
         subFrame = 0;
         isDirty = true;
-        railways$uploadPending = true;
     }
 
     @Inject(method = "tick", at = @At("HEAD"), cancellable = true)
@@ -52,15 +54,22 @@ public abstract class MixinSpriteContentsAnimationState implements IPhantomAnima
         if (!railways$phantom)
             return;
 
-        int targetFrame = PhantomSpriteManager.isVisible() ? 0 : 1;
-        if (frame != targetFrame) {
-            frame = targetFrame;
-            subFrame = 0;
-            railways$uploadPending = true;
-        }
-
-        isDirty = railways$uploadPending;
-        railways$uploadPending = false;
+        frame = PhantomSpriteManager.isVisible() ? 0 : 1;
+        subFrame = 0;
+        isDirty = frame != railways$drawnPhantomFrame;
         ci.cancel();
+    }
+
+    @WrapMethod(method = "needsToDraw()Z")
+    private boolean railways$drawPendingPhantomFrame(Operation<Boolean> original) {
+        // Sodium can skip inactive sprites. Both the atlas preflight and each mip check this method.
+        return original.call() || (railways$phantom && isDirty);
+    }
+
+    @Inject(method = "drawToAtlas", at = @At("RETURN"))
+    private void railways$recordPhantomFrame(CallbackInfo ci) {
+        // Keep isDirty set until the next tick so all mip levels receive the same frame.
+        if (railways$phantom && isDirty)
+            railways$drawnPhantomFrame = frame;
     }
 }

@@ -18,8 +18,8 @@
 
 package com.railwayteam.railways.mixin.client;
 
-import com.zurrtum.create.content.trains.bogey.AllBogeySizes;
-import com.zurrtum.create.content.trains.bogey.BogeyStyle;
+import com.simibubi.create.content.trains.bogey.AllBogeySizes;
+import com.simibubi.create.content.trains.bogey.BogeyStyle;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 

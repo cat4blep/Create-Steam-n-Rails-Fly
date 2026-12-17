@@ -2,8 +2,8 @@ package com.railwayteam.railways.internal.compat.create.foundation.data;
 
 import com.railwayteam.railways.internal.compat.registrate.Registrate;
 import com.railwayteam.railways.internal.compat.registrate.util.nullness.NonNullConsumer;
-import com.zurrtum.create.client.foundation.block.connected.ConnectedTextureBehaviour;
-import com.zurrtum.create.client.foundation.item.TooltipModifier;
+import com.simibubi.create.foundation.block.connected.ConnectedTextureBehaviour;
+import com.simibubi.create.foundation.item.TooltipModifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;

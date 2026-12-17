@@ -25,13 +25,13 @@ import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CRShapes;
 import com.railwayteam.railways.util.AdventureUtils;
 import com.railwayteam.railways.util.client.OcclusionTestLevel;
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.content.decoration.copycat.CopycatBlockEntity;
-import com.zurrtum.create.content.decoration.copycat.CopycatSpecialCases;
-import com.zurrtum.create.content.decoration.copycat.WaterloggedCopycatBlock;
-import com.zurrtum.create.content.equipment.wrench.IWrenchable;
-import com.zurrtum.create.content.kinetics.base.GeneratingKineticBlockEntity;
-import com.zurrtum.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.decoration.copycat.CopycatBlockEntity;
+import com.simibubi.create.content.decoration.copycat.CopycatSpecialCases;
+import com.simibubi.create.content.decoration.copycat.WaterloggedCopycatBlock;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
+import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.railwayteam.railways.internal.annotation.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -231,7 +231,7 @@ public class CopycatHeadstockBlock extends WaterloggedCopycatBlock implements Bl
                     .forEach(itemStack -> {
                         player.getInventory().placeItemBackInInventory(itemStack, Prediction.SERVER_ONLY);
                     });
-            state.spawnAfterBreak((ServerLevel) world, pos, ItemStack.EMPTY, true);
+            state.spawnAfterBreak((ServerLevel) world, pos, ItemStack.EMPTY, true, player);
             world.destroyBlock(pos, false);
             IWrenchable.playRemoveSound(world, pos);
         }

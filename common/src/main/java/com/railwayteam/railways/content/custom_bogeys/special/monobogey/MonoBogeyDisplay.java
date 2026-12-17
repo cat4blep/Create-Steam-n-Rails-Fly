@@ -20,15 +20,15 @@ package com.railwayteam.railways.content.custom_bogeys.special.monobogey;
 
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.BogeyDisplay;
 import com.railwayteam.railways.content.custom_bogeys.renderer.unified.ElementProvider;
-import com.zurrtum.create.client.AllPartialModels;
-import com.zurrtum.create.client.flywheel.lib.transform.Affine;
-import com.zurrtum.create.catnip.data.Iterate;
+import com.simibubi.create.AllPartialModels;
+import dev.engine_room.flywheel.lib.transform.Affine;
+import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 
 import static com.railwayteam.railways.registry.CRBlockPartials.MONOBOGEY_FRAME;
 import static com.railwayteam.railways.registry.CRBlockPartials.MONOBOGEY_WHEEL;
-import static com.zurrtum.create.content.trains.entity.CarriageBogey.UPSIDE_DOWN_KEY;
+import static com.simibubi.create.content.trains.entity.CarriageBogey.UPSIDE_DOWN_KEY;
 
 public class MonoBogeyDisplay implements BogeyDisplay {
     private final Affine<?> frame;

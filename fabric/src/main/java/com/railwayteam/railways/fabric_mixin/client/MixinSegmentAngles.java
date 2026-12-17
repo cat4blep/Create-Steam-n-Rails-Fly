@@ -21,13 +21,13 @@ package com.railwayteam.railways.fabric_mixin.client;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.engine_room.flywheel.lib.transform.PoseTransformStack;
 import com.railwayteam.railways.registry.CRTrackMaterials;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.catnip.data.Iterate;
-import com.zurrtum.create.client.content.trains.track.TrackRenderer;
-import com.zurrtum.create.client.content.trains.track.TrackRenderer.SegmentAngles;
-import com.zurrtum.create.client.flywheel.lib.transform.TransformStack;
-import com.zurrtum.create.content.trains.track.BezierConnection;
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.data.Iterate;
+import com.simibubi.create.content.trains.track.TrackRenderer;
+import com.simibubi.create.content.trains.track.TrackRenderer.SegmentAngles;
+import com.simibubi.create.content.trains.track.BezierConnection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -108,7 +108,7 @@ public class MixinSegmentAngles {
             Vec3 beamAngles = TrackRenderer.getModelAngles(segment.normal, beamDiff);
 
             PoseStack poseStack = new PoseStack();
-            TransformStack.of(poseStack)
+            new PoseTransformStack(poseStack)
                 .translate(previousBeam)
                 .rotateY((float) beamAngles.y)
                 .rotateX((float) beamAngles.x)
@@ -123,7 +123,7 @@ public class MixinSegmentAngles {
                 Vec3 capAngles = TrackRenderer.getModelAngles(segment.normal, diff);
 
                 poseStack = new PoseStack();
-                TransformStack.of(poseStack)
+                new PoseTransformStack(poseStack)
                     .translate(previous)
                     .rotateY((float) capAngles.y)
                     .rotateX((float) capAngles.x)

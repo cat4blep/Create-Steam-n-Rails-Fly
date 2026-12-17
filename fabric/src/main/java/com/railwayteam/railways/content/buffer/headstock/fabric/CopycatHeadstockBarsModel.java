@@ -15,8 +15,8 @@
 
 package com.railwayteam.railways.content.buffer.headstock.fabric;
 
-import com.zurrtum.create.client.foundation.model.BakedModelHelper;
-import com.zurrtum.create.client.infrastructure.model.WrapperBlockStateModel;
+import com.simibubi.create.foundation.model.BakedModelHelper;
+import com.simibubi.create.infrastructure.model.WrapperBlockStateModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.dispatch.BlockStateModel;

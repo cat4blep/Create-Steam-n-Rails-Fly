@@ -2,10 +2,10 @@ package com.railwayteam.railways.fabric_mixin;
 
 import com.railwayteam.railways.content.buffer.headstock.CopycatHeadstockBlock;
 import com.railwayteam.railways.content.conductor.vent.VentBlock;
-import com.zurrtum.create.AllBlockEntityTypes;
-import com.zurrtum.create.content.decoration.slidingDoor.SlidingDoorBlock;
-import com.zurrtum.create.content.kinetics.flywheel.FlywheelBlock;
-import com.zurrtum.create.content.trains.track.TrackBlock;
+import com.simibubi.create.AllBlockEntityTypes;
+import com.simibubi.create.content.decoration.slidingDoor.SlidingDoorBlock;
+import com.simibubi.create.content.kinetics.flywheel.FlywheelBlock;
+import com.simibubi.create.content.trains.track.TrackBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
@@ -31,15 +31,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class MixinBlockEntityType {
     @Inject(method = "isValid", at = @At("HEAD"), cancellable = true)
     private void railways$allowAddonTracks(BlockState state, CallbackInfoReturnable<Boolean> cir) {
-        if ((Object) this == AllBlockEntityTypes.TRACK && state.getBlock() instanceof TrackBlock)
+        if ((Object) this == AllBlockEntityTypes.TRACK.get() && state.getBlock() instanceof TrackBlock)
             cir.setReturnValue(true);
-        if ((Object) this == AllBlockEntityTypes.COPYCAT && state.getBlock() instanceof CopycatHeadstockBlock)
+        if ((Object) this == AllBlockEntityTypes.COPYCAT.get() && state.getBlock() instanceof CopycatHeadstockBlock)
             cir.setReturnValue(true);
-        if ((Object) this == AllBlockEntityTypes.COPYCAT && state.getBlock() instanceof VentBlock)
+        if ((Object) this == AllBlockEntityTypes.COPYCAT.get() && state.getBlock() instanceof VentBlock)
             cir.setReturnValue(true);
-        if ((Object) this == AllBlockEntityTypes.SLIDING_DOOR && state.getBlock() instanceof SlidingDoorBlock)
+        if ((Object) this == AllBlockEntityTypes.SLIDING_DOOR.get() && state.getBlock() instanceof SlidingDoorBlock)
             cir.setReturnValue(true);
-        if ((Object) this == AllBlockEntityTypes.FLYWHEEL && state.getBlock() instanceof FlywheelBlock)
+        if ((Object) this == AllBlockEntityTypes.FLYWHEEL.get() && state.getBlock() instanceof FlywheelBlock)
             cir.setReturnValue(true);
     }
 }

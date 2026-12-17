@@ -11,8 +11,8 @@
 package com.railwayteam.railways.content.schedule.client;
 
 import com.railwayteam.railways.content.schedule.StationLoadedCondition;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.client.content.trains.schedule.IScheduleInput;
+import net.createmod.catnip.data.Pair;
+import com.simibubi.create.content.trains.schedule.IScheduleInput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 

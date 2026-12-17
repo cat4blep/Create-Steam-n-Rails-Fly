@@ -10,7 +10,7 @@
 
 package com.railwayteam.railways.content.schedule;
 
-import com.zurrtum.create.content.trains.schedule.destination.DestinationInstruction;
+import com.simibubi.create.content.trains.schedule.destination.DestinationInstruction;
 import net.minecraft.resources.Identifier;
 
 /** A destination filter that routes through a station without braking there. */

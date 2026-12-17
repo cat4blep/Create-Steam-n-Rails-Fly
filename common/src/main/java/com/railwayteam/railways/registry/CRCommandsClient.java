@@ -1,9 +1,9 @@
 package com.railwayteam.railways.registry;
 
 import com.mojang.brigadier.CommandDispatcher;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 
 public class CRCommandsClient {
-    public static void register(CommandDispatcher<SharedSuggestionProvider> dispatcher) {
+    public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher) {
     }
 }

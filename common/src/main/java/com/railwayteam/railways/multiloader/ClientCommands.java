@@ -21,23 +21,23 @@ package com.railwayteam.railways.multiloader;
 import com.mojang.brigadier.arguments.ArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.network.chat.Component;
 
 public class ClientCommands {
-	public static LiteralArgumentBuilder<SharedSuggestionProvider> literal(String name) {
+	public static LiteralArgumentBuilder<FabricClientCommandSource> literal(String name) {
 		return LiteralArgumentBuilder.literal(name);
 	}
 
-	public static <T> RequiredArgumentBuilder<SharedSuggestionProvider, T> argument(String name, ArgumentType<T> type) {
+	public static <T> RequiredArgumentBuilder<FabricClientCommandSource, T> argument(String name, ArgumentType<T> type) {
 		return RequiredArgumentBuilder.argument(name, type);
 	}
 
-	public static void sendSuccess(SharedSuggestionProvider provider, Component text) {
+	public static void sendSuccess(FabricClientCommandSource provider, Component text) {
 		com.railwayteam.railways.multiloader.fabric.ClientCommandsImpl.sendSuccess(provider, text);
 	}
 
-	public static void sendFailure(SharedSuggestionProvider provider, Component text) {
+	public static void sendFailure(FabricClientCommandSource provider, Component text) {
 		com.railwayteam.railways.multiloader.fabric.ClientCommandsImpl.sendFailure(provider, text);
 	}
 }

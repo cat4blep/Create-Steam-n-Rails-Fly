@@ -19,18 +19,17 @@
 package com.railwayteam.railways.registry;
 
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockSetType.PressurePlateSensitivity;
 
 public class CRBlockSetTypes {
-    public static final BlockSetType LOCOMETAL = register(new BlockSetType(
-        "railways:locometal",
+    public static final BlockSetType LOCOMETAL = new BlockSetType(
         true,
         true,
         false,
         PressurePlateSensitivity.EVERYTHING,
-        SoundType.METAL,
+        BlockSoundSets.METAL,
         SoundEvents.IRON_DOOR_CLOSE,
         SoundEvents.IRON_DOOR_OPEN,
         SoundEvents.IRON_TRAPDOOR_CLOSE,
@@ -39,11 +38,7 @@ public class CRBlockSetTypes {
         SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON,
         SoundEvents.STONE_BUTTON_CLICK_OFF,
         SoundEvents.STONE_BUTTON_CLICK_ON
-    ));
-
-    private static BlockSetType register(BlockSetType value) {
-        return value;
-    }
+    );
 
     public static void register() {}
 }

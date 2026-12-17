@@ -19,8 +19,8 @@
 package com.railwayteam.railways.mixin;
 
 
-import com.zurrtum.create.content.trains.entity.Carriage;
-import com.zurrtum.create.content.trains.entity.Carriage.DimensionalCarriageEntity;
+import com.simibubi.create.content.trains.entity.Carriage;
+import com.simibubi.create.content.trains.entity.Carriage.DimensionalCarriageEntity;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
@@ -36,4 +36,7 @@ public interface AccessorCarriage {
 
 	@Accessor("entities")
 	Map<ResourceKey<Level>, DimensionalCarriageEntity> railways$getEntities();
+
+	@Accessor("serialisedEntity")
+	CompoundTag railways$getSerialisedEntity();
 }

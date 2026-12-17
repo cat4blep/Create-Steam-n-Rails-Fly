@@ -24,7 +24,7 @@ import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.util.FluidUtils;
 import com.railwayteam.railways.internal.compat.create.content.processing.recipe.ProcessingRecipe;
 import com.railwayteam.railways.internal.compat.create.content.processing.recipe.ProcessingRecipeSerializer;
-import com.zurrtum.create.foundation.fluid.FluidIngredient;
+import com.simibubi.create.foundation.fluid.FluidIngredient;
 import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

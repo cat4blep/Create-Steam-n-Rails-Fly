@@ -19,29 +19,29 @@
 package com.railwayteam.railways.content.custom_tracks.monorail;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.engine_room.flywheel.lib.transform.PoseTransformStack;
 import com.railwayteam.railways.content.bogey_menu.handler.BogeyMenuHandlerServer;
 import com.railwayteam.railways.content.custom_bogeys.special.monobogey.AbstractMonoBogeyBlock;
 import com.railwayteam.railways.registry.CRBlockPartials;
 import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CRBogeyStyles;
 import com.railwayteam.railways.registry.CRShapes;
-import com.zurrtum.create.AllItems;
-import com.zurrtum.create.content.trains.bogey.AllBogeySizes;
-import com.zurrtum.create.content.trains.bogey.BogeyStyle;
-import com.zurrtum.create.content.trains.graph.TrackEdge;
-import com.zurrtum.create.content.trains.graph.TrackGraphHelper;
-import com.zurrtum.create.content.trains.graph.TrackGraphLocation;
-import com.zurrtum.create.content.trains.graph.TrackNode;
-import com.zurrtum.create.content.trains.track.TrackBlock;
-import com.zurrtum.create.content.trains.track.TrackMaterial;
-import com.zurrtum.create.content.trains.track.TrackPropagator;
-import com.zurrtum.create.content.trains.track.TrackShape;
+import com.simibubi.create.AllItems;
+import com.simibubi.create.content.trains.bogey.AllBogeySizes;
+import com.simibubi.create.content.trains.bogey.BogeyStyle;
+import com.simibubi.create.content.trains.graph.TrackEdge;
+import com.simibubi.create.content.trains.graph.TrackGraphHelper;
+import com.simibubi.create.content.trains.graph.TrackGraphLocation;
+import com.simibubi.create.content.trains.graph.TrackNode;
+import com.simibubi.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackMaterial;
+import com.simibubi.create.content.trains.track.TrackPropagator;
+import com.simibubi.create.content.trains.track.TrackShape;
 import com.railwayteam.railways.internal.compat.registrate.util.entry.BlockEntry;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
-import com.zurrtum.create.client.flywheel.lib.transform.TransformStack;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.catnip.data.Pair;
-import com.zurrtum.create.catnip.math.AngleHelper;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.data.Pair;
+import net.createmod.catnip.math.AngleHelper;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.core.BlockPos;
@@ -156,7 +156,7 @@ public class MonorailTrackBlock extends TrackBlock {
     @Environment(EnvType.CLIENT)
     public PartialModel prepareAssemblyOverlay(BlockGetter world, BlockPos pos, BlockState state, Direction direction,
                                                PoseStack ms) {
-        TransformStack.of(ms)
+        new PoseTransformStack(ms)
             .rotateCentered(AngleHelper.rad(AngleHelper.horizontalAngle(direction)), Direction.UP)
             .translateY(14/16f);
         return CRBlockPartials.MONORAIL_TRACK_ASSEMBLING_OVERLAY;
@@ -181,7 +181,7 @@ public class MonorailTrackBlock extends TrackBlock {
         if (result.consumesAction())
             return result;
 
-        if (!world.isClientSide() && heldItem.is(AllItems.BRASS_HAND)) {
+        if (!world.isClientSide() && heldItem.is(AllItems.BRASS_HAND.get())) {
             TrackPropagator.onRailAdded(world, pos, state);
             return InteractionResult.SUCCESS;
         }

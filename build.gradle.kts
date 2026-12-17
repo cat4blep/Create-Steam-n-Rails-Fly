@@ -5,7 +5,7 @@ import java.util.zip.ZipFile
 import org.gradle.api.tasks.bundling.Jar
 
 plugins {
-    id("net.fabricmc.fabric-loom") version "1.19.4"
+    id("net.fabricmc.fabric-loom") version "1.19.7"
     `maven-publish`
 }
 
@@ -24,8 +24,8 @@ repositories {
     maven("https://jitpack.io/") {
         content { includeGroupByRegex("com\\.github.*") }
     }
-    maven("https://api.modrinth.com/maven") {
-        content { includeGroup("maven.modrinth") }
+    maven("https://www.cursemaven.com") {
+        content { includeGroup("curse.maven") }
     }
 }
 
@@ -62,8 +62,7 @@ sourceSets {
             "com/railwayteam/railways/content/conductor/ConductorSecondaryHeadLayer.java",
             "com/railwayteam/railways/content/bogey_menu/components/**",
             "com/railwayteam/railways/registry/advancement/**",
-            // Keep the production Shadow Realm command while the unrelated dev/admin command
-            // suite is still being ported to 26.2.
+            // Exclude legacy dev and admin commands that have not been ported.
             "com/railwayteam/railways/registry/commands/ClearCapCacheCommand.java",
             "com/railwayteam/railways/registry/commands/ClearCasingCacheCommand.java",
             "com/railwayteam/railways/registry/commands/ConductorDemoCommand.java",
@@ -103,7 +102,7 @@ dependencies {
     minecraft("com.mojang:minecraft:${property("minecraft_version")}")
     implementation("net.fabricmc:fabric-loader:${property("fabric_loader_version")}")
     implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
-    implementation("maven.modrinth:create-fly:${property("create_fabric_version")}")
+    implementation("curse.maven:create-beta-1868540:${property("create_beta_file_id")}")
 
     compileOnly("com.google.code.findbugs:jsr305:3.0.2")
     compileOnly("de.maxhenkel.voicechat:voicechat-api:${property("voicechat_api_version")}")
@@ -125,7 +124,7 @@ val generatedConnectedTextureResources = layout.buildDirectory.dir("generated/co
 
 // Data-pack format 48+ uses singular registry/resource directories. Keep the
 // checked-in legacy generated data unchanged and normalize it only in the
-// processed resource output consumed by Minecraft 26.2.
+// processed resource output consumed by Minecraft 26.4.
 val legacyDatapackPathRewrites = linkedMapOf(
     Regex("^(data/[^/]+)/advancements/") to "${'$'}1/advancement/",
     Regex("^(data/[^/]+)/functions/") to "${'$'}1/function/",
@@ -154,7 +153,7 @@ fun normalizeDatapackPath(path: String): String =
         normalized.replace(legacy, current)
     }
 
-// Create Fly 26.2 loads dynamic-registry entries below the registry key's
+// Create Beta loads dynamic-registry entries below the registry key's
 // path directly. Railway's generated paint projectile still carries the old
 // extra registry-namespace segment (`create/`) in front of that path.
 val legacyPaintProjectileRegistryPath = Regex("^data/([^/]+)/create/potato_projectile/(.+)$")
@@ -240,9 +239,9 @@ fun decodePaintColorSequence(encoded: String, colors: List<String>): List<List<S
     }
 }
 
-// Create Fly 26.2 stitches every connected-texture variant as an individual
+// Create Beta stitches every connected-texture variant as an individual
 // sprite. Railway's source art deliberately stays in the legacy spritesheet
-// format; split the sheets into the indices requested by the 26.2 CT types.
+// format; split the sheets into the indices requested by the CT types.
 val generateConnectedTextureSprites = tasks.register("generateConnectedTextureSprites") {
     val connectedTextureSheets = connectedTextureResourceRoots.map { root ->
         fileTree(root) { include("**/*_connected.png") }
@@ -346,7 +345,7 @@ val generateConnectedTextureSprites = tasks.register("generateConnectedTextureSp
                 }
         }
 
-        logger.lifecycle("Generated $spriteCount Create Fly 26.2 CT sprites from $sheetCount Railway sheets")
+        logger.lifecycle("Generated $spriteCount Create Beta CT sprites from $sheetCount Railway sheets")
     }
 }
 
@@ -356,12 +355,11 @@ tasks.processResources {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 
     val properties = mapOf(
-        "version" to project.version,
+        "version" to project.version.toString().removePrefix("SNR.FLY-STABLE-"),
         "minecraft_version" to project.property("minecraft_version"),
         "minecraft_dependency_version" to project.property("minecraft_dependency_version"),
         "fabric_api_version" to project.property("fabric_api_version"),
         "fabric_loader_version" to project.property("fabric_loader_version"),
-        "create_fabric_version" to project.property("create_fabric_version"),
         "create_fabric_version_range" to project.property("create_fabric_version_range"),
     )
     inputs.properties(properties)
@@ -458,7 +456,7 @@ tasks.processResources {
         val paintProjectileType = outputRoot.resolve("data/railways/potato_projectile/type/paint_pitcher.json")
         if (!paintProjectileType.isFile) {
             throw GradleException(
-                "Processed Railway paint projectile type is missing from the Create Fly 26.2 registry path: " +
+                "Processed Railway paint projectile type is missing from the Create Beta registry path: " +
                     paintProjectileType,
             )
         }
@@ -805,7 +803,7 @@ tasks.processResources {
         }
 
         logger.lifecycle(
-            "Normalized ${railwayAdvancementFiles.size} Railway advancements for Minecraft 26.3: " +
+            "Normalized ${railwayAdvancementFiles.size} Railway advancements for Minecraft 26.4: " +
                 "$rewrittenAdvancementIcons icons, $rewrittenAdvancementBackgrounds backgrounds, " +
                 "$rewrittenAdvancementTriggers triggers, $rewrittenItemIdPredicates item IDs, " +
                 "$rewrittenItemTagPredicates item tags",

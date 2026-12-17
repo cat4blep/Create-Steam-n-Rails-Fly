@@ -16,15 +16,15 @@ import com.railwayteam.railways.mixin_interfaces.IHasTrackCasing;
 import com.railwayteam.railways.registry.CRBlocks;
 import com.railwayteam.railways.registry.CRTrackMaterials;
 import com.railwayteam.railways.util.Utils;
-import com.zurrtum.create.AllBlocks;
-import com.zurrtum.create.AllTrackMaterials;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.content.logistics.filter.FilterItemStack;
-import com.zurrtum.create.content.trains.track.BezierConnection;
-import com.zurrtum.create.content.trains.track.TrackBlock;
-import com.zurrtum.create.content.trains.track.TrackBlockEntity;
-import com.zurrtum.create.content.trains.track.TrackShape;
-import com.zurrtum.create.infrastructure.items.CombinedInvWrapper;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.AllTrackMaterials;
+import net.createmod.catnip.data.Couple;
+import com.simibubi.create.content.logistics.filter.FilterItemStack;
+import com.simibubi.create.content.trains.track.BezierConnection;
+import com.simibubi.create.content.trains.track.TrackBlock;
+import com.simibubi.create.content.trains.track.TrackBlockEntity;
+import com.simibubi.create.content.trains.track.TrackShape;
+import com.simibubi.create.infrastructure.items.CombinedInvWrapper;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -70,7 +70,7 @@ public final class TrackReplacePaverRuntimeChecks {
     }
 
     private static void checkStraightStateAndCasing() {
-        BlockState source = AllBlocks.TRACK.defaultBlockState()
+        BlockState source = AllBlocks.TRACK.get().defaultBlockState()
             .setValue(TrackBlock.SHAPE, TrackShape.XO)
             .setValue(TrackBlock.HAS_BE, true)
             .setValue(BlockStateProperties.WATERLOGGED, true);

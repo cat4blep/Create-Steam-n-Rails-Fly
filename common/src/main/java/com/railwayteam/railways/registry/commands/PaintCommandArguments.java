@@ -18,7 +18,6 @@
 
 package com.railwayteam.railways.registry.commands;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -26,7 +25,8 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.network.chat.Component;
 
 import java.util.Arrays;
@@ -42,12 +42,12 @@ final class PaintCommandArguments {
     }
 
     static RequiredArgumentBuilder<CommandSourceStack, String> colorArgument(String name) {
-        return Commands.argument(name, StringArgumentType.word())
-            .suggests((context, builder) -> SharedSuggestionProvider.suggest(COLORS, builder));
+        return Commands.argument(name, StringArgument.word())
+            .suggests(new SuggestLiteralString(COLORS).toBrigadier());
     }
 
     static PalettesColor getColor(CommandContext<CommandSourceStack> context, String name) throws CommandSyntaxException {
-        String value = StringArgumentType.getString(context, name);
+        String value = StringArgument.getString(context, name);
         PalettesColor color = PalettesColor.byName(value, null);
         if (color == null) {
             throw INVALID_COLOR.create(value);

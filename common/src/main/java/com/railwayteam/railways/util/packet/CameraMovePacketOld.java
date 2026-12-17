@@ -22,7 +22,6 @@ import com.railwayteam.railways.content.conductor.ConductorEntity;
 import com.railwayteam.railways.multiloader.C2SPacket;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
 
 public class CameraMovePacketOld implements C2SPacket {
     final int id;
@@ -48,7 +47,7 @@ public class CameraMovePacketOld implements C2SPacket {
     public void handle(ServerPlayer sender) {
         if (sender.level.getEntity(id) instanceof ConductorEntity conductor && sender.getCamera() == conductor) {
             conductor.setYRot(yRot % 360.0f);
-            conductor.setXRot(Mth.clamp(xRot, -90.0f, 90.0f) % 360.0f);
+            conductor.setXRot(Math.clamp(xRot, -90.0f, 90.0f) % 360.0f);
         }
     }
 }

@@ -21,10 +21,10 @@ package com.railwayteam.railways.fabric_mixin.client;
 import com.railwayteam.railways.mixin_interfaces.ILimited;
 import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.packet.StationLimitPacket;
-import com.zurrtum.create.client.content.trains.station.AbstractStationScreen;
-import com.zurrtum.create.client.content.trains.station.StationScreen;
-import com.zurrtum.create.content.trains.station.GlobalStation;
-import com.zurrtum.create.content.trains.station.StationBlockEntity;
+import com.simibubi.create.content.trains.station.AbstractStationScreen;
+import com.simibubi.create.content.trains.station.StationScreen;
+import com.simibubi.create.content.trains.station.GlobalStation;
+import com.simibubi.create.content.trains.station.StationBlockEntity;
 import net.minecraft.client.gui.components.Checkbox;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
@@ -41,7 +41,7 @@ public abstract class MixinStationScreenLimit extends AbstractStationScreen {
 
     @Inject(
         method = "init",
-        at = @At(value = "INVOKE", target = "Lcom/zurrtum/create/client/content/trains/station/StationScreen;tickTrainDisplay()V")
+        at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/trains/station/StationScreen;tickTrainDisplay()V")
     )
     private void railways$addLimitCheckbox(CallbackInfo ci) {
         Checkbox limitCheckbox = Checkbox.builder(Component.translatable("railways.station.train_limit"), font)

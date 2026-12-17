@@ -19,9 +19,9 @@
 package com.railwayteam.railways.fabric_mixin.client;
 
 import com.railwayteam.railways.content.extended_sliding_doors.SlidingDoorModeScrollOptionBehaviour;
-import com.zurrtum.create.AllBlockEntityTypes;
-import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
-import com.zurrtum.create.client.AllBlockEntityBehaviours;
+import com.simibubi.create.AllBlockEntityTypes;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+import com.simibubi.create.AllBlockEntityBehaviours;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -32,7 +32,7 @@ public abstract class MixinAllBlockEntityBehaviours {
     @Inject(method = "register()V", at = @At("TAIL"))
     private static void railways$registerSlidingDoorMode(CallbackInfo ci) {
         BlockEntityBehaviour.CLIENT_REGISTRY.add(
-            AllBlockEntityTypes.SLIDING_DOOR,
+            AllBlockEntityTypes.SLIDING_DOOR.get(),
             SlidingDoorModeScrollOptionBehaviour::create
         );
     }

@@ -2,7 +2,7 @@ package com.railwayteam.railways.fabric_mixin;
 
 import com.railwayteam.railways.mixin_interfaces.ISwitchDisabledEdge;
 import com.railwayteam.railways.util.MixinVariables;
-import com.zurrtum.create.content.trains.graph.TrackEdge;
+import com.simibubi.create.content.trains.graph.TrackEdge;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;

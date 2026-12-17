@@ -22,7 +22,7 @@ import com.google.gson.JsonObject;
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.config.CRConfigs;
 import com.railwayteam.railways.multiloader.S2CPacket;
-import com.zurrtum.create.catnip.config.Builder;
+import net.createmod.catnip.config.Builder;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;

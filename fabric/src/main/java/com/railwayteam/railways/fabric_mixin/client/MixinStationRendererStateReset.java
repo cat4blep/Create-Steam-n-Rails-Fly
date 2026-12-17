@@ -10,8 +10,8 @@
 
 package com.railwayteam.railways.fabric_mixin.client;
 
-import com.zurrtum.create.client.content.trains.station.StationRenderer;
-import com.zurrtum.create.content.trains.station.StationBlockEntity;
+import com.simibubi.create.content.trains.station.StationRenderer;
+import com.simibubi.create.content.trains.station.StationBlockEntity;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,7 +22,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value = StationRenderer.class, remap = false)
 public class MixinStationRendererStateReset {
     @Inject(
-        method = "extractRenderState(Lcom/zurrtum/create/content/trains/station/StationBlockEntity;Lcom/zurrtum/create/client/content/trains/station/StationRenderer$StationRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
+        method = "extractRenderState(Lcom/simibubi/create/content/trains/station/StationBlockEntity;Lcom/simibubi/create/content/trains/station/StationRenderer$StationRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
         at = @At("HEAD")
     )
     private void railways$resetRenderState(StationBlockEntity blockEntity,

@@ -20,10 +20,10 @@ package com.railwayteam.railways.registry;
 
 import com.railwayteam.railways.Railways;
 import com.railwayteam.railways.registry.CRPalettes.PalettesColorList;
-import com.zurrtum.create.content.trains.track.TrackShape;
-import com.zurrtum.create.client.flywheel.lib.model.baked.PartialModel;
-import com.zurrtum.create.catnip.data.Couple;
-import com.zurrtum.create.client.catnip.lang.Lang;
+import com.simibubi.create.content.trains.track.TrackShape;
+import dev.engine_room.flywheel.lib.model.baked.PartialModel;
+import net.createmod.catnip.data.Couple;
+import net.createmod.catnip.lang.Lang;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.DyeColor;
 import org.jetbrains.annotations.NotNull;

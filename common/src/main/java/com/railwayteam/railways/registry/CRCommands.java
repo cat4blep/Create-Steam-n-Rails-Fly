@@ -18,8 +18,8 @@ public class CRCommands {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, boolean dedicated, CommandBuildContext context) {
         LiteralCommandNode<CommandSourceStack> railwaysRoot = dispatcher.register(literal(Railways.MOD_ID)
             .then(ShadowRealmCommand.register())
-            .then(FillPaintCommand.register(context))
-            .then(CountPaintCommand.register(context)));
+            .then(FillPaintCommand.register())
+            .then(CountPaintCommand.register()));
 
         CommandNode<CommandSourceStack> existingShortcut = dispatcher.findNode(List.of("snr"));
         if (existingShortcut == null) {

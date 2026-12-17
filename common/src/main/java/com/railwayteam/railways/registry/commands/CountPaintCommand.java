@@ -23,14 +23,13 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.Dynamic2CommandExceptionType;
 import com.railwayteam.railways.content.palettes.PalettesColor;
 import com.railwayteam.railways.content.palettes.painting.RepaintingTarget;
-import net.minecraft.commands.CommandBuildContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.blocks.BlockPredicateArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.level.gamerules.GameRules;
 import net.minecraft.world.level.block.state.pattern.BlockInWorld;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
@@ -41,6 +40,7 @@ import java.util.function.Predicate;
 import static com.railwayteam.railways.registry.commands.PaintCommandArguments.colorArgument;
 import static com.railwayteam.railways.registry.commands.PaintCommandArguments.getColor;
 import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.hasPermission;
 import static net.minecraft.commands.Commands.literal;
 
 public class CountPaintCommand {
@@ -48,9 +48,9 @@ public class CountPaintCommand {
         (max, specified) -> Component.translatable("commands.fill.toobig", max, specified)
     );
 
-    public static ArgumentBuilder<CommandSourceStack, ?> register(CommandBuildContext context) {
+    public static ArgumentBuilder<CommandSourceStack, ?> register() {
         return literal("count_paint")
-            .requires(cs -> cs.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+            .requires(hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(argument("from", BlockPosArgument.blockPos())
                 .then(argument("to", BlockPosArgument.blockPos())
                     .then(colorArgument("color")
@@ -64,7 +64,7 @@ public class CountPaintCommand {
                             null
                         ))
                         .then(literal("where")
-                            .then(argument("block_filter", BlockPredicateArgument.blockPredicate(context))
+                            .then(argument("block_filter", BlockPredicateArgument.blockPredicate())
                                 .executes(ctx -> countColor(
                                     ctx.getSource(),
                                     BoundingBox.fromCorners(

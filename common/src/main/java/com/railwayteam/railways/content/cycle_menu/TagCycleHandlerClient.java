@@ -8,7 +8,7 @@ import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.registry.CRPalettes;
 import com.railwayteam.railways.util.EntityUtils;
 import com.railwayteam.railways.util.packet.TagCycleSelectionPacket;
-import com.zurrtum.create.client.catnip.gui.ScreenOpener;
+import net.createmod.catnip.gui.ScreenOpener;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -61,7 +61,7 @@ public class TagCycleHandlerClient {
 
     @MultiLoaderEvent
     public static void onKeyInput(int key, boolean pressed) {
-        if (key != CRKeys.CYCLE_MENU.getBoundCode() || !pressed || COOLDOWN > 0)
+        if (!pressed || COOLDOWN > 0 || !CRKeys.CYCLE_MENU.matchesKey(key))
             return;
         openCycleMenu();
     }

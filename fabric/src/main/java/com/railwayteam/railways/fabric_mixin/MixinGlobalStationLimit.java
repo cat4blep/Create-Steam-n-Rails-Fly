@@ -24,9 +24,9 @@ import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapLike;
 import com.mojang.serialization.RecordBuilder;
 import com.railwayteam.railways.mixin_interfaces.ILimitedGlobalStation;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.content.trains.graph.DimensionPalette;
-import com.zurrtum.create.content.trains.station.GlobalStation;
+import com.simibubi.create.content.trains.entity.Train;
+import com.simibubi.create.content.trains.graph.DimensionPalette;
+import com.simibubi.create.content.trains.station.GlobalStation;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
@@ -77,12 +77,12 @@ public abstract class MixinGlobalStationLimit implements ILimitedGlobalStation {
         return railways$limitEnabled;
     }
 
-    @Inject(method = "read(Lnet/minecraft/world/level/storage/ValueInput;ZLcom/zurrtum/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
+    @Inject(method = "read(Lnet/minecraft/world/level/storage/ValueInput;ZLcom/simibubi/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
     private void railways$readLimit(ValueInput input, boolean migration, DimensionPalette dimensions, CallbackInfo ci) {
         railways$limitEnabled = input.getBooleanOr(RAILWAYS$LIMIT_KEY, false);
     }
 
-    @Inject(method = "write(Lnet/minecraft/world/level/storage/ValueOutput;Lcom/zurrtum/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
+    @Inject(method = "write(Lnet/minecraft/world/level/storage/ValueOutput;Lcom/simibubi/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
     private void railways$writeLimit(ValueOutput output, DimensionPalette dimensions, CallbackInfo ci) {
         output.putBoolean(RAILWAYS$LIMIT_KEY, railways$limitEnabled);
     }
@@ -110,12 +110,12 @@ public abstract class MixinGlobalStationLimit implements ILimitedGlobalStation {
         return original.call(ops).add(RAILWAYS$LIMIT_KEY, ops.createBoolean(railways$limitEnabled));
     }
 
-    @Inject(method = "read(Lnet/minecraft/network/FriendlyByteBuf;Lcom/zurrtum/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
+    @Inject(method = "read(Lnet/minecraft/network/FriendlyByteBuf;Lcom/simibubi/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
     private void railways$readNetLimit(FriendlyByteBuf buffer, DimensionPalette dimensions, CallbackInfo ci) {
         railways$limitEnabled = buffer.readBoolean();
     }
 
-    @Inject(method = "write(Lnet/minecraft/network/FriendlyByteBuf;Lcom/zurrtum/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
+    @Inject(method = "write(Lnet/minecraft/network/FriendlyByteBuf;Lcom/simibubi/create/content/trains/graph/DimensionPalette;)V", at = @At("TAIL"))
     private void railways$writeNetLimit(FriendlyByteBuf buffer, DimensionPalette dimensions, CallbackInfo ci) {
         buffer.writeBoolean(railways$limitEnabled);
     }

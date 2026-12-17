@@ -19,38 +19,38 @@
 package com.railwayteam.railways.registry.commands;
 
 import com.mojang.brigadier.builder.ArgumentBuilder;
-import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestions;
-import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import com.railwayteam.railways.content.shadow_realm.ShadowRealm;
 import com.railwayteam.railways.mixin.AccessorGlobalRailwayManager;
 import com.railwayteam.railways.mixin_interfaces.IShadowTrain;
 import com.railwayteam.railways.mixin_interfaces.RailwaySavedDataDuck;
 import com.railwayteam.railways.registry.CRPackets;
 import com.railwayteam.railways.util.packet.ShadowTrainRestorePacket;
-import com.zurrtum.create.Create;
-import com.zurrtum.create.content.trains.entity.Train;
-import com.zurrtum.create.infrastructure.packet.s2c.AddTrainPacket;
+import com.simibubi.create.Create;
+import com.simibubi.create.content.trains.entity.AddTrainPacket;
+import com.simibubi.create.content.trains.entity.Train;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.IdentifierArgument;
 import net.minecraft.commands.arguments.UuidArgument;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 
 import java.util.UUID;
-import java.util.concurrent.CompletableFuture;
 
 import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.hasPermission;
 import static net.minecraft.commands.Commands.literal;
 
 public class ShadowRealmCommand {
     public static ArgumentBuilder<CommandSourceStack, ?> register() {
         return literal("shadow_realm")
-            .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+            .requires(hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(banish())
             .then(restore())
             .then(kill());
@@ -82,6 +82,12 @@ public class ShadowRealmCommand {
             return 0;
         }
 
+        if (!ShadowRealm.hasRestorableSnapshot(train)) {
+            source.sendFailure(Component.literal("Cannot banish '").append(train.name)
+                .append("'. Carriage data is incomplete."));
+            return 0;
+        }
+
         ShadowRealm.banishTrain(train, shadowKey);
 
         source.sendSuccess(() -> Component.literal("Train '").append(train.name)
@@ -91,8 +97,7 @@ public class ShadowRealmCommand {
 
     private static ArgumentBuilder<CommandSourceStack, ?> restore() {
         return literal("restore")
-            .then(argument("key", IdentifierArgument.id())
-                .suggests(ShadowRealmCommand::suggestKeys)
+            .then(storedKeyArgument()
                 .executes(ctx -> $restore(
                     ctx.getSource(),
                     IdentifierArgument.getId(ctx, "key")
@@ -115,8 +120,13 @@ public class ShadowRealmCommand {
             return 0;
         }
 
+        if (!ShadowRealm.hasRestorableSnapshot(train)) {
+            source.sendFailure(ShadowRealm.incompleteSnapshotMessage(train));
+            return 0;
+        }
+
         // The marker is deliberately sent first. AddTrainPacket then supplies the train through
-        // Create Fly's registry-aware Train.STREAM_CODEC without duplicating its wire format.
+        // Create Beta's registry-aware Train.STREAM_CODEC without duplicating its wire format.
         CRPackets.PACKETS.sendTo(player, new ShadowTrainRestorePacket(train.id));
         CRPackets.PACKETS.sendTo(player, new AddTrainPacket(train));
 
@@ -126,8 +136,7 @@ public class ShadowRealmCommand {
     
     private static ArgumentBuilder<CommandSourceStack, ?> kill() {
         return literal("kill")
-            .then(argument("key", IdentifierArgument.id())
-                .suggests(ShadowRealmCommand::suggestKeys)
+            .then(storedKeyArgument()
                 .executes(ctx -> $kill(
                     ctx.getSource(),
                     IdentifierArgument.getId(ctx, "key")
@@ -156,10 +165,13 @@ public class ShadowRealmCommand {
         return 1;
     }
 
-    private static CompletableFuture<Suggestions> suggestKeys(CommandContext<CommandSourceStack> ctx, SuggestionsBuilder suggestionsBuilder) {
-        var savedData = ((AccessorGlobalRailwayManager) Create.RAILWAYS).railways$getSavedData();
-        if (savedData == null) return Suggestions.empty();
-        var shadowKeys = ((RailwaySavedDataDuck) savedData).railways$getShadowKeys();
-        return SharedSuggestionProvider.suggestResource(shadowKeys.keySet(), suggestionsBuilder);
+    private static RequiredArgumentBuilder<CommandSourceStack, Identifier> storedKeyArgument() {
+        return argument("key", IdentifierArgument.id())
+            .suggests(SuggestionProviders.serverOnly((server, context, builder) -> {
+                var savedData = ((AccessorGlobalRailwayManager) Create.RAILWAYS).railways$getSavedData();
+                if (savedData == null) return Suggestions.empty();
+                var shadowKeys = ((RailwaySavedDataDuck) savedData).railways$getShadowKeys();
+                return SuggestionContext.suggestResource(shadowKeys.keySet(), builder);
+            }));
     }
 }

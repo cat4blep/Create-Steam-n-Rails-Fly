@@ -12,7 +12,7 @@ package com.railwayteam.railways.config;
 
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
-import com.zurrtum.create.catnip.config.Builder;
+import net.createmod.catnip.config.Builder;
 import net.fabricmc.loader.api.FabricLoader;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;

@@ -19,8 +19,8 @@
 package com.railwayteam.railways.fabric_mixin.client;
 
 import com.railwayteam.railways.content.switches.TrainHUDSwitchExtension;
-import com.zurrtum.create.client.content.trains.TrainHUD;
-import com.zurrtum.create.content.trains.entity.CarriageContraptionEntity;
+import com.simibubi.create.content.trains.TrainHUD;
+import com.simibubi.create.content.trains.entity.CarriageContraptionEntity;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;

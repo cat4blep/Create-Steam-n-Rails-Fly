@@ -11,7 +11,7 @@
 package com.railwayteam.railways.config;
 
 import com.google.gson.JsonParser;
-import com.zurrtum.create.catnip.config.Builder;
+import net.createmod.catnip.config.Builder;
 import net.fabricmc.loader.api.FabricLoader;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;

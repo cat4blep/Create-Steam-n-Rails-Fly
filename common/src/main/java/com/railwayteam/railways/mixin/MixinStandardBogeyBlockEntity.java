@@ -19,7 +19,7 @@
 package com.railwayteam.railways.mixin;
 
 import com.railwayteam.railways.mixin_interfaces.IStandardBogeyTEVirtualCoupling;
-import com.zurrtum.create.content.trains.bogey.StandardBogeyBlockEntity;
+import com.simibubi.create.content.trains.bogey.StandardBogeyBlockEntity;
 import net.minecraft.core.Direction;
 import org.spongepowered.asm.mixin.Mixin;
 

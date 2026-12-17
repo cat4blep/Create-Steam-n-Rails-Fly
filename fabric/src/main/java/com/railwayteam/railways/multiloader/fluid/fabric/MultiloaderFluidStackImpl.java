@@ -13,8 +13,8 @@ package com.railwayteam.railways.multiloader.fluid.fabric;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import com.railwayteam.railways.multiloader.fluid.MultiloaderFluidStack;
-import com.zurrtum.create.foundation.fluid.FluidIngredient;
-import com.zurrtum.create.foundation.fluid.FluidStackIngredient;
+import com.simibubi.create.foundation.fluid.FluidIngredient;
+import com.simibubi.create.foundation.fluid.FluidStackIngredient;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -133,7 +133,7 @@ public final class MultiloaderFluidStackImpl extends MultiloaderFluidStack {
         if (isEmpty()) {
             return Component.empty();
         }
-        return new com.zurrtum.create.infrastructure.fluids.FluidStack(fluid, clampAmount(amount)).getName();
+        return new com.simibubi.create.infrastructure.fluids.FluidStack(fluid, clampAmount(amount)).getName();
     }
 
     @Override

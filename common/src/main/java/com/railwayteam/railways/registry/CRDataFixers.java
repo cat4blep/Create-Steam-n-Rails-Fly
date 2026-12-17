@@ -31,6 +31,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.util.datafix.fixes.AddNewChoices;
+import net.minecraft.util.datafix.fixes.BlockStateFieldNamesFix;
 import net.minecraft.util.datafix.fixes.References;
 import net.minecraft.util.datafix.schemas.NamespacedSchema;
 
@@ -75,7 +76,7 @@ public final class CRDataFixers {
                 throw new IllegalStateException("Railways DFU bridge rejected the verified fixer");
 
             Railways.LOGGER.info(
-                "[Railways DFU] Schemas V0/V1/V2/V10/V11 and legacy migration probes verified"
+                "[Railways DFU] Schemas V0/V1/V2/V10/V11/V12 and legacy migration probes verified"
             );
         } catch (Throwable throwable) {
             if (throwable instanceof VirtualMachineError error)
@@ -133,6 +134,11 @@ public final class CRDataFixers {
                 stack.getSecond()
             ));
         }
+
+        // Create's tracks.dat skips vanilla DFU. Upgrade only typed block states,
+        // including palettes that already carry Railways data version 11.
+        Schema schemaV12 = builder.addSchema(12, SAME_NAMESPACED);
+        builder.addFixer(new BlockStateFieldNamesFix(schemaV12));
     }
 
     private static void verifyFixer(DataFixer fixer) {
@@ -192,17 +198,19 @@ public final class CRDataFixers {
 
     private static CompoundTag blockState(String name, String property, String value) {
         CompoundTag state = new CompoundTag();
-        state.putString("Name", name);
+        state.putString("id", name);
         CompoundTag properties = new CompoundTag();
         if (property != null && value != null)
             properties.putString(property, value);
-        state.put("Properties", properties);
+        state.put("properties", properties);
         return state;
     }
 
     private static CompoundTag carriageContraptionEntity() {
         ListTag palette = new ListTag();
-        palette.add(blockState("railways:mono_bogey_upside_down", null, null));
+        CompoundTag legacyBogey = new CompoundTag();
+        legacyBogey.putString("Name", "railways:mono_bogey_upside_down");
+        palette.add(legacyBogey);
 
         CompoundTag blocks = new CompoundTag();
         blocks.put("Palette", palette);
@@ -273,13 +281,13 @@ public final class CRDataFixers {
     }
 
     private static void requireName(CompoundTag state, String expected) {
-        String actual = state.getStringOr("Name", "");
+        String actual = state.getStringOr("id", "");
         if (!expected.equals(actual))
             throw new IllegalStateException("DFU probe expected block " + expected + " but got " + actual);
     }
 
     private static void requireProperty(CompoundTag state, String key, String expected) {
-        String actual = state.getCompoundOrEmpty("Properties").getStringOr(key, "");
+        String actual = state.getCompoundOrEmpty("properties").getStringOr(key, "");
         if (!expected.equals(actual))
             throw new IllegalStateException(
                 "DFU probe expected property " + key + "=" + expected + " but got " + actual

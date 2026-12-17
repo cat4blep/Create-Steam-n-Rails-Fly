@@ -19,9 +19,9 @@
 package com.railwayteam.railways.config;
 
 import com.google.gson.JsonObject;
-import com.zurrtum.create.catnip.config.Builder;
-import com.zurrtum.create.catnip.config.ConfigBase;
-import com.zurrtum.create.catnip.config.ui.ConfigAnnotations;
+import net.createmod.catnip.config.Builder;
+import net.createmod.catnip.config.ConfigBase;
+import net.createmod.catnip.config.ui.ConfigAnnotations;
 import org.jetbrains.annotations.Nullable;
 
 @SuppressWarnings("unused")
