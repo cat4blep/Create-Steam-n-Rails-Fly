@@ -3,7 +3,7 @@
   "id": "railways",
   "version": "${version}",
   "name": "Create: Steam 'n' Rails",
-  "description": "Create: Steam 'n' Rails port for Create Beta on Minecraft 26.4",
+  "description": "Create: Steam 'n' Rails port for Create Beta on Minecraft ${minecraft_version}",
   "authors": [
     "R2bEEaton"
   ],

@@ -124,7 +124,7 @@ val generatedConnectedTextureResources = layout.buildDirectory.dir("generated/co
 
 // Data-pack format 48+ uses singular registry/resource directories. Keep the
 // checked-in legacy generated data unchanged and normalize it only in the
-// processed resource output consumed by Minecraft 26.4.
+// processed resource output consumed by Minecraft.
 val legacyDatapackPathRewrites = linkedMapOf(
     Regex("^(data/[^/]+)/advancements/") to "${'$'}1/advancement/",
     Regex("^(data/[^/]+)/functions/") to "${'$'}1/function/",
@@ -803,7 +803,7 @@ tasks.processResources {
         }
 
         logger.lifecycle(
-            "Normalized ${railwayAdvancementFiles.size} Railway advancements for Minecraft 26.4: " +
+            "Normalized ${railwayAdvancementFiles.size} Railway advancements for Minecraft ${properties["minecraft_version"]}: " +
                 "$rewrittenAdvancementIcons icons, $rewrittenAdvancementBackgrounds backgrounds, " +
                 "$rewrittenAdvancementTriggers triggers, $rewrittenItemIdPredicates item IDs, " +
                 "$rewrittenItemTagPredicates item tags",

@@ -10,6 +10,7 @@
 
 package com.railwayteam.railways.internal.compat;
 
+import com.railwayteam.railways.internal.compat.create.CreateBuildInfo;
 import com.railwayteam.railways.internal.compat.create.client.CreateClient;
 import com.simibubi.create.AllClientHandle;
 import com.simibubi.create.Create;
@@ -46,7 +47,7 @@ class CreateClientRailwaysTest {
         var field = FabricLoaderImpl.class.getDeclaredField("modMap");
         field.setAccessible(true);
         var mods = (Map<String, ModContainer>) field.get(FabricLoaderImpl.INSTANCE);
-        var metadata = new BuiltinModMetadata.Builder("create", "6.0.10-2").build();
+        var metadata = new BuiltinModMetadata.Builder("create", CreateBuildInfo.VERSION).build();
         var container = (ModContainer) Proxy.newProxyInstance(ModContainer.class.getClassLoader(),
             new Class<?>[] {ModContainer.class}, (proxy, method, args) -> {
                 if (method.getName().equals("getMetadata")) return metadata;

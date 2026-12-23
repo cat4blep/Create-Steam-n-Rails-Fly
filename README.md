@@ -1,15 +1,17 @@
 <div align="center">
   <h1>Create: Steam 'n' Rails — Create Beta port</h1>
-  <p>Steam 'n' Rails for Fabric, Minecraft 26.4, and Create Beta.</p>
+  <p>Steam 'n' Rails for Fabric, Minecraft 26.4.1, and Create Beta.</p>
 
 [![discord-plural](https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/social/discord-plural_vector.svg)](https://discord.gg/r75NPJWD68) 
 </div>
 
-This repository ports [Create: Steam 'n' Rails](https://github.com/Layers-of-Railways/Railway) to [Create Beta](https://github.com/BlackBoxCreations/CreateBeta) for Minecraft 26.4. Steam 'n' Rails expands Create's train and steam systems with custom tracks, semaphores, conductors, bogeys, palettes, and other railway content.
+This repository ports [Create: Steam 'n' Rails](https://github.com/Layers-of-Railways/Railway) to [Create Beta](https://github.com/BlackBoxCreations/CreateBeta) for Minecraft 26.4.1. Steam 'n' Rails expands Create's train and steam systems with custom tracks, semaphores, conductors, bogeys, palettes, and other railway content.
 
 ## Installation
 
-Use Java 25 with Minecraft 26.4, Fabric Loader 0.20.1 or later and Fabric API 0.169.3+26.4 or later for this Minecraft version. Install [Create Beta 6.0.10-2 for Fabric](https://www.curseforge.com/minecraft/mc-mods/create-beta/files/10281472) and the Railways JAR on both client and server. Remove older copies of Create Fly and Steam 'n' Rails before starting the game.
+Use Java 25 with Minecraft 26.4.1, Fabric Loader 0.20.1 or later and [Fabric API 0.170.1+26.4.1](https://modrinth.com/mod/fabric-api/version/PBs6hru1) or later for this Minecraft version.
+
+Remove older copies of Create Fly, Create Beta and Steam 'n' Rails. Install [Create Beta 6.0.10-3 for Fabric](https://www.curseforge.com/minecraft/mc-mods/create-beta/files/10472462) and the Railways JAR on both client and server. On first launch, Create Beta downloads Create's assets and caches them locally.
 
 ## Building
 
@@ -36,7 +38,7 @@ Certain sections of the code are derived from projects with compatible licenses,
 ## Credits
 
 - [Layers of Railways](https://github.com/Layers-of-Railways/Railway) and its contributors for Create: Steam 'n' Rails.
-- [BlackBoxCreations/CreateBeta](https://github.com/BlackBoxCreations/CreateBeta) for the Minecraft 26.4 port of Create.
+- [BlackBoxCreations/CreateBeta](https://github.com/BlackBoxCreations/CreateBeta) for the Minecraft 26.4.1 port of Create.
 - [ZurrTum/Create-Fly](https://github.com/ZurrTum/Create-Fly) and its contributors for the Create Fly port used by Minecraft 26.3.
 - [zoom-packers/Create-Steam-n-Rails-Fly](https://github.com/zoom-packers/Create-Steam-n-Rails-Fly/tree/zp5/26.3) for Minecraft 26.3 API changes adapted from the Zoompack port.
 - [chaevsfe/Create-Steam-n-Rails-Fly](https://github.com/chaevsfe/Create-Steam-n-Rails-Fly) for fixes adapted into releases 1.2 and 1.6.

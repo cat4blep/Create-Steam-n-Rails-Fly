@@ -39,7 +39,7 @@ jobs:
       - name: Upload distributable JAR
         uses: actions/upload-artifact@v4
         with:
-          name: steam-rails-fabric-26.4
+          name: steam-rails-fabric-26.4.1
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
